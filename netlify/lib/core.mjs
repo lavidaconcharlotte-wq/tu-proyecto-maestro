@@ -124,7 +124,7 @@ const PROX_MEM = "Según el diagnóstico, qué conviene trabajar primero, con un
 export function auditPrompt(tier) { return P.audit.replace("{{PROXIMO}}", tier === "pm" ? PROX_PM : PROX_MEM); }
 export function promptsFor(v) {
   if (!v) return {};
-  if (v.tier === "pm" && v.status === "active") return { p1: P.p1, p2: P.p2, p2u: P.p2u, p3: P.p3, p4: P.p4, p5: P.p5, audit: auditPrompt("pm"), express: P.express };
+  if (v.tier === "pm" && v.status === "active") return { p1: P.p1, p2: P.p2, p2u: P.p2u, p3: P.p3, p4: P.p4, p5: P.p5, p5c: P.p5c, audit: auditPrompt("pm"), express: P.express };
   if (v.tier === "mem" && v.status === "active") return { express: P.express };
   // Sesión sin nivel todavía: el prompt de Esencia Express es el punto de partida para crear desde cero, no un premio por tener nivel.
   if (v.status === "none") return { express: P.express };
