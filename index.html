@@ -1635,10 +1635,6 @@ body{overflow-x:hidden}
       <div class="appcard" data-install-row><img src="img/icons/icon-180.png" alt="" class="ac-ic"><div class="ac-tx"><p class="ac-ey">Tu Proyecto · app</p><b>Lleva tu obra en tu celular</b><span>Instálala gratis en tu pantalla de inicio.</span></div><div class="ac-bt"><button type="button" class="ac-b ios" data-install="ios"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg>iPhone</button><button type="button" class="ac-b and" data-install="android"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3A10.8 10.8 0 0 0 12 8a10.8 10.8 0 0 0-4.8 1.1l-1.8-3a.4.4 0 0 0-.7.4l1.7 3A9.5 9.5 0 0 0 2 17h20a9.5 9.5 0 0 0-4.4-7.5zM7.5 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button></div></div>
     </div>
     <div class="g-side">
-      <div class="lp-video">
-        <div class="ratio" id="lpVideo"><div class="ph"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#5B343B"><path d="M8 5v14l11-7z"/></svg></span><strong>Aquí va tu video de bienvenida</strong><small>Espacio reservado · YouTube no listado</small></div></div>
-        <div class="cap"><span>Bienvenida</span><span>Arq. Laura Tovar</span></div><div class="lp-tape" id="lpTape" aria-label="Video en construcción"><div class="tp a"><span>En construcción</span></div><div class="tp b"><span>En construcción</span></div><div class="msg"><b data-tape-msg>Video en construcción</b></div></div>
-      </div>
       <div class="lp-bio">
         <p class="bio-title">No empecé de cero, diseñé otro camino</p>
         <p>Soy Laura Tovar, arquitecta, mamá presente y Arquitecta Digital. Hoy combino dirección creativa, estrategia y tecnología, construyendo siempre desde la esencia de cada persona.</p>
@@ -2854,8 +2850,7 @@ else play();
 var CFG = {
   videoId: "",
   launchDate: "2026-11-27T23:59:59-05:00", // fin del prelanzamiento a $47 (hora de Miami)
-  prePrice: 47, launchPrice: 67, regularPrice: 97,
-  tapeMsg: "Video en construcción",   // texto de la cinta sobre el video            // ID del video de YouTube (No listado). Ej: "dQw4w9WgXcQ"
+  prePrice: 47, launchPrice: 67, regularPrice: 67,
   pmUrl: "https://shop.beacons.ai/lauratovar/8821a8e8-a363-4f0f-839e-547d3d519b72",   // link del producto Proyecto Maestro en Beacons
   wa: "https://chat.whatsapp.com/KE8e7nI6QUQJznRKqzhEsf?mode=gi_t",
   ig: "https://instagram.com/by.lauratovar",
@@ -3061,12 +3056,13 @@ function next(){
   function live(){
     boxes.forEach(function(b){
       b.classList.add("live");
-      b.querySelector("[data-pl-ey]").textContent="¡Ya abrimos! · Precio de lanzamiento";
-      b.querySelector("[data-pl-title]").textContent="Tu Proyecto Maestro ya está abierto";
-      b.querySelector("[data-pl-lbl]").textContent="Precio de lanzamiento";
-      b.querySelector("[data-pl-amt]").textContent=CFG.launchPrice;
-      b.querySelector("[data-pl-note]").innerHTML="Precio especial de lanzamiento. Después vuelve a su valor regular de <b>$"+CFG.regularPrice+"</b>.";
-      b.querySelector("[data-pl-cta]").textContent="Quiero mi Proyecto Maestro a $"+CFG.launchPrice;
+      b.querySelector("[data-pl-ey]").textContent="Proyecto Maestro · Acceso completo";
+      b.querySelector("[data-pl-title]").textContent="Tu Proyecto Maestro te está esperando";
+      b.querySelector("[data-pl-lbl]").textContent="Precio";
+      b.querySelector("[data-pl-amt]").textContent=CFG.regularPrice;
+      var old=b.querySelector(".old"); if(old) old.style.display="none";
+      b.querySelector("[data-pl-note]").innerHTML="Construye tu marca personal paso a paso, a tu ritmo y desde tu celular.";
+      b.querySelector("[data-pl-cta]").textContent="Quiero mi Proyecto Maestro a $"+CFG.regularPrice;
     });
   }
   function tick(){
