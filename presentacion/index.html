@@ -438,6 +438,15 @@ body.vert .nav,body.vert .counter,body.vert .arrows{display:none}
 .relief.sm svg{width:96px;height:96px;stroke-width:3.6}
 .stepnum b,.tl>b{font-size:56px !important;font-weight:700 !important;color:#4A361C !important;text-shadow:0 2px 0 rgba(255,250,235,.95),0 -1.5px 0 rgba(40,25,5,.55),0 0 1px rgba(40,25,5,.3) !important;line-height:1 !important}
 .aic .st>b{width:50px !important;height:50px !important;font-size:30px !important;font-weight:700 !important;color:#4A361C !important;text-shadow:0 1.5px 0 rgba(255,250,235,.95),0 -1px 0 rgba(40,25,5,.55) !important}
+
+/* bienvenida: un solo tono, solo los arcos en relieve */
+#sW{background:#EDE4D3}
+#sW .cajetin,#sW .aq,#sW .grain{display:none}
+.rarches{position:absolute;inset:0;overflow:hidden}
+.rarch{position:absolute;bottom:0;background:#EDE4D3;box-shadow:inset 0 3px 2px rgba(255,255,255,.75),inset 14px 22px 30px rgba(255,255,255,.35),0 -2px 1px rgba(255,255,255,.6),-6px -4px 22px rgba(130,104,68,.20),8px 6px 26px rgba(130,104,68,.22);opacity:0}
+.slide.on .rarch{animation:archIn 1.4s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:calc(var(--k) * -0.12s + .9s)}
+@keyframes archIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.wlogo{position:absolute;left:50%;top:300px;width:560px;margin-left:-280px;height:auto;filter:drop-shadow(0 10px 18px rgba(120,90,50,.12))}
 @media (prefers-reduced-motion:reduce){.slide.on .a,.wash,.floaty{animation:none!important;opacity:1}}
 </style>
 </head>
@@ -458,26 +467,18 @@ body.vert .nav,body.vert .counter,body.vert .arrows{display:none}
 <div id="stage">
 
 <!-- 0 · BIENVENIDA -->
-<section class="slide on" id="sW" style="background:linear-gradient(160deg,#F4ECDD 0%,#E9DFC9 55%,#DCCDB0 100%)">
-  <div class="wc" style="background-image:url(t-olive.jpg);--o:.42;left:0;top:0;width:1920px;height:1080px;mix-blend-mode:luminosity"></div>
-  <div class="wash" style="width:1100px;height:900px;left:-300px;top:-300px;background:#FFF8EA;opacity:.7"></div>
-  <div class="wash" style="width:900px;height:800px;right:-200px;bottom:-300px;background:#C9A46A;opacity:.25"></div>
-  <svg class="marble"><use href="#veins"/></svg>
-  <div class="frame-line"></div>
-  <div class="ghost" style="font-size:760px;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-text-stroke:2px rgba(169,128,46,.16);animation:none">PM</div>
-  <svg class="arches" viewBox="0 0 1920 1080" preserveAspectRatio="none"><path pathLength="1" style="animation-delay:0.00s" d="M570 1080V560A390 390 0 0 1 1350 560V1080"/><path pathLength="1" style="animation-delay:0.15s" d="M510 1080V560A450 450 0 0 1 1410 560V1080"/><path pathLength="1" style="animation-delay:0.30s" d="M450 1080V560A510 510 0 0 1 1470 560V1080"/><path pathLength="1" style="animation-delay:0.45s" d="M390 1080V560A570 570 0 0 1 1530 560V1080"/><path pathLength="1" style="animation-delay:0.60s" d="M330 1080V560A630 630 0 0 1 1590 560V1080"/></svg>
-  <canvas class="dust" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-  <div class="archwin a" style="--d:.5s;--an:rise;--t:1.6s"><div class="aw-in"><div class="aw-bg"></div><img src="pm-logo.jpg" alt="Proyecto Maestro"></div></div>
+<section class="slide on" id="sW">
+  <div class="rarches"><div class="rarch" style="left:110px;width:1700px;top:-400px;border-radius:850px 850px 0 0;--k:5"></div><div class="rarch" style="left:220px;width:1480px;top:-290px;border-radius:740px 740px 0 0;--k:4"></div><div class="rarch" style="left:330px;width:1260px;top:-180px;border-radius:630px 630px 0 0;--k:3"></div><div class="rarch" style="left:440px;width:1040px;top:-70px;border-radius:520px 520px 0 0;--k:2"></div><div class="rarch" style="left:550px;width:820px;top:40px;border-radius:410px 410px 0 0;--k:1"></div><div class="rarch" style="left:660px;width:600px;top:150px;border-radius:300px 300px 0 0;--k:0"></div></div>
+  <img class="wlogo a" style="--d:.6s;--an:rise;--t:1.6s" src="pm-logo.png" alt="Proyecto Maestro">
   <div class="wl">
-    <p class="eyebrow a" style="--d:.9s;flex-direction:row-reverse">Bienvenida</p>
-    <h1 class="a" style="--d:1.2s;--an:left;font-family:Cinzel;font-weight:500;font-size:48px;line-height:1.3;letter-spacing:.06em;color:var(--ink);margin-top:30px;white-space:nowrap">TE DAMOS<br>LA BIENVENIDA</h1>
-    <p class="a" style="--d:1.7s;--an:fade;font:400 30px Montserrat;color:var(--soft);margin-top:18px;letter-spacing:.04em">a tu nueva obra</p>
-    <div class="a" style="--d:2s;--an:fade;height:2px;width:260px;background:var(--goldgrad);margin:34px 0 0 auto"></div>
+    <p class="eyebrow a" style="--d:.9s;flex-direction:row-reverse;font-size:24px">Bienvenida</p>
+    <h1 class="a" style="--d:1.2s;--an:left;font-family:Cinzel;font-weight:500;font-size:56px;line-height:1.25;letter-spacing:.04em;color:var(--ink);margin-top:30px;white-space:nowrap">TE DAMOS<br>LA BIENVENIDA</h1>
+    <p class="a" style="--d:1.7s;--an:fade;font:500 34px Montserrat;color:var(--soft);margin-top:18px">a tu nueva obra</p>
   </div>
   <div class="wr">
-    <p class="a" style="--d:2.2s;--an:right;font:400 34px/1.5 Montserrat;color:var(--ink)">Donde aprenderás a crear tu <b class="big">marca personal</b></p>
-    <p class="a" style="--d:2.8s;--an:write;--t:2s;margin-top:6px"><span class="script gold" style="font-size:100px">desde tu esencia</span></p>
-    <p class="a" style="--d:3.6s;--an:fade;margin-top:20px;font:600 14px/1.8 Montserrat;letter-spacing:.3em;color:var(--olive)">ARQ. LAURA TOVAR<br>LAURA TOVAR STUDIO</p>
+    <p class="a" style="--d:2.2s;--an:right;font:400 38px/1.45 Montserrat;color:var(--ink)">Donde aprenderás a crear tu <b class="big">marca personal</b></p>
+    <p class="a" style="--d:2.8s;--an:write;--t:2s;margin-top:4px"><span class="script gold" style="font-size:96px;white-space:nowrap">desde tu esencia</span></p>
+    <p class="a" style="--d:3.6s;--an:fade;margin-top:18px;font:600 17px/1.8 Montserrat;letter-spacing:.28em;color:var(--olive)">ARQ. LAURA TOVAR<br>LAURA TOVAR STUDIO</p>
   </div>
 </section>
 
@@ -1332,7 +1333,7 @@ rg.addEventListener('input',e=>{e.stopPropagation();set(+rg.value)});
 
 // acuarela sutil en cada lámina
 (function(){const C=['#EFE5D2','#E2E3D3','#F1E6CC','#EEDFD8','#E8DAC0','#DDE0CF'];let seed=11;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
-slides.forEach((sl,i)=>{if(sl.id==='s15'||sl.id==='s16')return;const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('class','aq');svg.setAttribute('viewBox','0 0 1920 1080');svg.setAttribute('preserveAspectRatio','none');
+slides.forEach((sl,i)=>{if(sl.id==='s15'||sl.id==='s16'||sl.id==='sW')return;const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('class','aq');svg.setAttribute('viewBox','0 0 1920 1080');svg.setAttribute('preserveAspectRatio','none');
  const g=document.createElementNS(ns,'g');g.setAttribute('filter','url(#aqf)');
  const spots=[[r()*500-100,r()*400-120],[1500+r()*400,700+r()*400],[600+r()*700,r()<.5?-160:960]];
  spots.forEach((p,k)=>{const e=document.createElementNS(ns,'ellipse');e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);e.setAttribute('rx',260+r()*220);e.setAttribute('ry',180+r()*160);e.setAttribute('fill',C[(i+k)%C.length]);e.setAttribute('opacity',k==2?.3:.45);g.appendChild(e)});
