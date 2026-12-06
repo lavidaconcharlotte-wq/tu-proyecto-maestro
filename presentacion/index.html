@@ -452,6 +452,23 @@ body.vert .nav,body.vert .counter,body.vert .arrows{display:none}
 html.vert .aq,html.vert .grain,html.vert canvas.dust,html.vert .wash,html.vert .marble{display:none!important}
 html.vert .slide{content-visibility:auto;contain-intrinsic-size:1920px 1080px}
 html.vert .slide:not(.on) *{animation:none!important}
+
+/* cierre */
+#sFin{background:#EDE4D3}
+#sFin .cajetin,#sFin .aq,#sFin .grain{display:none}
+.finfoto{position:absolute;left:150px;top:120px;width:620px;height:880px;border-radius:310px 310px 0 0;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(60,40,15,.12)),url(calacatta.jpg) 30% 40%/700px auto;box-shadow:inset 0 2px 2px rgba(255,255,255,.8),0 7px 0 #E2DCD2,0 8px 0 #CBC3B6,0 46px 80px rgba(80,55,20,.3)}
+.finfoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:296px 296px 0 0;display:block}
+.finR{position:absolute;left:830px;right:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+/* piedra Calacatta Gold: botones e íconos grabados en oro */
+.relief,.stepnum b,.tl>b,.aic .st>b,.fold .fr.done i,.side .r.done i,.p0r span{background:linear-gradient(155deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.08) 45%,rgba(90,70,40,.10) 100%),url(calacatta.jpg) center/520px auto !important}
+.relief{box-shadow:inset 0 2px 1px rgba(255,255,255,1),inset 0 -3px 6px rgba(120,100,70,.16),0 7px 0 #E4DED4,0 8px 0 #C9C1B4,0 24px 28px rgba(70,55,30,.22),0 44px 56px -22px rgba(70,55,30,.3) !important}
+.relief:nth-child(2n){background-position:70% 20%,30% 70% !important}
+.relief::before{border-color:rgba(169,128,46,.35)}
+.relief svg{stroke:#B0811F !important;filter:drop-shadow(0 1.6px 0 rgba(255,255,255,1)) drop-shadow(0 -1.2px 0 rgba(95,62,8,.55)) drop-shadow(0 0 .6px rgba(120,80,10,.6)) !important}
+.stepnum b,.tl>b,.aic .st>b,.fold .fr.done i,.side .r.done i,.p0r span{color:#AD7F1F !important;text-shadow:0 1.6px 0 rgba(255,255,255,1),0 -1.2px 0 rgba(95,62,8,.5),0 0 1px rgba(150,100,20,.5) !important;box-shadow:inset 0 2px 1px rgba(255,255,255,1),inset 0 -2px 4px rgba(120,100,70,.15),0 5px 0 #E4DED4,0 6px 0 #C9C1B4,0 14px 18px rgba(70,55,30,.2) !important}
+.aic .st>b,.fold .fr.done i,.side .r.done i{box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),0 3px 0 #E4DED4,0 4px 0 #C9C1B4,0 8px 10px rgba(70,55,30,.18) !important}
+.tl:nth-child(2n)>b,.stepnum:nth-child(2n) b{background-position:0 0,65% 30% !important}
+.tl:nth-child(3n)>b{background-position:0 0,20% 80% !important}
 @media (prefers-reduced-motion:reduce){.slide.on .a,.wash,.floaty{animation:none!important;opacity:1}}
 </style>
 </head>
@@ -990,33 +1007,6 @@ html.vert .slide:not(.on) *{animation:none!important}
   </div>
 </section>
 
-<!-- CLASE · PLANO 00 -->
-<section class="slide" id="sP00">
-  <div class="wc round" style="background-image:url(w-lote.jpg);--o:.5;right:-140px;top:-160px;width:720px;height:720px"></div>
-  <div class="wash w-olive" style="width:1000px;height:800px;left:-300px;bottom:-300px;opacity:.4"></div>
-  <svg class="marble"><use href="#veins"/></svg>
-  <div class="frame-line"></div>
-  <div class="L" style="width:1640px;top:110px">
-    <p class="eyebrow a" style="--d:.2s">Antes del chat 1</p>
-    <h2 class="title" style="--d:.4s">Plano 00 · <em>El Terreno</em></h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:40px">
-      <div>
-        <p class="lead a" style="--d:.8s">Ningún arquitecto construye sin estudiar el terreno. Aquí descubres <b class="big">lo que ya existe en ti</b> antes de crear tu marca.</p>
-        <div class="p0r a" style="--d:1.2s;--an:left"><span>10 min</span><div><b>Respondes</b> preguntas sencillas sobre tu historia y lo que ya sabes.</div></div>
-        <div class="p0r a" style="--d:1.45s;--an:left"><span>gratis</span><div><b>Recibes</b> tu lectura del terreno, dibujada como un plano.</div></div>
-        <div class="p0r a" style="--d:1.7s;--an:left"><span>PDF</span><div><b>Descargas</b> tu Plano 00 para dárselo a tu chat 1.</div></div>
-      </div>
-      <div class="card a" style="--d:1.3s;--an:right;border:2.5px solid var(--gold)"><p class="k">Ejercicio en vivo</p><h4>Hagámoslo ahora</h4>
-        <div class="timeline" style="margin-top:20px;gap:16px">
-          <div class="tl"><b>1</b><div style="font-size:26px">En la plataforma toca <b>Comienza tu Plano 00</b>.</div></div>
-          <div class="tl"><b>2</b><div style="font-size:26px">Responde con calma, sin pensarlo mucho.</div></div>
-          <div class="tl"><b>3</b><div style="font-size:26px">Toca <b>Descargar mi Plano 00 (PDF)</b> y guárdalo.</div></div>
-          <div class="tl"><b>4</b><div style="font-size:26px">Ese PDF lo adjuntas en tu <b>chat 1</b>. 📎</div></div>
-        </div></div>
-    </div>
-  </div>
-</section>
-
 <!-- CLASE · CHAT 1 -->
 <section class="slide" id="sC1">
   <div class="ghost" style="font-size:420px;right:90px;top:-30px">01</div>
@@ -1231,6 +1221,19 @@ html.vert .slide:not(.on) *{animation:none!important}
     </div>
   </div>
 </section>
+<!-- CIERRE · GRACIAS -->
+<section class="slide" id="sFin">
+  <div class="rarches"><div class="rarch" style="left:440px;width:1700px;top:-400px;border-radius:850px 850px 0 0;--k:5"></div><div class="rarch" style="left:550px;width:1480px;top:-290px;border-radius:740px 740px 0 0;--k:4"></div><div class="rarch" style="left:660px;width:1260px;top:-180px;border-radius:630px 630px 0 0;--k:3"></div><div class="rarch" style="left:770px;width:1040px;top:-70px;border-radius:520px 520px 0 0;--k:2"></div><div class="rarch" style="left:880px;width:820px;top:40px;border-radius:410px 410px 0 0;--k:1"></div><div class="rarch" style="left:990px;width:600px;top:150px;border-radius:300px 300px 0 0;--k:0"></div></div>
+  <div class="finfoto a" style="--d:.4s;--an:rise;--t:1.6s"><img src="cierre-laura.jpg" alt="Arq. Laura Tovar"></div>
+  <div class="finR">
+    <img class="a" style="--d:.9s;--an:rise;width:400px;height:auto;margin:0 auto;display:block" src="pm-logo.webp" alt="Proyecto Maestro">
+    <h2 class="a" style="--d:1.4s;--an:fade;font-family:Cinzel;font-weight:500;font-size:54px;letter-spacing:.06em;color:var(--ink);margin-top:26px">GRACIAS POR SU PACIENCIA</h2>
+    <p class="a" style="--d:1.8s;--an:fade;font:400 32px/1.5 Montserrat;color:var(--soft);margin-top:14px">Espero que les haya gustado esta plataforma.</p>
+    <p class="a" style="--d:2.4s;--an:write;--t:2.2s;margin-top:14px"><span class="script gold" style="font-size:78px;line-height:1.15">gracias por elegirme como<br>directora de su obra</span></p>
+    <p class="a" style="--d:3.4s;--an:fade;margin-top:22px;font:600 17px/1.8 Montserrat;letter-spacing:.28em;color:var(--olive)">ARQ. LAURA TOVAR · LAURA TOVAR STUDIO</p>
+  </div>
+</section>
+
 
 <div class="nav" id="nav"></div>
 <div class="counter" id="counter"></div>
@@ -1242,7 +1245,7 @@ const stage=document.getElementById('stage');
 const slides=[...document.querySelectorAll('.slide')];
 const nav=document.getElementById('nav'),counter=document.getElementById('counter');
 let cur=0,typers=[],toggleTimer=null;
-const SECS=null;const SEC={"sW":"Bienvenida","sMP1":"Marca personal","sMP2":"Marca personal","sMP3":"Marca personal","s0":"Portada","s1":"Antes de empezar","s2":"Acceso","s3":"Acceso","s4":"Acceso","s5":"Acceso","s6":"Acceso","s7":"App","s8":"Recorrido","s9":"Tu IA","s10":"Tu IA","s12":"Planos","s13":"Planos","sEq":"Equipo","sHist":"Bitácora","sCont":"Bitácora","s14":"Diccionario","s15":"Cierre","s16":"Clase","s17":"Clase","sCarp":"Paso 0","sP00":"Plano 00","sC1":"Chat 1","sC2":"Chat 2","sC3":"Chat 3","sC4":"Chat 4","sFoto1":"Chat 5","sFoto2":"Chat 5","sDone":"Carpeta","s21":"Tarea","sEd":"Próxima clase","s22":"Referidos"};
+const SECS=null;const SEC={"sW":"Bienvenida","sMP1":"Marca personal","sMP2":"Marca personal","sMP3":"Marca personal","s0":"Portada","s1":"Antes de empezar","s2":"Acceso","s3":"Acceso","s4":"Acceso","s5":"Acceso","s6":"Acceso","s7":"App","s8":"Recorrido","s9":"Tu IA","s10":"Tu IA","s12":"Planos","s13":"Planos","sEq":"Equipo","sHist":"Bitácora","sCont":"Bitácora","s14":"Diccionario","s15":"Cierre","s16":"Clase","s17":"Clase","sCarp":"Paso 0","sP00":"Plano 00","sC1":"Chat 1","sC2":"Chat 2","sC3":"Chat 3","sC4":"Chat 4","sFoto1":"Chat 5","sFoto2":"Chat 5","sDone":"Carpeta","s21":"Tarea","sEd":"Próxima clase","s22":"Referidos","sFin":"Gracias"};
 slides.forEach(()=>nav.appendChild(document.createElement('i')));
 slides.forEach((sl,i)=>{const c=document.createElement('div');c.className='cajetin';c.innerHTML='<div>PROYECTO MAESTRO</div><div><b>Lámina</b>'+String(i+1).padStart(2,'0')+'</div><div><b>Plano</b>'+(SEC[sl.id]||'')+'</div><div><b>Dirigido por</b>Laura Tovar Studio</div>';sl.appendChild(c)});
 
