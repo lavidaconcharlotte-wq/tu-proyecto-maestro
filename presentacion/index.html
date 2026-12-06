@@ -469,6 +469,15 @@ html.vert .slide:not(.on) *{animation:none!important}
 .aic .st>b,.fold .fr.done i,.side .r.done i{box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),0 3px 0 #E4DED4,0 4px 0 #C9C1B4,0 8px 10px rgba(70,55,30,.18) !important}
 .tl:nth-child(2n)>b,.stepnum:nth-child(2n) b{background-position:0 0,65% 30% !important}
 .tl:nth-child(3n)>b{background-position:0 0,20% 80% !important}
+
+/* lámina 4: para qué y para quién */
+.mp3logo{position:absolute;right:70px;top:170px;width:780px;height:auto}
+.mp3g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.mp3g .card{padding:24px 26px}
+.mp3g h4{font-size:32px;margin-top:6px}
+.mp3g p:not(.k){font:400 21px/1.45 Montserrat;color:var(--soft);margin-top:8px}
+.mp3c{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mp3c span{padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--champ);font:600 18px Montserrat;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.slide.on .a,.wash,.floaty{animation:none!important;opacity:1}}
 </style>
 </head>
@@ -543,21 +552,22 @@ html.vert .slide:not(.on) *{animation:none!important}
   </div>
 </section>
 
-<!-- MARCA PERSONAL · CÓMO TE AYUDA PROYECTO MAESTRO -->
+<!-- MARCA PERSONAL · PARA QUÉ Y PARA QUIÉN ES PROYECTO MAESTRO -->
 <section class="slide" id="sMP3">
-  <div class="logoframe a" style="--d:.5s;--an:rise;--t:1.6s"><img src="pm-logo.jpg" alt="Logo de Proyecto Maestro"></div>
+  <img class="mp3logo a" style="--d:.5s;--an:rise;--t:1.6s" src="pm-logo.webp" alt="Proyecto Maestro">
   <svg class="marble"><use href="#veins"/></svg>
   <div class="frame-line"></div>
-  <div class="L" style="width:1020px;top:110px">
-    <p class="eyebrow a" style="--d:.2s">Tu plano de obra</p>
-    <h2 class="title" style="--d:.4s">Cómo te ayuda <em>Proyecto Maestro</em></h2>
-    <p class="lead a" style="--d:.8s;margin-top:26px">Un sistema paso a paso, con inteligencia artificial, para construir tu marca como se construye una casa: con orden y desde los cimientos.</p>
-    <div class="timeline" style="margin-top:38px;gap:22px">
-      <div class="tl a" style="--d:1.2s;--an:left"><b>1</b><div><b>Descubres quién eres</b><small>Planos 00 y 01 · tu terreno, tu historia y tu esencia.</small></div></div>
-      <div class="tl a" style="--d:1.5s;--an:left"><b>2</b><div><b>Diseñas tu marca</b><small>Planos 02 y 03 · tu estrategia, tu imagen y tu voz.</small></div></div>
-      <div class="tl a" style="--d:1.8s;--an:left"><b>3</b><div><b>Construyes cada día</b><small>Planos 04 y 05 · tu equipo creativo hace contenido y fotos con tu identidad.</small></div></div>
+  <div class="L" style="width:930px;top:96px">
+    <p class="eyebrow a" style="--d:.2s">Para qué y para quién</p>
+    <h2 class="title" style="--d:.4s;font-size:66px">Proyecto Maestro <em>es para ti</em></h2>
+    <p class="lead a" style="--d:.8s;margin-top:18px;font-size:27px">Un sistema paso a paso, con inteligencia artificial, para construir tu marca personal desde los cimientos: con lo que ya sabes, has vivido y te hace única o único.</p>
+    <div class="mp3g">
+      <div class="card a" style="--d:1.1s;--an:flip"><p class="k">Si ya tienes marca</p><h4>La ordenamos</h4><p>Claridad en tu mensaje, coherencia en tu imagen y un equipo creativo que publica contigo todos los días.</p></div>
+      <div class="card a" style="--d:1.35s;--an:flip"><p class="k">Si estás empezando</p><h4>La construimos</h4><p>Desde tu esencia y tu historia, plano por plano, sin adivinar qué publicar ni cómo verte.</p></div>
     </div>
-    <p class="a" style="--d:2.6s;margin-top:34px;font:600 26px/1.5 Montserrat;color:var(--olive)">Tú pones la esencia. Proyecto Maestro te da los planos y el equipo.</p>
+    <p class="a" style="--d:1.7s;margin-top:26px;font:700 16px Montserrat;letter-spacing:.28em;text-transform:uppercase;color:var(--olive)">Es para ti si eres</p>
+    <div class="mp3c a" style="--d:1.9s"><span>Mamá o papá</span><span>Emprendedora o emprendedor</span><span>Profesional independiente</span><span>Artesana, creativa o con un oficio</span><span>Quien quiere vivir de su talento</span></div>
+    <div class="tip a" style="--d:2.4s;margin-top:24px;font-size:24px"><i>✦</i><div><b class="big">¿Por qué importa?</b> Hoy las personas le compran a personas. Tu marca es la confianza que llega antes que tú.</div></div>
   </div>
 </section>
 
