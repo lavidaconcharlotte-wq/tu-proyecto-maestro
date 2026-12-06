@@ -478,6 +478,12 @@ html.vert .slide:not(.on) *{animation:none!important}
 .mp3g p:not(.k){font:400 21px/1.45 Montserrat;color:var(--soft);margin-top:8px}
 .mp3c{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .mp3c span{padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--champ);font:600 18px Montserrat;color:var(--ink)}
+
+/* materiales con íconos tallados */
+.swatch{position:relative;display:grid;place-items:center}
+.swatch svg{width:54px;height:54px;stroke-width:3.4}
+.sw-lt svg{stroke:#9A6E1C;filter:drop-shadow(0 1.5px 0 rgba(255,255,255,.95)) drop-shadow(0 -1.2px 0 rgba(80,50,8,.6))}
+.sw-dk svg{stroke:rgba(255,248,230,.92);filter:drop-shadow(0 -1.3px 0 rgba(20,15,5,.75)) drop-shadow(0 1.3px 0 rgba(255,255,255,.35))}
 @media (prefers-reduced-motion:reduce){.slide.on .a,.wash,.floaty{animation:none!important;opacity:1}}
 </style>
 </head>
@@ -596,9 +602,9 @@ html.vert .slide:not(.on) *{animation:none!important}
       <div class="a" style="--d:2.6s;--an:fade;height:2px;width:120px;background:var(--goldgrad)"></div>
       <p class="a" style="--d:2.7s;--an:write;--t:1.8s"><span class="script gold" style="font-size:76px">tu obra comienza hoy</span></p>
     </div>
-    <p class="lead a" style="--d:3.2s;width:820px;margin-top:10px;font-size:28px">Cómo entrar a tu plataforma y dejar lista tu carpeta de trabajo, explicado con calma, un paso a la vez.</p>
+    <p class="lead a" style="--d:3.2s;width:820px;margin-top:10px;font-size:28px">Cómo entrar a tu plataforma y dejar listos a tus asistentes: tu equipo de trabajo.</p>
   </div>
-  <div class="a" style="--d:3.5s;--an:rise;position:absolute;left:150px;bottom:100px;display:flex;gap:18px;align-items:center"><span class="swatch" style="background-image:url(t-marmol.jpg)"></span><span class="swatch" style="background-image:url(t-laton.jpg)"></span><span class="swatch" style="background-image:url(t-olive.jpg)"></span><span class="swatch" style="background:#E9DFC9"></span><span style="font:600 16px Montserrat;letter-spacing:.3em;color:var(--olive);margin-left:10px">MATERIALES DE TU OBRA</span></div>
+  <div class="a" style="--d:3.5s;--an:rise;position:absolute;left:150px;bottom:100px;display:flex;gap:18px;align-items:center"><span class="swatch sw-lt" style="background-image:url(t-marmol.jpg)"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="10" width="20" height="44" rx="4"/><path d="M29 16h6M30 47h4"/></svg></span><span class="swatch sw-dk" style="background-image:url(t-laton.jpg)"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="40" height="26" rx="3"/><path d="M8 48h48M26 42v6M38 42v6"/></svg></span><span class="swatch sw-dk" style="background-image:url(t-olive.jpg)"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="10" width="14" height="26" rx="7"/><path d="M18 30a14 14 0 0 0 28 0M32 44v10M24 54h16"/></svg></span><span class="swatch sw-lt" style="background:#E9DFC9"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52s-16-9.5-16-22a9 9 0 0 1 16-5.5A9 9 0 0 1 48 30c0 12.5-16 22-16 22z"/></svg></span><span style="font:600 16px Montserrat;letter-spacing:.3em;color:var(--olive);margin-left:10px">MATERIALES DE TU OBRA</span></div>
   <style>@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-10px,8px)}}</style>
 </section>
 
