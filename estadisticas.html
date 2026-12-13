@@ -91,6 +91,18 @@ h3{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:19px;marg
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* nicho */
+.ias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (max-width:760px){.ias{grid-template-columns:1fr}}
+.ias button{position:relative;text-align:left;border:1px solid var(--champ);background:#fff;padding:14px 14px 12px;cursor:pointer;font:inherit;color:var(--ink)}
+.ias button b{display:block;font-family:var(--disp);font-weight:500;font-size:18px;color:var(--vino)}
+.ias button small{display:block;font-size:11.5px;color:var(--olive);margin-top:3px;line-height:1.4}
+.ias button .tg{position:absolute;top:10px;right:10px;font:700 8.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--salvia);color:var(--verde);padding:3px 7px;border-radius:999px}
+.ias button.on{border-color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
+.guide{background:#F4F4EC;border:1px solid var(--champ);border-left:3px solid var(--verde);padding:14px 16px;margin:0 0 14px;font-size:13px;line-height:1.55}
+.guide ol{margin:6px 0 0;padding-left:20px}.guide li{margin:0 0 5px}
+.guide .code{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.guide code{font:700 14px ui-monospace,Menlo,monospace;background:#fff;border:1px dashed var(--verde);padding:4px 10px;color:var(--verde)}
+.guide a{color:var(--verde);font-weight:700}
 .nform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
 @media (max-width:640px){.nform{grid-template-columns:1fr}}
 .nform label{font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:block;margin-bottom:4px}
@@ -128,12 +140,14 @@ pre{margin:0 0 12px;max-height:240px;overflow:auto;background:#fff;border:1px so
     <section class="card gold" id="nicho">
       <p class="eyebrow">Investigación de nicho</p>
       <h2>Lo que hace crecer a tu nicho</h2>
-      <p class="sub">Tu IA abre Instagram en tu navegador, busca los cinco perfiles de tu nicho que más han crecido en los últimos tres meses y te trae sus tres reels con más reproducciones y el gancho de cada uno, en una tabla.</p>
-      <div class="warn"><b>Este paso lo hace tu IA con navegador, con tu sesión de Instagram abierta.</b> Proyecto Maestro no entra a Instagram por ti. Úsalo en Claude con la extensión Claude en Chrome, o en el modo agente de ChatGPT. Requiere plan de pago.</div>
+      <p class="sub">Tu IA investiga Instagram por ti: busca los cinco perfiles de tu nicho que más han crecido en los últimos tres meses y te trae sus tres reels con más reproducciones y el gancho de cada uno, en una tabla.</p>
+      <span class="lbl" style="font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:block;margin:0 0 8px">¿Con qué IA vas a investigar?</span>
+      <div class="ias" id="ias"></div>
+      <div class="guide" id="guide"></div>
       <div class="nform"><div><label for="nNicho">Tu nicho</label><input id="nNicho" type="text" placeholder="Ej.: mamás emprendedoras en Estados Unidos"></div><div><label for="nPais">País o ciudad de tu público</label><input id="nPais" type="text" placeholder="Ej.: Estados Unidos y Latinoamérica"></div></div>
       <pre id="nTxt"></pre>
       <div class="row"><button class="btn vino" type="button" id="nCopy">Copiar prompt de investigación</button></div>
-      <p class="mini">Instagram no muestra cuánto creció una cuenta. Por eso el prompt le pide a tu IA usar datos públicos de crecimiento (como Social Blade) y marcar como estimado lo que no pueda confirmar.</p>
+      <p class="mini">Instagram no muestra cuánto creció una cuenta. Por eso el prompt le pide a tu IA marcar como "estimado" lo que no pueda confirmar, para que nunca invente cifras.</p>
     </section>
   </div>
 </main>
@@ -144,7 +158,7 @@ pre{margin:0 0 12px;max-height:240px;overflow:auto;background:#fff;border:1px so
 (function(){
 "use strict";
 var L=window.PMLib, esc=L.esc, $=function(s){ return document.querySelector(s); };
-var B=null, ST=null, USER="", NI={nicho:"",pais:""};
+var B=null, ST=null, USER="", NI={nicho:"",pais:"",ia:"muse"};
 var DEMO=window.__IG_DEMO||null;
 function fmt(x){ x=+x||0; return x>=1e6?(x/1e6).toFixed(1).replace(".",",")+" M":x>=1e4?Math.round(x/1e3)+" mil":String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
 function fdate(d){ var p=String(d||"").split("-"); return p.length===3?(+p[2])+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+p[1]-1]:d; }
@@ -191,26 +205,39 @@ function loadStats(fresh){ renderStats(ST,true); return api("/.netlify/functions
 function showConnect(){ $("#connect").hidden=false; $("#stats").hidden=true; }
 
 /* ---------- investigación de nicho ---------- */
-function nichoPrompt(){ var ni=NI.nicho||B&&B.nicho||"[escribe tu nicho]", pa=NI.pais||B&&B.ciudad||"[país o ciudad de tu público]";
-  return ["Abre tu navegador y busca en Instagram los cinco perfiles de mi nicho que más han crecido en los últimos tres meses. De cada uno, dime sus tres reels con más reproducciones y copia la primera frase de cada reel (el gancho). Dámelo en una tabla: perfil, seguidores, reel, reproducciones y gancho.",
+var IAS=[["muse","Muse","El agente de Meta. Gratis con créditos semanales.","Gratis"],["claude","Claude en Chrome","Extensión de Claude para Google Chrome, en computadora.","Pago"],["chatgpt","ChatGPT agente","Modo agente de ChatGPT, con navegador propio.","Pago"]];
+var GUIDE={
+ muse:'<b>Paso a paso con Muse</b><ol><li>Descarga Muse en <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a> y conéctalo a tu Instagram.</li><li>Si es tu primera vez, canjea este código en <b>Configuración → General → Canjear código</b> dentro de las primeras 48 horas y recibe créditos extra de regalo:<br><span class="code"><code>KFRFZB</code><button type="button" class="btn sm" data-ctext="KFRFZB">Copiar código</button></span></li><li>Copia el prompt de abajo, pégalo en Muse y envíalo.</li><li>Si Muse te pide aprobar algo, revisa que solo sea leer o buscar. Esta investigación no necesita publicar ni comentar nada.</li><li>Guarda la tabla que te entrega y pégala en tu Asistente para planear tu contenido.</li></ol><p class="mini" style="margin:6px 0 0">Muse está disponible por ahora en Estados Unidos y Canadá. Si no lo tienes, usa Claude en Chrome o ChatGPT agente.</p>',
+ claude:'<b>Paso a paso con Claude en Chrome</b><ol><li>En tu computadora, abre Google Chrome e instala la extensión Claude en Chrome. Inicia sesión con tu cuenta de Claude (plan de pago).</li><li>En ese mismo Chrome, abre Instagram y deja tu sesión iniciada.</li><li>Abre la extensión, pega el prompt de abajo y envíalo.</li><li>Claude abrirá pestañas y te pedirá permiso para entrar a cada página: apruébalo. Si Instagram pide iniciar sesión, Claude se detiene: inicia sesión tú y dile que continúe.</li><li>En 10 a 20 minutos recibes tu tabla. Guárdala y pégala en tu Asistente.</li></ol>',
+ chatgpt:'<b>Paso a paso con ChatGPT agente</b><ol><li>Abre ChatGPT (plan de pago) y elige el modo agente.</li><li>Pega el prompt de abajo y envíalo.</li><li>Cuando el agente llegue a Instagram, te pedirá tomar el control para iniciar sesión: inicia sesión tú, nunca le des tu contraseña en el chat.</li><li>Aprueba solo los pasos de buscar y leer. En 10 a 20 minutos recibes tu tabla.</li><li>Guárdala y pégala en tu Asistente.</li></ol>'};
+function nichoPrompt(){ var ni=NI.nicho||B&&B.nicho||"[escribe tu nicho]", pa=NI.pais||B&&B.ciudad||"[país o ciudad de tu público]", muse=NI.ia==="muse";
+  return [(muse?"Busca en Instagram":"Abre tu navegador y busca en Instagram")+" los cinco perfiles de mi nicho que más han crecido en los últimos tres meses. De cada uno, dime sus tres reels con más reproducciones y copia la primera frase de cada reel (el gancho). Dámelo en una tabla: perfil, seguidores, reel, reproducciones y gancho.",
   "", "MI NICHO: "+ni, "MI PÚBLICO ESTÁ EN: "+pa, "MI CUENTA: "+(USER?"@"+USER:(B&&B.usuario)||"[mi usuario]")+" (no la incluyas en los cinco).",
-  "", "CÓMO HACERLO",
+  "", "CÓMO HACERLO"].concat(muse?[
+  "1. Busca perfiles de mi nicho, en español, que hablen a un público como el mío: revisa hashtags del nicho, reels populares y cuentas parecidas. Reúne entre 10 y 15 candidatos.",
+  "2. Para saber cuáles crecieron más en los últimos tres meses, usa los datos de crecimiento que tengas disponibles. Si no puedes confirmar el crecimiento de un perfil, estímalo con lo que veas (reproducciones recientes frente a las antiguas) y márcalo como \"estimado\". Nunca inventes cifras.",
+  "3. Quédate con los cinco que más crecieron e identifica sus tres reels con más reproducciones.",
+  "4. Para el gancho, copia la primera frase que se dice o aparece escrita en los primeros segundos del reel. Si no puedes verla, usa la primera frase de la descripción y márcalo con (desc.).",
+  "5. Solo investiga: no sigas cuentas, no des me gusta, no comentes, no envíes mensajes y no publiques nada en mi cuenta."]:[
   "1. Usa mi sesión de Instagram abierta en el navegador. No inicies sesión por mí ni escribas contraseñas. Si Instagram me pide iniciar sesión, detente y avísame.",
   "2. Busca perfiles de mi nicho, en español, que hablen a un público como el mío. Revisa hashtags del nicho, la pestaña de Reels y las cuentas sugeridas. Reúne entre 10 y 15 candidatos.",
   "3. Para saber cuáles crecieron más en los últimos tres meses, consulta su historial público de seguidores en Social Blade (socialblade.com/instagram/user/USUARIO). Si un perfil no tiene datos allí, estima con lo que veas (reproducciones recientes frente a las antiguas) y márcalo como \"estimado\". Nunca inventes cifras.",
   "4. Quédate con los cinco que más crecieron. En la pestaña Reels de cada uno, identifica los tres reels con más reproducciones (el número que aparece sobre cada reel).",
   "5. Para el gancho, copia la primera frase que se dice o aparece escrita en los primeros segundos del reel. Si no puedes verla, usa la primera frase de la descripción y márcalo con (desc.).",
-  "6. Solo mira y anota: no sigas cuentas, no des me gusta, no comentes ni envíes mensajes.",
+  "6. Solo mira y anota: no sigas cuentas, no des me gusta, no comentes ni envíes mensajes."]).concat([
   "", "ENTREGA",
   "Una tabla con las columnas: perfil, seguidores, crecimiento en 3 meses, reel (enlace), reproducciones y gancho.",
-  "Debajo, en 5 puntos cortos: qué tienen en común los ganchos que más funcionan, qué formatos y duraciones se repiten, y 3 ganchos adaptados a mi marca y a mi forma de hablar, sin copiar los suyos."].join("\n"); }
-function paintN(){ $("#nTxt").textContent=nichoPrompt(); }
+  "Debajo, en 5 puntos cortos: qué tienen en común los ganchos que más funcionan, qué formatos y duraciones se repiten, y 3 ganchos adaptados a mi marca y a mi forma de hablar, sin copiar los suyos."]).join("\n"); }
+function paintIA(){ $("#ias").innerHTML=IAS.map(function(x){ return '<button type="button" data-ia="'+x[0]+'" class="'+(NI.ia===x[0]?"on":"")+'"><span class="tg">'+x[3]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'; }).join(""); $("#guide").innerHTML=GUIDE[NI.ia]||GUIDE.muse; }
+function paintN(){ paintIA(); $("#nTxt").textContent=nichoPrompt(); }
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",function(e){ var t=e.target;
   if(t.closest("#refresh")){ loadStats(true); return; }
   if(t.closest("#cpStats")){ if(ST) L.copy(statsText(ST),function(){ L.toast("Copiado. Pégalo en tu Asistente ♡"); }); return; }
   if(t.closest("#disc")){ if(DEMO){ L.toast("Vista de ejemplo"); return; } L.api("/.netlify/functions/ig",{method:"DELETE"}).then(function(){ ST=null; USER=""; L.toast("Instagram desconectado"); showConnect(); }); return; }
+  var ia=t.closest("[data-ia]"); if(ia){ NI.ia=ia.dataset.ia; try{ localStorage.setItem("pm-nicho",JSON.stringify(NI)); }catch(e){} paintN(); return; }
+  var ct=t.closest("[data-ctext]"); if(ct){ L.copy(ct.dataset.ctext,function(){ L.toast("Código copiado ♡"); }); return; }
   if(t.closest("#nCopy")){ L.copy(L.sealed(nichoPrompt()),function(){ L.toast("Prompt copiado ♡"); }); return; } });
 $("#keyBtn").addEventListener("click",function(){ var k=$("#key").value.trim(), b=this, er=$("#keyErr"); er.hidden=true; if(!k){ L.toast("Pega tu API key de Windsor.ai"); return; }
   b.disabled=true; b.textContent="Conectando…";
