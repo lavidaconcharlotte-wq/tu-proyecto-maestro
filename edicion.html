@@ -256,12 +256,12 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
 
   <div id="app" hidden>
     <div class="modes" role="tablist" aria-label="Dónde vas a editar">
-      <button type="button" role="tab" data-modo="cel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><b>Editar desde el celular</b><small>En la app de Claude, sin instalar nada</small></span></button>
-      <button type="button" role="tab" data-modo="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><span><b>Editar desde la computadora</b><small>Con Claude Code y tus 3 carpetas</small></span></button>
+      <button type="button" role="tab" data-modo="cel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><b>Editar desde el celular</b><small>Gratis, en la app de Claude. Sin instalar nada</small></span></button>
+      <button type="button" role="tab" data-modo="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><span><b>Editar desde la computadora</b><small>Gratis en claude.ai, o con Claude Code (plan Pro)</small></span></button>
     </div>
 
     <div data-only="cel">
-      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><b>Editas desde tu celular, en la app de Claude.</b> Subes tu video a una conversación, pegas tu prompt de editor y Claude lo edita en una computadora en la nube: corta, subtitula, agrega efectos y sonidos, y te devuelve el video listo para descargar. No instalas nada. Requiere un plan de pago de Claude.</div></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><b>Editas desde tu celular, en la app de Claude.</b> Subes tu video a una conversación, pegas tu prompt de editor y Claude lo edita en una computadora en la nube: corta, subtitula, agrega efectos y sonidos, y te devuelve el video listo para descargar. No instalas nada y <b>funciona con la cuenta gratis de Claude</b>.</div></div>
       <ol class="steps">
         <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
         <li><b>Abre una conversación</b>En la app de Claude abre una conversación nueva y pega tu prompt de editor.</li>
@@ -269,7 +269,9 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
         <li><b>Aprueba y descarga</b>Claude te propone un plan de edición, lo apruebas y descargas tu video terminado.</li>
       </ol>
       <div class="avisos"><p class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ten en cuenta antes de empezar</p><ul>
-        <li><b>Plan de pago de Claude.</b> La edición de video necesita un plan de pago. Si en una conversación Claude te responde que no puede trabajar con tu video, revisa que tu plan lo incluya.</li>
+        <li><b>Activa "Crear y editar archivos".</b> En la app de Claude entra a Configuración → Funciones (Capabilities) y deja encendida la opción de ejecutar código y crear archivos. Está incluida en la cuenta gratis.</li>
+        <li><b>Máximo 30 MB por video.</b> Si tu video pesa más, expórtalo en 720p desde CapCut o Edits, recórtalo o súbelo en partes.</li>
+        <li><b>La cuenta gratis tiene un límite de uso.</b> Si Claude te avisa que llegaste al límite, espera unas horas y continúa en la misma conversación. El plan Pro te da más uso, pero es opcional.</li>
         <li><b>Cada conversación empieza de cero.</b> Claude no recuerda tu estilo de una conversación a otra: pega tu prompt de editor al inicio de cada una.</li>
         <li><b>Sube tu video con buena señal.</b> Usa wifi. Los videos largos o muy pesados tardan más o pueden no subir completos. Si Claude te dice que el archivo llegó vacío o cortado, vuelve a subirlo.</li>
         <li><b>Descarga tu video terminado.</b> Guárdalo en tu galería apenas esté listo; la conversación no reemplaza tu galería.</li>
@@ -278,7 +280,7 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
       </ul></div>
     </div>
     <div data-only="pc">
-      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><div><b>Editas desde tu computadora con Claude Code.</b> Claude Code es la versión de Claude que trabaja dentro de tu computadora: abre tus carpetas, corta, subtitula y exporta tus videos, y recuerda tu marca cada vez que lo abres. Ideal si editas muchos videos por semana. Requiere un plan de pago de Claude (Pro o Max).</div></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><div><b>En tu computadora tienes dos caminos.</b> <b>Gratis:</b> entra a claude.ai desde tu navegador y sigue los mismos pasos del celular, con tu prompt de celular. <b>Con plan Pro (opcional):</b> Claude Code trabaja dentro de tu computadora, abre tus 3 carpetas, edita y exporta, y recuerda tu marca cada vez que lo abres. Vale la pena si editas muchos videos por semana.</div></div>
       <ol class="steps">
         <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
         <li><b>Organiza tu computadora</b>Pega el Prompt 2 en Claude Code: crea tus 3 carpetas y deja todo instalado.</li>
@@ -286,7 +288,7 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
         <li><b>Pide tu edición</b>Escribe "edita mi último video" y lo encuentras listo en la carpeta 03.</li>
       </ol>
       <div class="avisos"><p class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ten en cuenta antes de empezar</p><ul>
-        <li><b>Computadora y plan.</b> Necesitas una computadora Mac o Windows, un plan Pro o Max de Claude y tener Claude Code instalado. La instalación se hace una sola vez.</li>
+        <li><b>Claude Code es opcional.</b> Necesita una computadora Mac o Windows y el plan Pro de Claude (o superior). Si no lo tienes, usa la opción gratis del celular desde claude.ai: funciona igual desde la computadora.</li>
         <li><b>Lee antes de aprobar.</b> Claude Code te pide permiso antes de instalar programas o tocar archivos. Lee qué va a hacer y aprueba solo lo que entiendas; si tienes dudas, pregúntale.</li>
         <li><b>Abre Claude Code dentro de tu carpeta de estudio.</b> Así recuerda tu marca y tu estilo cada vez. Si lo abres en otra carpeta, no sabrá que es tu editor.</li>
         <li><b>Tus originales no se tocan.</b> La carpeta 01 es tu respaldo: Claude no borra ni cambia esos videos. Aun así, guarda una copia de lo importante.</li>
