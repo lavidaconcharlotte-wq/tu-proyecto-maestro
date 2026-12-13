@@ -42,7 +42,7 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 @media (max-width:1023px){.toast{bottom:90px}}
 
 /* pasos */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px;padding:0;counter-reset:s}
 .steps li{list-style:none;background:var(--paper);border:1px solid var(--champ);padding:14px 14px 14px 52px;position:relative;font-size:12.5px;line-height:1.5;counter-increment:s}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:12px;top:10px;font-family:var(--disp);font-size:24px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .steps b{display:block;color:var(--vino);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
@@ -142,6 +142,28 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .st small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:600 8px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
 .cnt{font:700 10px var(--sans);color:var(--vino);letter-spacing:.1em;margin-left:6px}
 
+/* modos */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+@media (max-width:640px){.modes{grid-template-columns:1fr}}
+.modes button{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:1px solid var(--champ);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink);position:relative;transition:.15s}
+.modes button svg{flex:0 0 34px;width:34px;height:34px;color:var(--vino)}
+.modes button b{display:block;font-family:var(--disp);font-weight:500;font-size:19px;color:var(--vino);line-height:1.15}
+.modes button small{display:block;font-size:12px;color:var(--olive);margin-top:3px}
+.modes button.on{background:var(--vino);border-color:var(--vino)}
+.modes button.on b,.modes button.on small,.modes button.on svg{color:var(--ivory)}
+.modes button.on::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--vino)}
+#app[data-modo="cel"] [data-only="pc"],#app[data-modo="pc"] [data-only="cel"]{display:none}
+.tips{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tips li{font-size:13px;line-height:1.5;padding-left:18px;position:relative}
+.tips li::before{content:"✦";position:absolute;left:0;color:#B08A44}
+.tips b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
+.avisos{background:#F6EFE6;border:1px solid var(--champ);border-left:3px solid #B08A44;padding:16px 18px;margin:-12px 0 26px}
+.avisos .ah{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--vino)}
+.avisos .ah svg{width:18px;height:18px;color:#B08A44}
+.avisos ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (max-width:760px){.avisos ul{grid-template-columns:1fr}}
+.avisos li{font-size:13px;line-height:1.5}
+.avisos li b{color:var(--vino)}
 /* prompts */
 .out{margin-top:34px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -166,19 +188,52 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 <header class="top"><a href="/" aria-label="Mi obra"><img src="img/sublogo.png" alt="Laura Tovar Studio"></a><span class="ttl">Estudio · Edición</span><nav data-pmnav aria-label="Secciones"></nav></header>
 <main>
   <nav data-pmsub></nav>
-  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Edición de video</p><h1>Tu estudio de <em>edición</em></h1><p class="lead">Elige aquí cómo se ven y cómo suenan tus videos: tipografías, subtítulos, efectos, sonidos y stickers, con tu marca adentro. Proyecto Maestro convierte tus elecciones en tu editor de video personal, listo para trabajar en tu computadora.</p></div></div>
+  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Edición de video</p><h1>Tu estudio de <em>edición</em></h1><p class="lead">Elige aquí cómo se ven y cómo suenan tus videos: tipografías, subtítulos, efectos, sonidos y stickers, con tu marca adentro. Proyecto Maestro convierte tus elecciones en tu editor de video personal, listo para trabajar desde tu celular o desde tu computadora.</p></div></div>
 
   <div id="lock" hidden></div>
 
   <div id="app" hidden>
-    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg><div><b>La edición se hace desde tu computadora con Claude Code.</b> Aquí diseñas tu estilo y recibes tus dos prompts. Claude Code es la versión de Claude que trabaja dentro de tu computadora: abre tus carpetas, corta, subtitula y exporta tus videos. Requiere un plan de pago de Claude (Pro o Max).</div></div>
+    <div class="modes" role="tablist" aria-label="Dónde vas a editar">
+      <button type="button" role="tab" data-modo="cel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><b>Editar desde el celular</b><small>En la app de Claude, sin instalar nada</small></span></button>
+      <button type="button" role="tab" data-modo="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><span><b>Editar desde la computadora</b><small>Con Claude Code y tus 3 carpetas</small></span></button>
+    </div>
 
-    <ol class="steps">
-      <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
-      <li><b>Organiza tu computadora</b>Pega el Prompt 2 en Claude Code: crea tus 3 carpetas y deja todo instalado.</li>
-      <li><b>Sube tu material</b>Tus videos grabados en la carpeta 01 y los videos que te inspiran en la 02.</li>
-      <li><b>Pide tu edición</b>Escribe "edita mi último video" y lo encuentras listo en la carpeta 03.</li>
-    </ol>
+    <div data-only="cel">
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><b>Editas desde tu celular, en la app de Claude.</b> Subes tu video a una conversación, pegas tu prompt de editor y Claude lo edita en una computadora en la nube: corta, subtitula, agrega efectos y sonidos, y te devuelve el video listo para descargar. No instalas nada. Requiere un plan de pago de Claude.</div></div>
+      <ol class="steps">
+        <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
+        <li><b>Abre una conversación</b>En la app de Claude abre una conversación nueva y pega tu prompt de editor.</li>
+        <li><b>Sube tu video</b>Toca el clip y elige tu video de tu galería. Si quieres, sube también un video de referencia.</li>
+        <li><b>Aprueba y descarga</b>Claude te propone un plan de edición, lo apruebas y descargas tu video terminado.</li>
+      </ol>
+      <div class="avisos"><p class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ten en cuenta antes de empezar</p><ul>
+        <li><b>Plan de pago de Claude.</b> La edición de video necesita un plan de pago. Si en una conversación Claude te responde que no puede trabajar con tu video, revisa que tu plan lo incluya.</li>
+        <li><b>Cada conversación empieza de cero.</b> Claude no recuerda tu estilo de una conversación a otra: pega tu prompt de editor al inicio de cada una.</li>
+        <li><b>Sube tu video con buena señal.</b> Usa wifi. Los videos largos o muy pesados tardan más o pueden no subir completos. Si Claude te dice que el archivo llegó vacío o cortado, vuelve a subirlo.</li>
+        <li><b>Descarga tu video terminado.</b> Guárdalo en tu galería apenas esté listo; la conversación no reemplaza tu galería.</li>
+        <li><b>Música con derechos de autor.</b> No pidas canciones famosas dentro del video: Instagram o TikTok pueden silenciarlo. Agrega la canción en tendencia al publicar.</li>
+        <li><b>Revisa siempre antes de publicar.</b> Mira el video completo y lee los subtítulos: la IA puede equivocarse en una palabra o un nombre.</li>
+      </ul></div>
+    </div>
+    <div data-only="pc">
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><div><b>Editas desde tu computadora con Claude Code.</b> Claude Code es la versión de Claude que trabaja dentro de tu computadora: abre tus carpetas, corta, subtitula y exporta tus videos, y recuerda tu marca cada vez que lo abres. Ideal si editas muchos videos por semana. Requiere un plan de pago de Claude (Pro o Max).</div></div>
+      <ol class="steps">
+        <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
+        <li><b>Organiza tu computadora</b>Pega el Prompt 2 en Claude Code: crea tus 3 carpetas y deja todo instalado.</li>
+        <li><b>Sube tu material</b>Tus videos grabados en la carpeta 01 y los videos que te inspiran en la 02.</li>
+        <li><b>Pide tu edición</b>Escribe "edita mi último video" y lo encuentras listo en la carpeta 03.</li>
+      </ol>
+      <div class="avisos"><p class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ten en cuenta antes de empezar</p><ul>
+        <li><b>Computadora y plan.</b> Necesitas una computadora Mac o Windows, un plan Pro o Max de Claude y tener Claude Code instalado. La instalación se hace una sola vez.</li>
+        <li><b>Lee antes de aprobar.</b> Claude Code te pide permiso antes de instalar programas o tocar archivos. Lee qué va a hacer y aprueba solo lo que entiendas; si tienes dudas, pregúntale.</li>
+        <li><b>Abre Claude Code dentro de tu carpeta de estudio.</b> Así recuerda tu marca y tu estilo cada vez. Si lo abres en otra carpeta, no sabrá que es tu editor.</li>
+        <li><b>Tus originales no se tocan.</b> La carpeta 01 es tu respaldo: Claude no borra ni cambia esos videos. Aun así, guarda una copia de lo importante.</li>
+        <li><b>Espacio en tu computadora.</b> Los videos pesan mucho. Deja espacio libre y, de vez en cuando, mueve a un disco o a la nube los videos que ya publicaste.</li>
+        <li><b>Si cambias tu estilo aquí,</b> copia de nuevo el Prompt 1 y pídele a Claude Code: "reemplaza mi CLAUDE.md con este editor".</li>
+        <li><b>Música con derechos de autor.</b> No uses canciones famosas dentro del video: agrega la canción en tendencia al publicar.</li>
+        <li><b>Revisa siempre antes de publicar.</b> Mira el video completo y lee los subtítulos: la IA puede equivocarse en una palabra o un nombre.</li>
+      </ul></div>
+    </div>
 
     <div id="noBrand" class="nobrand" hidden></div>
 
@@ -208,7 +263,27 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
       <p class="eyebrow">Tus prompts de edición</p>
       <h2>Tu editor personal, listo</h2>
       <p class="lead" style="margin-bottom:18px">Se arman solos con tu marca de Proyecto Maestro y con lo que elegiste arriba. Cada vez que cambies algo, vuelve a copiarlos.</p>
-      <div class="ogrid">
+      <div class="ogrid" data-only="cel">
+        <article class="pc">
+          <span class="k">Tu prompt · Desde el celular</span>
+          <h3>Tu editor de video en el celular</h3>
+          <p>Le da a Claude el rol de editor profesional experto en efectos virales y tendencias, trabajando como en CapCut, con tus colores, tus tipografías, tu voz y tu estilo. Pégalo al inicio de cada conversación de edición.</p>
+          <pre id="p3"></pre>
+          <div class="row"><button class="btn vino" type="button" data-copy="p3">Copiar prompt</button><button class="btn" type="button" data-dl="p3">Descargar</button></div>
+        </article>
+        <article class="pc">
+          <span class="k">Antes de subir tu video</span>
+          <h3>Consejos para editar desde el celular</h3>
+          <ul class="tips">
+            <li><b>Graba vertical</b>9:16, en 1080p y a 30 cuadros por segundo. Así no hay que recortar nada.</li>
+            <li><b>Mientras más corto, mejor</b>Los videos cortos suben y se editan más rápido. Si tu video es largo, súbelo en partes.</li>
+            <li><b>Una conversación por video</b>Abre una conversación nueva para cada video o tanda de videos y pega tu prompt al inicio.</li>
+            <li><b>Guarda tu prompt a mano</b>Pégalo en las Notas de tu celular para copiarlo rápido cada vez.</li>
+            <li><b>Descarga y publica</b>Guarda el video terminado en tu galería y súbelo a Instagram o TikTok. La canción en tendencia la agregas allí.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="ogrid" data-only="pc">
         <article class="pc">
           <span class="k">Prompt 1 · Tu editor</span>
           <h3>Editor de video de alta gama</h3>
@@ -257,7 +332,7 @@ var GRADE=[["calido","Cálido natural","rgba(255,170,90,.18)"],["limpio","Limpio
 /* ---------- estado ---------- */
 var S={t:{fam:"elegante",f:"Playfair Display",c:"#FFFFFF"},s:{fam:"moderna",f:"Montserrat",c:"#FFFFFF",hl:"",st:"pop",may:false},a:{fam:"script",f:"Great Vibes",c:""},
   fx:["zoom","whip","leak"],snd:["whoosh","pop","ding"],stk:["flecha","subrayado","brillos"],
-  fmt:"reel",dur:"30",ritmo:"dinamico",silencios:true,mus:"crece",grade:"calido",portada:true,ts:0};
+  modo:"cel",fmt:"reel",dur:"30",ritmo:"dinamico",silencios:true,mus:"crece",grade:"calido",portada:true,ts:0};
 var TAB="tipo", sub="t";
 
 /* ---------- fuentes ---------- */
@@ -380,7 +455,8 @@ function body(){ var h="", c=B.c;
     h+='<div class="sec"><h3>Cortar silencios y muletillas</h3><p class="hint">Quita los "eh", "este", "o sea" y las pausas largas.</p>'+seg("silencios",[["true","Sí, quítalos"],["false","No, déjalo natural"]])+'</div>';
     h+='<div class="sec"><h3>Portada</h3>'+seg("portada",[["true","Crear portada con mi marca"],["false","Sin portada"]])+'</div>'; }
   $("#pbody").innerHTML=h; }
-function all(){ tabs(); body(); paintPhone(); prompts(); }
+function modo(){ $("#app").setAttribute("data-modo",S.modo); Array.prototype.forEach.call(document.querySelectorAll("[data-modo]"),function(b){ if(b.tagName==="BUTTON"){ var on=b.dataset.modo===S.modo; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); } }); }
+function all(){ modo(); tabs(); body(); paintPhone(); prompts(); }
 
 /* ---------- prompts ---------- */
 function nm(list,k){ var x=list.filter(function(i){ return i[0]===k; })[0]; return x?x[1]:k; }
@@ -407,9 +483,9 @@ function styleBlock(){ var s=S.s, c=B.c;
   "RITMO: "+{calmado:"calmado y cinematográfico: cortes cada 3 a 5 segundos, movimientos suaves",dinamico:"dinámico: un cambio visual cada 2 a 3 segundos",viral:"muy rápido, viral: un cambio visual cada 1 a 2 segundos"}[S.ritmo]+".",
   "SILENCIOS Y MULETILLAS: "+(String(S.silencios)==="true"?"córtalos (pausas de más de 0,4 s, \"eh\", \"este\", \"o sea\"), sin que la voz suene robótica.":"déjalos naturales; corta solo errores claros."),
   "PORTADA: "+(String(S.portada)==="true"?"crea una portada 1080x1920 con el gancho en la tipografía de títulos y los colores de la marca, con el texto dentro del recuadro central 1080x1350 para que se vea bien en el feed.":"no hace falta.")].join("\n"); }
-function p1(){ return [
+function p1(m){ var cel=m==="cel"; return [
 "ROL",
-"Eres mi editor de video profesional de alta gama. Tienes años editando contenido para marcas personales en Instagram Reels, TikTok y YouTube Shorts. Dominas el ritmo, la retención, los efectos virales y las tendencias del momento. Trabajas como un editor profesional de CapCut (línea de tiempo, capas, cortes, keyframes, subtítulos automáticos, efectos y transiciones), pero aquí lo haces desde mi computadora con Claude Code, usando FFmpeg, Python y Whisper para transcribir.",
+"Eres mi editor de video profesional de alta gama. Tienes años editando contenido para marcas personales en Instagram Reels, TikTok y YouTube Shorts. Dominas el ritmo, la retención, los efectos virales y las tendencias del momento. Trabajas como un editor profesional de CapCut (línea de tiempo, capas, cortes, keyframes, subtítulos automáticos, efectos y transiciones), pero aquí lo haces "+(cel?"en esta conversación de Claude, que trabaja en una computadora en la nube con FFmpeg, Python y Whisper para transcribir. Yo te escribo y te subo mis videos desde mi celular.":"desde mi computadora con Claude Code, usando FFmpeg, Python y Whisper para transcribir.")+"",
 "",
 "MI MARCA (de mi Proyecto Maestro)",
 brandBlock(),
@@ -417,11 +493,16 @@ brandBlock(),
 "MI ESTILO DE EDICIÓN (lo elegí en mi Estudio de Edición)",
 styleBlock(),
 "",
-"MIS CARPETAS",
+].concat(cel?[
+"MIS ARCHIVOS",
+"- Te subo mis videos grabados directamente en esta conversación. Nunca modifiques el original: trabaja siempre sobre una copia.",
+"- Si te subo un video de referencia, analiza su ritmo, cortes, textos, efectos y sonidos para entender el estilo que busco. No lo copies: adapta la idea a mi marca.",
+"- Me entregas cada video terminado aquí mismo, como archivo para descargar en mi celular, con nombre AAAA-MM-DD_tema-corto.mp4, junto con su portada.",
+""]:["MIS CARPETAS",
 "- \"01 Videos grabados sin editar\": mis videos en bruto. Nunca los borres, muevas ni sobrescribas.",
 "- \"02 Referencias\": videos que me inspiran. Analiza su ritmo, cortes, textos, efectos y sonidos para entender el estilo que busco. No los copies: adapta la idea a mi marca.",
 "- \"03 Videos creados\": aquí guardas cada video terminado, su portada y un archivo .srt con los subtítulos. Nombre: AAAA-MM-DD_tema-corto.mp4",
-"",
+""]).concat([
 "FÓRMULA VIRAL QUE APLICAS SIEMPRE",
 "1. Gancho en los primeros 3 segundos: la frase más fuerte del video al inicio, en pantalla grande con la tipografía de títulos, con un zoom punch o un sonido que frene el scroll. Si el gancho está más adelante en mi grabación, muévelo al inicio.",
 "2. Interrupción de patrón: cambia algo en pantalla según mi ritmo (zoom, corte, texto, sticker, sonido) para que nadie se vaya.",
@@ -432,12 +513,12 @@ styleBlock(),
 "7. Audio: mi voz siempre clara y protagonista (alrededor de -14 LUFS). La música va unos 18 dB por debajo de la voz y baja sola cuando hablo. Los efectos de sonido son cortos y acompañan, no tapan.",
 "",
 "CÓMO TRABAJAMOS CADA VIDEO",
-"1. Cuando te pida editar, revisa la carpeta 01 y dime qué videos ves (nombre, duración). Si no te digo cuál, toma el más reciente.",
+cel?"1. Cuando te suba un video, dime qué recibiste (duración y orientación). Si el archivo llegó vacío o cortado, pídeme que lo suba de nuevo.":"1. Cuando te pida editar, revisa la carpeta 01 y dime qué videos ves (nombre, duración). Si no te digo cuál, toma el más reciente.",
 "2. Transcribe el audio con Whisper y muéstrame el texto.",
 "3. Antes de editar, dame un PLAN DE EDICIÓN corto: el gancho elegido, la estructura con tiempos, dónde van los efectos, sonidos, stickers y palabras de acento. Espera mi aprobación.",
-"4. Edita y exporta un primer borrador a la carpeta 03 (H.264, alta calidad, 30 fps, audio AAC 48 kHz).",
+"4. Edita y "+(cel?"entrégame un primer borrador aquí en la conversación":"exporta un primer borrador a la carpeta 03")+" (H.264, alta calidad, 30 fps, audio AAC 48 kHz).",
 "5. Muéstrame 3 capturas clave (gancho, mitad y final) para revisar sin abrir el video, y pregúntame qué ajustar.",
-"6. Aplica mis cambios y deja la versión final con su portada y su archivo .srt.",
+cel?"6. Aplica mis cambios y entrégame la versión final con su portada, lista para descargar y publicar.":"6. Aplica mis cambios y deja la versión final con su portada y su archivo .srt.",
 "",
 "REGLAS",
 "- Usa solo las tipografías, colores y estilo de arriba. Si una tipografía no está instalada, descárgala de Google Fonts.",
@@ -445,8 +526,8 @@ styleBlock(),
 "- Los efectos de sonido los creas tú o los tomas de bibliotecas libres (Pixabay, Freesound con licencia CC0).",
 "- Nada exagerado: el estilo es de alta gama. Un efecto bien puesto vale más que diez.",
 "- Respeta mi forma de hablar. Si corriges un subtítulo, que diga exactamente lo que digo.",
-"- Antes de instalar algo o borrar un archivo, pregúntame.",
-"- Escríbeme en español, claro y sin tecnicismos."].join("\n"); }
+cel?"- Si mi video es muy largo o pesado, dímelo y lo trabajamos por partes.":"- Antes de instalar algo o borrar un archivo, pregúntame.",
+"- Escríbeme en español, claro y sin tecnicismos."]).join("\n"); }
 function p2(){ var f="Estudio de Edición "+B.nombre.replace(/[\\\/:*?"<>|]/g,"").trim();
   return [
 "IMPORTANTE: este prompt se usa en Claude Code desde tu computadora (Mac o Windows). No funciona en el chat normal de Claude ni en el teléfono.",
@@ -475,20 +556,22 @@ function p2(){ var f="Estudio de Edición "+B.nombre.replace(/[\\\/:*?"<>|]/g,""
 "Cuando termines, dime en 4 pasos cortos cómo usar mi estudio: dónde pongo mis videos, dónde pongo mis referencias, qué te escribo para editar (por ejemplo \"edita mi último video\") y dónde encuentro el resultado. Recuérdame que para trabajar debo abrir Claude Code dentro de la carpeta \""+f+"\".",
 "",
 "INICIO DEL EDITOR",
-p1(),
+p1("pc"),
 "FIN DEL EDITOR"].join("\n"); }
 var P={};
-function prompts(){ if(!B) return; P.p1=L.sealed(p1()); P.p2=L.sealed(p2());
+function prompts(){ if(!B) return; P.p1=L.sealed(p1("pc")); P.p2=L.sealed(p2()); P.p3=L.sealed(p1("cel"));
+  $("#p3").textContent=CAN?P.p3:P.p3.slice(0,520)+"\n\n…";
   $("#p1").textContent=CAN?P.p1:P.p1.slice(0,520)+"\n\n…";
   $("#p2").textContent=CAN?P.p2:P.p2.slice(0,520)+"\n\n…"; }
 
 /* ---------- guardar ---------- */
 var svT; function save(){ S.ts=Date.now(); try{ localStorage.setItem("pm-edicion",JSON.stringify(S)); }catch(e){} if(DEMO||!CAN) return; clearTimeout(svT); svT=setTimeout(function(){ L.cloudPut("edicion",S); },900); }
-function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); ["fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
+function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); ["modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
 function toggle(arr,k,max){ var i=arr.indexOf(k); if(i>-1) arr.splice(i,1); else { if(arr.length>=max){ L.toast("Máximo "+max+". Quita uno para elegir otro."); return false; } arr.push(k); } return true; }
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",function(e){ var t;
+  if((t=e.target.closest("button[data-modo]"))){ S.modo=t.dataset.modo; modo(); save(); return; }
   if((t=e.target.closest("[data-tab]"))){ TAB=t.dataset.tab; tabs(); body(); if(TAB!=="fx") showFx(""); return; }
   if((t=e.target.closest("[data-role]"))){ sub=t.dataset.role; body(); return; }
   if((t=e.target.closest("[data-fam]"))){ var r=t.dataset.fam; S[r].fam=t.dataset.v; var lst=t.dataset.v==="marca"?[[B.fontsReal.t||B.fontsReal.b||B.fontsReal.a]]:FONTS[t.dataset.v].l; S[r].f=lst[0][0]; if(t.dataset.v==="marca") L.loadFont(S[r].f).then(paintPhone); body(); paintPhone(); prompts(); save(); return; }
@@ -502,7 +585,7 @@ document.addEventListener("click",function(e){ var t;
   if((t=e.target.closest("[data-stk]"))){ if(toggle(S.stk,t.dataset.stk,6)){ play("pop"); } body(); paintPhone(); prompts(); save(); return; }
   if((t=e.target.closest("[data-set]"))){ var v=t.dataset.v; S[t.dataset.set]=v==="true"?true:v==="false"?false:v; body(); paintPhone(); prompts(); save(); return; }
   if((t=e.target.closest("[data-copy]"))){ if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para copiar tus prompts":"Incluido en Proyecto Maestro completo"); return; } L.copy(P[t.dataset.copy],function(){ L.toast("Prompt copiado ♡"); }); return; }
-  if((t=e.target.closest("[data-dl]"))){ if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para descargar":"Incluido en Proyecto Maestro completo"); return; } var id=t.dataset.dl, a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([P[id]],{type:"text/markdown;charset=utf-8"})); a.download=id==="p1"?"Prompt-1-mi-editor-de-video.md":"Prompt-2-organiza-mi-computadora.md"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800); return; }
+  if((t=e.target.closest("[data-dl]"))){ if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para descargar":"Incluido en Proyecto Maestro completo"); return; } var id=t.dataset.dl, a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([P[id]],{type:"text/markdown;charset=utf-8"})); a.download={p1:"Prompt-1-mi-editor-de-video.md",p2:"Prompt-2-organiza-mi-computadora.md",p3:"Prompt-mi-editor-desde-el-celular.md"}[id]; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800); return; }
 });
 $("#safeBtn").addEventListener("click",function(){ var on=$("#safe").classList.toggle("on"); this.classList.toggle("on",on); });
 $("#sndAll").addEventListener("click",function(){ S.snd.forEach(function(k,i){ setTimeout(function(){ play(k); },i*700); }); });
