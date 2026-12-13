@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700;800&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Aurantiaca';src:url('fonts/Aurantiaca.woff') format('woff'),url('fonts/Aurantiaca.ttf') format('truetype');font-display:swap}
-:root{--ivory:#FAF6F1;--sand:#E9DFC9;--olive:#6B705C;--champ:#D9C7A6;--vino:#5B343B;--ink:#2A2624;--paper:#FFFDF9;--gold:linear-gradient(135deg,#8C6A2E,#C9A45C 40%,#E8D3A0 55%,#B08A44 75%,#7A5A24);--disp:'Cinzel',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--hand:'Caveat','Segoe Print',cursive}
+:root{--ivory:#FAF6F1;--sand:#E9DFC9;--olive:#6B705C;--champ:#D9C7A6;--vino:#5B343B; --verde:#5E6650; --salvia:#DADBC6;--ink:#2A2624;--paper:#FFFDF9;--gold:linear-gradient(135deg,#8C6A2E,#C9A45C 40%,#E8D3A0 55%,#B08A44 75%,#7A5A24);--disp:'Cinzel',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--hand:'Caveat','Segoe Print',cursive}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,rgba(217,199,166,.35),transparent 60%),radial-gradient(900px 420px at -10% 30%,rgba(91,52,59,.06),transparent 60%),var(--ivory)}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,rgba(217,199,166,.35),transparent 60%),radial-gradient(900px 420px at -10% 30%,rgba(107,112,92,.10),transparent 60%),var(--ivory)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(250,246,241,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--champ)}
 .top>a img{height:38px;width:auto;display:block}
 .top .ttl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vino);white-space:nowrap}
@@ -29,10 +29,10 @@ h1{font-family:var(--disp);font-weight:500;font-size:clamp(28px,4.6vw,42px);line
 h1 em{font-family:'Aurantiaca',cursive;font-style:normal;color:var(--vino);font-size:1.25em;font-weight:400;margin-left:6px}
 h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;margin:0 0 6px}
 .lead{margin:0;font-size:14.5px;line-height:1.6;max-width:720px}
-.note{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--champ);border-left:3px solid var(--vino);padding:14px 16px;margin:0 0 22px;font-size:13.5px;line-height:1.55}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--champ);border-left:3px solid var(--verde);padding:14px 16px;margin:0 0 22px;font-size:13.5px;line-height:1.55}
 .note svg{flex:0 0 22px;width:22px;height:22px;color:var(--vino)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--olive);border-radius:999px;background:transparent;color:var(--olive);font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer}
-.btn.vino{background:var(--vino);border-color:var(--vino);color:var(--ivory)}.btn[disabled]{opacity:.5}.btn:active{transform:scale(.98)}
+.btn.vino{background:var(--verde);border-color:var(--verde);color:var(--ivory)}.btn[disabled]{opacity:.5}.btn:active{transform:scale(.98)}
 .mini{font-size:11.5px;color:var(--olive);margin:8px 0 0;line-height:1.45}
 .lock-card{max-width:520px;margin:6vh auto;text-align:center;background:var(--paper);border:1px solid var(--champ);padding:32px 24px}
 .lock-card h2{font-size:28px;margin:8px 0 10px}.lock-card p{font-size:14.5px;line-height:1.6;margin:0 0 16px}
@@ -57,7 +57,7 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .phone{width:300px;aspect-ratio:9/16;border-radius:34px;padding:9px;background:#1b1716;box-shadow:0 30px 60px -28px rgba(42,38,36,.55),inset 0 0 0 1px #3a3230}
 .screen{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#3b2c2a}
 .scene{position:absolute;inset:-6%;background:radial-gradient(60% 45% at 50% 42%,rgba(255,236,214,.55),transparent 70%),radial-gradient(40% 30% at 50% 36%,#d9b79a,transparent 72%),linear-gradient(160deg,var(--b1,#5B343B),var(--b2,#2A2624) 70%);}
-.scene::after{content:"";position:absolute;left:50%;bottom:6%;width:58%;height:58%;transform:translateX(-50%);background:radial-gradient(50% 22% at 50% 22%,rgba(30,22,20,.75),transparent 72%),radial-gradient(70% 60% at 50% 95%,rgba(30,22,20,.8),transparent 70%);filter:blur(2px)}
+.person{position:absolute;z-index:2;left:50%;bottom:0;width:78%;height:66%;transform:translateX(-50%);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23382826'/><stop offset='1' stop-color='%23140e0d'/></linearGradient></defs><path fill='url(%23g)' d='M100 40c-24 0-40 19-40 45 0 20 9 36 22 43l-2 14c-30 6-56 20-66 46-6 16-8 60-8 112h188c0-52-2-96-8-112-10-26-36-40-66-46l-2-14c13-7 22-23 22-43 0-26-16-45-40-45z'/><path fill='%23241917' d='M58 84c-2-30 16-52 44-52 26 0 44 20 42 50-6-14-18-24-34-26-20 2-38 12-52 28z'/></svg>") center bottom/contain no-repeat;filter:drop-shadow(0 0 18px rgba(255,220,190,.18))}
 .grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
 .safe{position:absolute;inset:0;pointer-events:none;opacity:0;transition:.2s}
 .safe.on{opacity:1}
@@ -75,8 +75,33 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .ui-b small{display:block;font-weight:400;opacity:.8;margin-top:3px}
 .stage-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chipbtn{border:1px solid var(--champ);background:var(--paper);border-radius:999px;padding:8px 12px;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--olive);cursor:pointer}
-.chipbtn.on{background:var(--vino);border-color:var(--vino);color:var(--ivory)}
+.chipbtn.on{background:var(--verde);border-color:var(--verde);color:var(--ivory)}
 
+.bigT{position:absolute;z-index:1;left:-4%;right:-4%;top:33%;text-align:center;font:900 92px/0.85 Anton,'Archivo Black',Impact,sans-serif;letter-spacing:-.01em;color:var(--acc,#C9A45C);opacity:0;text-transform:uppercase}
+/* animaciones de texto */
+.an-detras .bigT{animation:anDet 2.8s ease-out infinite}
+@keyframes anDet{0%{opacity:0;transform:translateY(40px) scale(.9)}22%,82%{opacity:1;transform:none}100%{opacity:0}}
+.an-detras #tV{opacity:.0}
+.an-diagonal #tV{animation:anDiag 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes anDiag{0%{opacity:0;transform:translate(-40%,30%) rotate(-10deg)}30%,100%{opacity:1;transform:rotate(-10deg)}}
+.an-maquina #tV{animation:anTyp 3s steps(24) infinite}
+@keyframes anTyp{0%{clip-path:inset(0 100% 0 0)}60%,100%{clip-path:inset(0 0 0 0)}}
+.an-rebote #tV{transform-origin:20% 60%;animation:anReb 1.8s infinite}
+@keyframes anReb{0%{transform:scale(0)}25%{transform:scale(1.15)}38%{transform:scale(.94)}50%,100%{transform:scale(1)}}
+.an-deslizar #tV{animation:anSl 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes anSl{0%{transform:translateX(-140%)}35%,100%{transform:none}}
+.an-zoomt #tV{animation:anZt 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes anZt{0%{transform:scale(2.4);filter:blur(8px);opacity:0}35%,100%{transform:none;filter:none;opacity:1}}
+.an-mascara #tV{animation:anMk 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes anMk{0%{clip-path:inset(0 0 100% 0);transform:translateY(14px)}40%,100%{clip-path:inset(0 0 0 0);transform:none}}
+.an-relleno #tTxt{-webkit-text-stroke:1.4px var(--tc,#fff);animation:anRell 2.6s infinite}
+@keyframes anRell{0%,35%{color:transparent}70%,100%{}}
+.an-brillo #tTxt{background:linear-gradient(100deg,var(--tc,#fff) 38%,#FFF4D2 50%,var(--tc,#fff) 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:anBr 2.2s linear infinite}
+@keyframes anBr{0%{color:transparent;background-position:120% 0}100%{color:transparent;background-position:-60% 0}}
+.an-resalte #aV{background:linear-gradient(transparent 58%,var(--hlc,rgba(201,164,92,.6)) 58%) no-repeat;background-size:0% 100%;animation:anRes 2.4s ease-out infinite}
+@keyframes anRes{0%,25%{background-size:0% 100%}60%,100%{background-size:100% 100%}}
+.an-mixto #tTxt .k{font-family:var(--af);color:var(--acc);font-size:1.35em;font-weight:400;text-transform:none}
+.an-mixto #tTxt{text-transform:uppercase;font-size:.85em;letter-spacing:.06em}
 /* efectos en la escena */
 .fx-zoom .scene{animation:fxZoom 1.6s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes fxZoom{0%,55%{transform:scale(1)}60%{transform:scale(1.18)}100%{transform:scale(1.18)}}
@@ -111,7 +136,7 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .ptabs::-webkit-scrollbar{display:none}
 .ptabs button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 14px;border:0;background:none;font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);cursor:pointer;border-bottom:2px solid transparent}
 .ptabs button svg{width:22px;height:22px}
-.ptabs button.on{color:var(--vino);border-bottom-color:var(--vino)}
+.ptabs button.on{color:var(--verde);border-bottom-color:var(--verde)}
 .pbody{padding:20px}
 .sec{margin:0 0 20px}
 .sec h3{font:700 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vino);margin:0 0 4px}
@@ -123,22 +148,22 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .ft{border:1px solid var(--champ);background:#fff;padding:14px 8px 10px;text-align:center;cursor:pointer;min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative}
 .ft .s{font-size:25px;line-height:1.05;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ft .n{font:600 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
-.ft.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.ft.on{border-color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
 .ft .tag{position:absolute;top:5px;right:6px;font:700 8px var(--sans);letter-spacing:.12em;color:var(--vino);text-transform:uppercase}
 .sw{display:flex;flex-wrap:wrap;gap:8px}
 .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--champ);cursor:pointer}
-.sw button.on{box-shadow:0 0 0 2px var(--vino)}
+.sw button.on{box-shadow:0 0 0 2px var(--verde)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .cd{border:1px solid var(--champ);background:#fff;padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);position:relative}
 .cd b{display:block;font-size:12.5px;margin-bottom:3px}
 .cd span{display:block;font-size:11px;color:var(--olive);line-height:1.4}
-.cd.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.cd.on{border-color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
 .cd.on::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--vino);font-weight:800}
 .cd .play{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
 .stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .st{border:1px solid var(--champ);background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:8px}
 .st svg{width:100%;height:100%}
-.st.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.st.on{border-color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
 .st small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:600 8px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
 .cnt{font:700 10px var(--sans);color:var(--vino);letter-spacing:.1em;margin-left:6px}
 
@@ -149,9 +174,9 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .modes button svg{flex:0 0 34px;width:34px;height:34px;color:var(--vino)}
 .modes button b{display:block;font-family:var(--disp);font-weight:500;font-size:19px;color:var(--vino);line-height:1.15}
 .modes button small{display:block;font-size:12px;color:var(--olive);margin-top:3px}
-.modes button.on{background:var(--vino);border-color:var(--vino)}
+.modes button.on{background:var(--verde);border-color:var(--verde)}
 .modes button.on b,.modes button.on small,.modes button.on svg{color:var(--ivory)}
-.modes button.on::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--vino)}
+.modes button.on::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--verde)}
 #app[data-modo="cel"] [data-only="pc"],#app[data-modo="pc"] [data-only="cel"]{display:none}
 .tips{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .tips li{font-size:13px;line-height:1.5;padding-left:18px;position:relative}
@@ -164,6 +189,43 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 @media (max-width:760px){.avisos ul{grid-template-columns:1fr}}
 .avisos li{font-size:13px;line-height:1.5}
 .avisos li b{color:var(--vino)}
+/* estructura */
+.cd .flow{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.flow i{font-style:normal;font:700 9px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--salvia);color:var(--verde);padding:4px 7px;border-radius:999px}
+.flow i:first-child{background:var(--verde);color:var(--ivory)}.flow i:last-child{background:#B08A44;color:#fff}
+.inp{width:100%;min-height:42px;border:1px solid var(--champ);padding:0 12px;font:inherit;font-size:13.5px;background:#fff}
+textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
+/* referencias */
+.refs{margin-top:34px}
+.refgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.refgrid{grid-template-columns:minmax(0,1fr)}}
+.addref{background:var(--paper);border:1px solid var(--champ);padding:20px;position:relative}
+.addref::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--champ);background:#fff;padding:22px 14px;text-align:center;cursor:pointer;font-size:13px;color:var(--olive)}
+.drop svg{width:30px;height:30px;color:var(--vino)}
+.drop b{color:var(--vino);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.rprev{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;margin:12px 0 0}
+.rprev[hidden]{display:none}
+.rprev video{width:120px;aspect-ratio:9/16;object-fit:cover;background:#1b1716;border-radius:10px}
+.likes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.likes button{border:1px solid var(--champ);background:#fff;border-radius:999px;padding:7px 11px;font:600 11px var(--sans);color:var(--ink);cursor:pointer}
+.likes button.on{background:var(--verde);border-color:var(--verde);color:var(--ivory)}
+.lbl{font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:block;margin:12px 0 5px}
+.reflist{display:flex;flex-direction:column;gap:12px}
+.ver{display:flex;align-items:center;gap:10px;background:var(--verde);color:var(--ivory);padding:12px 16px;font-size:12.5px}
+.ver b{font-family:var(--disp);font-weight:500;font-size:17px}
+.rc{background:var(--paper);border:1px solid var(--champ);padding:14px;display:grid;grid-template-columns:64px 1fr;gap:12px}
+.rc .th{width:64px;aspect-ratio:9/16;background:#1b1716 center/cover;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#C9A45C}
+.rc .th svg{width:22px;height:22px}
+.rc h4{margin:0 0 3px;font-size:13.5px;color:var(--vino)}
+.rc h4 a{color:var(--olive);font-size:11px;font-weight:600;margin-left:6px}
+.rc .tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.rc .tags i{font-style:normal;font:700 9px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--sand);color:var(--vino);padding:3px 7px;border-radius:999px}
+.rc p{margin:4px 0;font-size:12.5px;line-height:1.45}
+.rc details{margin-top:6px;font-size:12.5px}
+.rc summary{cursor:pointer;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
+.rc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.empty{border:1px dashed var(--champ);padding:20px;text-align:center;font-size:13px;color:var(--olive);background:#fff}
 /* prompts */
 .out{margin-top:34px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -240,9 +302,9 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
     <section class="studio">
       <div class="stage">
         <div class="phone" id="phone"><div class="screen" id="screen">
-          <div class="scene" id="scene"></div>
+          <div class="scene" id="scene"><div class="bigT" id="bigT">MARCA</div><div class="person"></div></div>
           <div class="grade" id="grade"></div>
-          <div class="ttl-v" id="tV"><span id="tTxt">El error que te hace perder ventas</span><span class="acc-v" id="aV">sin saberlo</span></div>
+          <div class="ttl-v" id="tV"><span id="tTxt">El error que te hace <span class="k">perder ventas</span></span><span class="acc-v" id="aV">sin saberlo</span></div>
           <div class="cap-v" id="cV"></div>
           <div id="stkV"></div>
           <div class="ui-r"><i></i><i></i><i></i></div>
@@ -256,6 +318,34 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
       <div class="panel">
         <div class="ptabs" id="ptabs" role="tablist"></div>
         <div class="pbody" id="pbody"></div>
+      </div>
+    </section>
+
+    <section class="refs" id="refsSec">
+      <p class="eyebrow">Mis videos referencia</p>
+      <h2>Tu editor aprende de lo que te inspira</h2>
+      <p class="lead" style="margin-bottom:18px">Agrega un video que te encante y marca qué te gusta de él. Cada referencia que guardas se suma a tu editor y queda grabada en tu cuenta, así tu estilo va creciendo video a video.</p>
+      <div class="refgrid">
+        <div class="addref">
+          <h3 style="font-family:var(--disp);font-weight:500;color:var(--vino);font-size:20px;margin:0 0 10px">Agregar una referencia</h3>
+          <label class="drop" for="refFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><b>Adjuntar video</b>Desde tu galería o tu computadora</label>
+          <input id="refFile" type="file" accept="video/*" hidden>
+          <div class="rprev" id="refPrev" hidden><video id="refVid" muted playsinline controls></video><div><p class="mini" style="margin:0">Tu video se queda en tu dispositivo: Proyecto Maestro solo guarda una miniatura y lo que te gusta.</p></div></div>
+          <label class="lbl" for="refUrl">O pega el link del video</label>
+          <input class="inp" id="refUrl" type="url" placeholder="https://www.instagram.com/reel/...">
+          <label class="lbl" for="refName">Nombre de la referencia</label>
+          <input class="inp" id="refName" type="text" maxlength="60" placeholder="Ej.: Reel de @cuenta con letras detrás">
+          <span class="lbl">¿Qué te gusta de este video?</span>
+          <div class="likes" id="refLikes"></div>
+          <label class="lbl" for="refNote">Cuéntalo con tus palabras</label>
+          <textarea class="inp" id="refNote" maxlength="600" placeholder="Ej.: me encanta el whoosh cuando cambia de toma, las letras gigantes detrás de ella y que los subtítulos salen en caja dorada."></textarea>
+          <div class="row" style="margin-top:12px"><button class="btn vino" type="button" id="refSave">Guardar en mi editor</button></div>
+        </div>
+        <div>
+          <div class="ver" id="verBox"></div>
+          <div class="reflist" id="refList" style="margin-top:12px"></div>
+          <p class="mini">Para que tu editor la estudie a fondo, toca "Prompt para analizarla", pégalo en Claude junto con el video y guarda aquí lo que te responda en "Lo que encontró Claude". Después vuelve a copiar tu prompt de editor.</p>
+        </div>
       </div>
     </section>
 
@@ -326,12 +416,16 @@ var SUBS=[["pop","Palabra por palabra","Cada palabra aparece con un pequeño sal
 var FX=[["zoom","Zoom punch","Acercamiento rápido para remarcar una frase."],["ken","Zoom lento","Movimiento suave tipo documental."],["shake","Sacudida","Golpe de cámara en el momento clave."],["flash","Flash blanco","Destello entre dos tomas."],["glitch","Glitch","Interferencia digital de un instante."],["whip","Barrido","Transición rápida con desenfoque."],["blur","Entrada desenfocada","La imagen aparece enfocándose."],["ramp","Cambio de velocidad","De normal a cámara rápida en un segundo."],["split","Pantalla dividida","Dos tomas a la vez: antes y después."],["leak","Luz cálida","Destello de luz dorada sobre la toma."],["bw","Blanco y negro a color","Empieza sin color y se enciende."],["freeze","Congelar imagen","Pausa con marco para remarcar."]];
 var SND=[["whoosh","Whoosh","Para transiciones y textos que entran."],["pop","Pop","Cuando aparece una palabra o un sticker."],["ding","Ding","Idea clave o dato importante."],["click","Clic","Cambio de tema o lista."],["typing","Teclado","Mientras se escribe un texto."],["boom","Impacto grave","Revelación o frase fuerte."],["shutter","Cámara","Foto, antes y después."],["cash","Caja registradora","Ventas, precios, resultados."],["riser","Subida","Tensión antes del gancho final."],["bubble","Burbuja","Detalle suave y simpático."],["swipe","Deslizar","Pasar de una toma a otra."],["notif","Notificación","Mensaje, DM, comentario."]];
 var STK=[["flecha","Flecha"],["circulo","Círculo"],["subrayado","Subrayado"],["brillos","Brillos"],["corazon","Corazón"],["check","Check"],["exclama","Atención"],["nuevo","Nuevo"],["tip","Tip"],["estrella","Estrella"],["curva","Flecha curva"],["comillas","Comillas"]];
+var ANIM=[["detras","Texto detrás de la persona","Letras grandes que quedan detrás de ti, estilo revista."],["diagonal","Texto en diagonal","Entra inclinado y se queda en diagonal."],["maquina","Máquina de escribir","Aparece letra por letra."],["rebote","Rebote","Salta y se acomoda con energía."],["deslizar","Entrada deslizada","Entra desde un lado."],["zoomt","Zoom de texto","Llega desde grande y desenfocado."],["mascara","Revelado","Sube desde una línea invisible."],["relleno","Contorno que se rellena","Primero el borde, luego el color."],["brillo","Destello dorado","Un brillo recorre las letras."],["resalte","Marcador","Una franja de color subraya la palabra clave."],["mixto","Textos combinados","Mezcla tipografías y tamaños en una misma frase."]];
+var ESTR=[["historia","Historia","Conectar y que te recuerden.",["Gancho","Contexto","Conflicto","Giro","Lección","CTA"]],["vender","Vender","Llevar a la compra sin sonar a venta forzada.",["Gancho","Dolor o deseo","Solución","Prueba","Oferta","CTA"]],["informar","Informar","Contar una novedad o un dato.",["Gancho","Qué pasó","Por qué te importa","Qué hacer","CTA"]],["ensenar","Enseñar","Educar y posicionarte como referente.",["Gancho","Paso 1","Paso 2","Paso 3","Error común","CTA"]]];
+var CTAS=[["comentar","Comentar una palabra"],["guardar","Guardar el video"],["seguir","Seguirme"],["dm","Escribirme por DM"],["link","Link en mi perfil"]];
+var GUSTOS=[["sonidos","Sonidos"],["efectos","Efectos"],["tipografias","Tipografías"],["colores","Colores"],["transiciones","Transiciones"],["animaciones","Animaciones de texto"],["subtitulos","Subtítulos"],["ritmo","Ritmo y cortes"],["musica","Música"],["encuadre","Encuadre y luz"],["guion","Estructura del guion"]];
 var MUS=[["crece","Electrónica que crece","Empieza suave y va tomando fuerza."],["emocional","Emocional suave","Piano o cuerdas, para historias."],["pop","Pop alegre","Energía y buen ánimo."],["lofi","Lo-fi","Relajado, para tutoriales."],["cine","Cinematográfica","Épica, para revelaciones."],["sin","Sin música","Solo tu voz y los sonidos."]];
 var GRADE=[["calido","Cálido natural","rgba(255,170,90,.18)"],["limpio","Limpio y brillante","rgba(255,255,255,.14)"],["cine","Cinematográfico","linear-gradient(180deg,rgba(0,90,110,.22),rgba(255,140,60,.18))"],["vintage","Vintage","rgba(200,160,90,.32)"],["natural","Sin filtro","transparent"]];
 
 /* ---------- estado ---------- */
 var S={t:{fam:"elegante",f:"Playfair Display",c:"#FFFFFF"},s:{fam:"moderna",f:"Montserrat",c:"#FFFFFF",hl:"",st:"pop",may:false},a:{fam:"script",f:"Great Vibes",c:""},
-  fx:["zoom","whip","leak"],snd:["whoosh","pop","ding"],stk:["flecha","subrayado","brillos"],
+  fx:["zoom","whip","leak"],anim:["detras","diagonal","resalte"],estr:["historia","vender","informar","ensenar"],cta:{tipo:"comentar",palabra:""},refs:[],ver:1,snd:["whoosh","pop","ding"],stk:["flecha","subrayado","brillos"],
   modo:"cel",fmt:"reel",dur:"30",ritmo:"dinamico",silencios:true,mus:"crece",grade:"calido",portada:true,ts:0};
 var TAB="tipo", sub="t";
 
@@ -349,8 +443,10 @@ var IC={
  fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
  snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>',
  stk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 15c1.5 1.5 4.5 1.5 6 0"/></svg>',
+ anim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18L12 5l8 13"/><path d="M7.5 13h9"/><path d="M2 21h4M18 21h4" stroke-dasharray="1 2"/></svg>',
+ estr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="6" rx="1"/></svg>',
  estilo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'};
-var TABS=[["tipo","Tipografías"],["subs","Subtítulos"],["fx","Efectos"],["snd","Sonidos"],["stk","Stickers"],["estilo","Ritmo y estilo"]];
+var TABS=[["tipo","Tipografías"],["subs","Subtítulos"],["anim","Animaciones"],["fx","Efectos"],["snd","Sonidos"],["stk","Stickers"],["estr","Estructura"],["estilo","Ritmo y estilo"]];
 
 /* ---------- stickers (línea fina, se pintan con tu color de acento) ---------- */
 function stkSVG(k,c){ c=c||"#C9A45C"; var s='stroke="'+c+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -397,6 +493,8 @@ function paintPhone(){ if(!B) return; var c=B.c;
   var tv=$("#tTxt"), av=$("#aV"); tv.style.fontFamily=ff(S.t.f); tv.style.color=S.t.c; tv.style.textShadow="0 2px 14px rgba(0,0,0,.35)";
   av.style.fontFamily=ff(S.a.f); av.style.color=col(S.a.c,c.c3); av.style.textShadow="0 2px 12px rgba(0,0,0,.3)";
   $("#uV").textContent=B.usuario;
+  var ph=$("#phone"); ph.style.setProperty("--acc",col(S.a.c,c.c3)); ph.style.setProperty("--tc",S.t.c); ph.style.setProperty("--af",ff(S.a.f)); ph.style.setProperty("--hlc",L.hexA?L.hexA(col(S.a.c,c.c3),.55):col(S.a.c,c.c3)+"8C");
+  $("#bigT").textContent=(B.first||"MARCA").split(" ")[0].toUpperCase().slice(0,8); $("#bigT").style.fontFamily=ff(S.t.f);
   var g=GRADE.filter(function(x){ return x[0]===S.grade; })[0]; $("#grade").style.background=g?g[2]:"transparent";
   var st=$("#stkV"); st.innerHTML=S.stk.slice(0,3).map(function(k,i){ var p=STK_POS[[0,2,4][i]]; return '<div class="stk" style="left:'+p.l+';top:'+p.t+';transform:rotate('+p.r+'deg)">'+stkSVG(k,col(S.a.c,c.c3))+'</div>'; }).join("");
   paintCap(); }
@@ -412,6 +510,7 @@ function paintCap(){ if(!B) return; var c=B.c, cv=$("#cV"), s=S.s, hl=col(s.hl,c
     else { on=true; if(cur&&s.st!=="minimal") css="color:"+hl+";"; }
     return '<span class="'+(on?"on":"")+'" style="'+css+'">'+esc(w)+'</span>'; }).join(" "); }
 function tickCap(){ wi=(wi+1)%WORDS.length; paintCap(); }
+var anCur=""; function showAn(k){ var p=$("#phone"); if(anCur) p.classList.remove("an-"+anCur); anCur=k||""; if(k){ void p.offsetWidth; p.classList.add("an-"+k); } }
 var lastSnd="", fxCur=""; function showFx(k){ var p=$("#phone"); if(fxCur) p.classList.remove("fx-"+fxCur); fxCur=k||""; if(k){ void p.offsetWidth; p.classList.add("fx-"+k); } }
 
 /* ---------- panel ---------- */
@@ -446,6 +545,11 @@ function body(){ var h="", c=B.c;
     h+='<div class="sec"><h3>Música de fondo</h3><p class="hint">Siempre por debajo de tu voz. Si quieres una canción en tendencia, la agregas al publicar desde Instagram o TikTok, para que no te bloqueen el audio.</p><div class="cards">'+MUS.map(function(x){ return '<button type="button" class="cd'+(x[0]===S.mus?" on":"")+'" data-mus="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'; }).join("")+'</div></div>'; }
   else if(TAB==="stk"){
     h+='<div class="sec"><h3>Stickers<span class="cnt">'+S.stk.length+' elegidos</span></h3><p class="hint">Trazos finos que se pintan con tu color de acento. Señalan, subrayan y dan vida sin recargar.</p><div class="stgrid">'+STK.map(function(x){ return '<button type="button" class="st'+(S.stk.indexOf(x[0])>-1?" on":"")+'" data-stk="'+x[0]+'" aria-label="'+x[1]+'">'+stkSVG(x[0],col(S.a.c,c.c3))+'<small>'+x[1]+'</small></button>'; }).join("")+'</div></div>'; }
+  else if(TAB==="anim"){
+    h+='<div class="sec"><h3>Animaciones de texto<span class="cnt">'+S.anim.length+' elegidas</span></h3><p class="hint">Cómo entran y se mueven tus textos. Toca para elegirla y verla en el teléfono. Tócala otra vez para quitarla.</p><div class="cards">'+ANIM.map(function(x){ return '<button type="button" class="cd'+(S.anim.indexOf(x[0])>-1?" on":"")+'" data-an="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><span class="play">▶ Ver</span></button>'; }).join("")+'</div><p class="mini">El texto detrás de la persona se logra recortando tu silueta cuadro por cuadro. Funciona mejor con fondo despejado y buena luz.</p></div>'; }
+  else if(TAB==="estr"){
+    h+='<div class="sec"><h3>Estructura de reel viral</h3><p class="hint">Todo reel tiene tres partes: <b>gancho</b>, <b>información</b> y <b>llamado a la acción (CTA)</b>. La información cambia según lo que quieras lograr. Elige los tipos de reel que haces.</p><div class="cards">'+ESTR.map(function(x){ return '<button type="button" class="cd'+(S.estr.indexOf(x[0])>-1?" on":"")+'" data-estr="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><span class="flow">'+x[3].map(function(f){ return "<i>"+f+"</i>"; }).join("")+'</span></button>'; }).join("")+'</div></div>';
+    h+='<div class="sec"><h3>Tu llamado a la acción favorito</h3><div class="seg">'+CTAS.map(function(x){ return '<button type="button" data-cta="'+x[0]+'" class="'+(S.cta.tipo===x[0]?"on":"")+'">'+x[1]+'</button>'; }).join("")+'</div>'+(S.cta.tipo==="comentar"||S.cta.tipo==="dm"?'<label class="lbl" for="ctaW">Tu palabra clave</label><input class="inp" id="ctaW" type="text" maxlength="24" placeholder="Ej.: QUIERO" value="'+esc(S.cta.palabra||"")+'">':'')+'</div>'; }
   else if(TAB==="estilo"){
     var seg=function(key,opts){ return '<div class="seg">'+opts.map(function(o){ return '<button type="button" data-set="'+key+'" data-v="'+o[0]+'" class="'+(String(S[key])===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'; };
     h+='<div class="sec"><h3>Formato</h3>'+seg("fmt",[["reel","Reel / TikTok 9:16"],["horizontal","YouTube 16:9"],["ambos","Ambos"]])+'</div>';
@@ -456,7 +560,7 @@ function body(){ var h="", c=B.c;
     h+='<div class="sec"><h3>Portada</h3>'+seg("portada",[["true","Crear portada con mi marca"],["false","Sin portada"]])+'</div>'; }
   $("#pbody").innerHTML=h; }
 function modo(){ $("#app").setAttribute("data-modo",S.modo); Array.prototype.forEach.call(document.querySelectorAll("[data-modo]"),function(b){ if(b.tagName==="BUTTON"){ var on=b.dataset.modo===S.modo; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); } }); }
-function all(){ modo(); tabs(); body(); paintPhone(); prompts(); }
+function all(){ modo(); tabs(); body(); paintPhone(); likesUI(); renderRefs(); prompts(); }
 
 /* ---------- prompts ---------- */
 function nm(list,k){ var x=list.filter(function(i){ return i[0]===k; })[0]; return x?x[1]:k; }
@@ -476,6 +580,7 @@ function styleBlock(){ var s=S.s, c=B.c;
   "SUBTÍTULOS: estilo \""+nm(SUBS,s.st)+"\". La palabra que se está diciendo va en "+col(s.hl,c.c3)+". Máximo 3 a 5 palabras por línea, sincronizados palabra por palabra.",
   "EFECTOS Y TRANSICIONES ELEGIDOS: "+S.fx.map(function(k){ return nm(FX,k); }).join(", ")+".",
   "EFECTOS DE SONIDO ELEGIDOS: "+S.snd.map(function(k){ return nm(SND,k); }).join(", ")+".",
+  "ANIMACIONES DE TEXTO ELEGIDAS: "+S.anim.map(function(k){ return nm(ANIM,k); }).join(", ")+".",
   "STICKERS ELEGIDOS (trazo fino, en el color de acento): "+S.stk.map(function(k){ return nm(STK,k); }).join(", ")+".",
   "MÚSICA: "+nm(MUS,S.mus)+".",
   "COLOR DEL VIDEO: "+nm(GRADE,S.grade)+".",
@@ -503,6 +608,18 @@ styleBlock(),
 "- \"02 Referencias\": videos que me inspiran. Analiza su ritmo, cortes, textos, efectos y sonidos para entender el estilo que busco. No los copies: adapta la idea a mi marca.",
 "- \"03 Videos creados\": aquí guardas cada video terminado, su portada y un archivo .srt con los subtítulos. Nombre: AAAA-MM-DD_tema-corto.mp4",
 ""]).concat([
+"TUS HABILIDADES (SKILLS)",
+"1. Escuchar: transcribe con Whisper con tiempos palabra por palabra. Detecta la emoción, el énfasis, las pausas, las muletillas y las frases repetidas; marca la frase más fuerte para el gancho y elige la mejor toma cuando repito algo. Si hay ruido, limpia el audio y nivela mi voz.",
+"2. Ver videos: extrae fotogramas en cada cambio de escena (y cada medio segundo cuando haga falta) y míralos. Evalúa encuadre, luz, gestos, mirada y espacio libre para textos. En un video de referencia describe segundo a segundo los cortes, textos, animaciones, efectos, sonidos, colores y ritmo.",
+"3. Estratega digital experto: identifica la intención del video (vender, conectar, autoridad o educar) y a quién le habla, y alinéalo con mi marca y mis pilares. Entrégame junto al video una descripción con gancho, 3 a 5 hashtags de mi nicho y mi llamado a la acción. Sin promesas de resultados ni de ingresos.",
+"4. Creativo: propón ideas visuales que sumen (tomas de apoyo, metáforas, textos, stickers y animaciones), dame 2 opciones de gancho y, al final, una idea para mi próxima grabación.",
+"5. Reels virales: todo video sigue GANCHO + INFORMACIÓN + CTA, y cuidas la retención segundo a segundo.",
+"",
+"ESTRUCTURA: GANCHO + INFORMACIÓN + CTA",
+"- Gancho (0 a 3 s): la frase o imagen que frena el scroll.",
+"- Información: depende del tipo de reel. Antes de editar, dime qué tipo de reel crees que es y confírmalo conmigo:"].concat(ESTR.filter(function(x){ return S.estr.indexOf(x[0])>-1; }).map(function(x){ return "   · "+x[1]+" ("+x[2].toLowerCase().replace(/\.$/,"")+"): "+x[3].join(" → "); })).concat([
+"- CTA: "+nm(CTAS,S.cta.tipo)+((S.cta.tipo==="comentar"||S.cta.tipo==="dm")&&S.cta.palabra?", con la palabra clave \""+S.cta.palabra.toUpperCase()+"\"":"")+". Va escrito en pantalla, claro, en los últimos segundos; si lo digo en voz, sincronízalo con mi voz.",
+""]).concat(refsBlock()).concat([
 "FÓRMULA VIRAL QUE APLICAS SIEMPRE",
 "1. Gancho en los primeros 3 segundos: la frase más fuerte del video al inicio, en pantalla grande con la tipografía de títulos, con un zoom punch o un sonido que frene el scroll. Si el gancho está más adelante en mi grabación, muévelo al inicio.",
 "2. Interrupción de patrón: cambia algo en pantalla según mi ritmo (zoom, corte, texto, sticker, sonido) para que nadie se vaya.",
@@ -527,7 +644,10 @@ cel?"6. Aplica mis cambios y entrégame la versión final con su portada, lista 
 "- Nada exagerado: el estilo es de alta gama. Un efecto bien puesto vale más que diez.",
 "- Respeta mi forma de hablar. Si corriges un subtítulo, que diga exactamente lo que digo.",
 cel?"- Si mi video es muy largo o pesado, dímelo y lo trabajamos por partes.":"- Antes de instalar algo o borrar un archivo, pregúntame.",
-"- Escríbeme en español, claro y sin tecnicismos."]).join("\n"); }
+"- Escríbeme en español, claro y sin tecnicismos."])).join("\n"); }
+function refsBlock(){ if(!S.refs.length) return [];
+  return ["MIS VIDEOS REFERENCIA (tu estilo aprende de ellos; versión "+S.ver+" de mi editor)","Cuando una referencia y mis elecciones de arriba choquen, gana lo que elegí arriba, salvo que te diga lo contrario."].concat(S.refs.map(function(r,i){ var g=r.g.map(function(k){ return nm(GUSTOS,k); }).join(", ");
+    return "- "+(i+1)+". "+(r.n||"Referencia")+(r.u?" ("+r.u+")":"")+(g?". Me gusta: "+g:"")+(r.nt?". En mis palabras: "+r.nt:"")+(r.an?"\n   Lo que encontró Claude: "+r.an.replace(/\n+/g," ").slice(0,700):""); })).concat([""]); }
 function p2(){ var f="Estudio de Edición "+B.nombre.replace(/[\\\/:*?"<>|]/g,"").trim();
   return [
 "IMPORTANTE: este prompt se usa en Claude Code desde tu computadora (Mac o Windows). No funciona en el chat normal de Claude ni en el teléfono.",
@@ -564,15 +684,50 @@ function prompts(){ if(!B) return; P.p1=L.sealed(p1("pc")); P.p2=L.sealed(p2());
   $("#p1").textContent=CAN?P.p1:P.p1.slice(0,520)+"\n\n…";
   $("#p2").textContent=CAN?P.p2:P.p2.slice(0,520)+"\n\n…"; }
 
+/* ---------- referencias ---------- */
+var NEW={g:[],th:""};
+function likesUI(){ $("#refLikes").innerHTML=GUSTOS.map(function(x){ return '<button type="button" data-like="'+x[0]+'" class="'+(NEW.g.indexOf(x[0])>-1?"on":"")+'">'+x[1]+'</button>'; }).join(""); }
+var ICV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>';
+function renderRefs(){ $("#verBox").innerHTML='<b>Tu editor · versión '+S.ver+'</b><span>'+S.refs.length+' referencia'+(S.refs.length===1?"":"s")+' guardada'+(S.refs.length===1?"":"s")+'</span>';
+  $("#refList").innerHTML=S.refs.length?S.refs.map(function(r,i){ return '<div class="rc"><div class="th"'+(r.th?' style="background-image:url('+r.th+')"':'')+'>'+(r.th?'':ICV)+'</div><div><h4>'+esc(r.n||("Referencia "+(i+1)))+(r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">Ver ↗</a>':'')+'</h4><div class="tags">'+r.g.map(function(k){ return "<i>"+esc(nm(GUSTOS,k))+"</i>"; }).join("")+'</div>'+(r.nt?'<p>'+esc(r.nt)+'</p>':'')+
+    '<details'+(r.an?' open':'')+'><summary>Lo que encontró Claude'+(r.an?' ✓':'')+'</summary><textarea class="inp" data-an-i="'+i+'" maxlength="1500" placeholder="Pega aquí el bloque PARA MI EDITOR que te dio Claude">'+esc(r.an||"")+'</textarea></details>'+
+    '<div class="acts"><button class="btn sm" type="button" data-rcopy="'+i+'">Prompt para analizarla</button><button class="btn sm" type="button" data-rdel="'+i+'">Quitar</button></div></div></div>'; }).join(""):'<div class="empty">Aún no tienes referencias. Agrega la primera y tu editor empezará a parecerse más a lo que te gusta.</div>'; }
+function refPrompt(r){ var g=r.g.map(function(k){ return nm(GUSTOS,k); }).join(", ");
+  return ["Te voy a subir un video de referencia"+(r.u?" (o revisa este link: "+r.u+")":"")+": \""+(r.n||"Referencia")+"\".",
+  "Lo que me gusta de él: "+(g||"todo el estilo")+".", r.nt?"En mis palabras: "+r.nt:"", "",
+  "Usa tus habilidades de ver videos y escuchar: extrae fotogramas, revisa el audio y describe exactamente cómo están hechos esos elementos (con los segundos donde aparecen): tipografías y su tamaño, colores, animaciones de texto (por ejemplo texto detrás de la persona o en diagonal), transiciones, efectos, sonidos, música, ritmo de cortes y estructura del guion.",
+  "Después tradúcelo a instrucciones concretas para mi editor, adaptadas a mi marca: mis colores "+[B.c.c1,B.c.c2,B.c.c3].join(", ")+" y mis tipografías "+[S.t.f,S.s.f,S.a.f].filter(function(x,i,a){ return a.indexOf(x)===i; }).join(", ")+". No copies el video: toma la idea.",
+  "","Termina con un bloque llamado PARA MI EDITOR, de máximo 8 líneas cortas, que yo pueda copiar y guardar en Proyecto Maestro."].filter(function(x,i,a){ return x!==""||a[i-1]!==""; }).join("\n"); }
+function thumb(v){ try{ var w=144,h=256,cv=document.createElement("canvas"); cv.width=w; cv.height=h; var x=cv.getContext("2d"), vw=v.videoWidth||9, vh=v.videoHeight||16, sc=Math.max(w/vw,h/vh); x.fillStyle="#1b1716"; x.fillRect(0,0,w,h); x.drawImage(v,(w-vw*sc)/2,(h-vh*sc)/2,vw*sc,vh*sc); return cv.toDataURL("image/jpeg",.62); }catch(e){ return ""; } }
+function bump(){ S.ver=(S.ver||1)+1; renderRefs(); prompts(); save(); }
+$("#refFile").addEventListener("change",function(){ var f=this.files&&this.files[0]; if(!f) return; var v=$("#refVid"); if(v.src) URL.revokeObjectURL(v.src); v.src=URL.createObjectURL(f); $("#refPrev").hidden=false; if(!$("#refName").value) $("#refName").value=f.name.replace(/\.[^.]+$/,"").slice(0,60);
+  v.onloadeddata=function(){ try{ v.currentTime=Math.min(1,(v.duration||2)/3); }catch(e){} }; v.onseeked=function(){ NEW.th=thumb(v); }; });
+$("#refSave").addEventListener("click",function(){ var u=$("#refUrl").value.trim(), n=$("#refName").value.trim(), nt=$("#refNote").value.trim();
+  if(!NEW.th&&!u){ L.toast("Adjunta un video o pega su link"); return; } if(!NEW.g.length&&!nt){ L.toast("Marca qué te gusta del video"); return; }
+  if(S.refs.length>=15){ L.toast("Máximo 15 referencias. Quita una para agregar otra."); return; }
+  if(u&&!/^https?:\/\//i.test(u)) u="https://"+u;
+  S.refs.unshift({n:n||("Referencia "+(S.refs.length+1)),u:u.slice(0,300),g:NEW.g.slice(),nt:nt.slice(0,600),an:"",th:NEW.th,d:Date.now()});
+  NEW={g:[],th:""}; $("#refUrl").value=""; $("#refName").value=""; $("#refNote").value=""; $("#refFile").value=""; var v=$("#refVid"); if(v.src){ URL.revokeObjectURL(v.src); v.removeAttribute("src"); } $("#refPrev").hidden=true; likesUI();
+  bump(); L.toast("Guardada. Tu editor ahora es la versión "+S.ver+" ♡"); });
+document.addEventListener("input",function(e){ var t=e.target;
+  if(t.id==="ctaW"){ S.cta.palabra=t.value.trim(); prompts(); save(); return; }
+  if(t.dataset&&t.dataset.anI!=null){ var r=S.refs[+t.dataset.anI]; if(r){ r.an=t.value.slice(0,1500); clearTimeout(t._b); t._b=setTimeout(function(){ S.ver=(S.ver||1)+1; $("#verBox").innerHTML='<b>Tu editor · versión '+S.ver+'</b><span>'+S.refs.length+' referencias guardadas</span>'; prompts(); save(); },1200); } } });
+
 /* ---------- guardar ---------- */
 var svT; function save(){ S.ts=Date.now(); try{ localStorage.setItem("pm-edicion",JSON.stringify(S)); }catch(e){} if(DEMO||!CAN) return; clearTimeout(svT); svT=setTimeout(function(){ L.cloudPut("edicion",S); },900); }
-function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); ["modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
+function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk","anim","estr","refs"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); if(o.cta) S.cta=Object.assign(S.cta,o.cta); ["ver","modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
 function toggle(arr,k,max){ var i=arr.indexOf(k); if(i>-1) arr.splice(i,1); else { if(arr.length>=max){ L.toast("Máximo "+max+". Quita uno para elegir otro."); return false; } arr.push(k); } return true; }
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",function(e){ var t;
   if((t=e.target.closest("button[data-modo]"))){ S.modo=t.dataset.modo; modo(); save(); return; }
-  if((t=e.target.closest("[data-tab]"))){ TAB=t.dataset.tab; tabs(); body(); if(TAB!=="fx") showFx(""); return; }
+  if((t=e.target.closest("[data-tab]"))){ TAB=t.dataset.tab; tabs(); body(); if(TAB!=="fx") showFx(""); if(TAB!=="anim") showAn(""); return; }
+  if((t=e.target.closest("[data-an]"))){ var ak=t.dataset.an; if(S.anim.indexOf(ak)<0){ toggle(S.anim,ak,6); showAn(ak); } else if(anCur===ak){ toggle(S.anim,ak,6); showAn(""); } else showAn(ak); body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-estr]"))){ if(S.estr.length===1&&S.estr[0]===t.dataset.estr){ L.toast("Elige al menos un tipo de reel"); return; } toggle(S.estr,t.dataset.estr,4); body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-cta]"))){ S.cta.tipo=t.dataset.cta; body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-like]"))){ toggle(NEW.g,t.dataset.like,11); likesUI(); return; }
+  if((t=e.target.closest("[data-rcopy]"))){ var rr=S.refs[+t.dataset.rcopy]; if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para copiar":"Incluido en Proyecto Maestro completo"); return; } L.copy(L.sealed(refPrompt(rr)),function(){ L.toast("Pégalo en Claude junto con el video ♡"); }); return; }
+  if((t=e.target.closest("[data-rdel]"))){ S.refs.splice(+t.dataset.rdel,1); bump(); return; }
   if((t=e.target.closest("[data-role]"))){ sub=t.dataset.role; body(); return; }
   if((t=e.target.closest("[data-fam]"))){ var r=t.dataset.fam; S[r].fam=t.dataset.v; var lst=t.dataset.v==="marca"?[[B.fontsReal.t||B.fontsReal.b||B.fontsReal.a]]:FONTS[t.dataset.v].l; S[r].f=lst[0][0]; if(t.dataset.v==="marca") L.loadFont(S[r].f).then(paintPhone); body(); paintPhone(); prompts(); save(); return; }
   if((t=e.target.closest("[data-font]"))){ S[t.dataset.font].f=t.dataset.v; body(); paintPhone(); prompts(); save(); return; }
