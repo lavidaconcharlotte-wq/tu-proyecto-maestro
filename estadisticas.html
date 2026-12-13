@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis estadísticas · Tu Proyecto Maestro</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FAF6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Aurantiaca';src:url('fonts/Aurantiaca.woff') format('woff'),url('fonts/Aurantiaca.ttf') format('truetype');font-display:swap}
+:root{--ivory:#FAF6F1;--sand:#E9DFC9;--olive:#6B705C;--champ:#D9C7A6;--vino:#5B343B;--ink:#2A2624;--paper:#FFFDF9;--gold:linear-gradient(135deg,#8C6A2E,#C9A45C 40%,#E8D3A0 55%,#B08A44 75%,#7A5A24);--disp:'Cinzel',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--hand:'Caveat','Segoe Print',cursive}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,rgba(217,199,166,.35),transparent 60%),radial-gradient(900px 420px at -10% 30%,rgba(91,52,59,.06),transparent 60%),var(--ivory)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(250,246,241,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--champ)}
+.top>a img{height:38px;width:auto;display:block}
+.top .ttl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vino);white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:30px 18px 90px}
+.hd{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin-bottom:22px}
+.num{font-family:var(--disp);font-size:84px;line-height:.85;color:transparent;-webkit-text-stroke:1px var(--champ)}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin:0}
+h1{font-family:var(--disp);font-weight:500;font-size:clamp(28px,4.6vw,42px);line-height:1.06;margin:6px 0 8px}
+h1 em{font-family:'Aurantiaca',cursive;font-style:normal;color:var(--vino);font-size:1.25em;font-weight:400;margin-left:6px}
+h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;margin:0 0 6px}
+h3{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:19px;margin:0 0 4px}
+.lead{margin:0;font-size:14.5px;line-height:1.6;max-width:720px}
+.card{background:var(--paper);border:1px solid var(--champ);padding:22px;position:relative;margin:0 0 18px}
+.card.gold::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.sub{margin:0 0 14px;font-size:13px;color:var(--olive);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--olive);border-radius:999px;background:transparent;color:var(--olive);font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer}
+.btn.vino{background:var(--vino);border-color:var(--vino);color:var(--ivory)}.btn[disabled]{opacity:.5;cursor:default}.btn:active{transform:scale(.98)}
+.btn.sm{min-height:36px;font-size:9.5px;padding:0 13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mini{font-size:11.5px;color:var(--olive);margin:8px 0 0;line-height:1.45}
+.lock-card{max-width:520px;margin:6vh auto;text-align:center;background:var(--paper);border:1px solid var(--champ);padding:32px 24px}
+.lock-card h2{font-size:28px;margin:8px 0 10px}.lock-card p{font-size:14.5px;line-height:1.6;margin:0 0 16px}
+.lock-card input{width:100%;min-height:44px;border:1px solid var(--champ);padding:0 14px;font:inherit;margin:0 0 10px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ivory);padding:12px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:1023px){.toast{bottom:90px}}
+
+/* conectar */
+.what{display:flex;gap:14px;align-items:flex-start;background:#F6EFE6;border-left:3px solid var(--vino);padding:14px 16px;font-size:13.5px;line-height:1.55;margin:0 0 18px}
+.what b{color:var(--vino)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;counter-reset:s;padding:0}
+.how li{list-style:none;border:1px solid var(--champ);background:#fff;padding:14px 14px 14px 52px;position:relative;font-size:12.5px;line-height:1.5;counter-increment:s}
+.how li::before{content:counter(s,decimal-leading-zero);position:absolute;left:12px;top:10px;font-family:var(--disp);font-size:24px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how b{display:block;color:var(--vino);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.how a{color:var(--vino);font-weight:700}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap}
+.keyrow input{flex:1 1 260px;min-height:44px;border:1px solid var(--champ);padding:0 14px;font:13px ui-monospace,Menlo,Consolas,monospace;background:#fff}
+.err{color:#9B2C2C;font-size:12.5px;margin:8px 0 0}
+
+/* estadísticas */
+.acct{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.acct .u{font-family:'Aurantiaca',cursive;font-size:34px;color:var(--vino);line-height:1}
+.acct .when{font-size:11.5px;color:var(--olive)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--champ);padding:14px 14px 12px}
+.kpi .v{font-family:var(--disp);font-size:28px;color:var(--ink);line-height:1.1}
+.kpi .l{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-top:4px}
+.kpi .h{font-size:11px;color:var(--olive);margin-top:4px;line-height:1.35}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);text-align:left;padding:8px 10px;border-bottom:1px solid var(--champ)}
+.tbl td{padding:10px;border-bottom:1px solid var(--sand);vertical-align:top}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th.n{text-align:right}
+.tbl .hk{font-style:italic;color:var(--ink)}
+.tbl a{color:var(--vino);font-weight:700;font-size:11px;text-decoration:none;white-space:nowrap}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:86px 1fr 70px;gap:10px;align-items:center;font-size:12.5px}
+.bar i{display:block;height:12px;background:var(--vino);border-radius:0 6px 6px 0}
+.bar i.o{background:var(--champ)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--olive)}
+.ins{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ins li{font-size:13.5px;line-height:1.5;padding-left:18px;position:relative}
+.ins li::before{content:"✦";position:absolute;left:0;color:#B08A44}
+.load{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--olive)}
+.ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--champ);border-top-color:var(--vino);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* nicho */
+.nform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (max-width:640px){.nform{grid-template-columns:1fr}}
+.nform label{font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:block;margin-bottom:4px}
+.nform input{width:100%;min-height:42px;border:1px solid var(--champ);padding:0 12px;font:inherit;font-size:13.5px;background:#fff}
+pre{margin:0 0 12px;max-height:240px;overflow:auto;background:#fff;border:1px solid var(--sand);padding:12px;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#4a4340}
+.warn{background:#F6EFE6;border:1px dashed var(--vino);padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--vino);margin:0 0 12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tools span{border:1px solid var(--champ);background:#fff;padding:7px 11px;font-size:11.5px;font-weight:600}
+@media (max-width:760px){ .top .ttl{display:none} .num{font-size:60px} .hd{gap:14px} .card{padding:18px} }
+</style>
+</head>
+<body data-nav="aud" data-sub="estadisticas">
+<header class="top"><a href="/" aria-label="Mi obra"><img src="img/sublogo.png" alt="Laura Tovar Studio"></a><span class="ttl">Auditoría · Estadísticas</span><nav data-pmnav aria-label="Secciones"></nav></header>
+<main>
+  <nav data-pmsub></nav>
+  <div class="hd"><div class="num" aria-hidden="true">09</div><div><p class="eyebrow">Auditoría · Mis estadísticas</p><h1>Tus números <em>reales</em></h1><p class="lead">Conecta tu Instagram y mira lo que de verdad está funcionando: tus reels con más reproducciones, sus ganchos, el formato que más te mueve y tus mejores días. Y descubre qué está haciendo crecer a los perfiles de tu nicho.</p></div></div>
+
+  <div id="lock" hidden></div>
+  <div id="app" hidden>
+    <section class="card gold" id="connect" hidden>
+      <h2>Conecta tu Instagram</h2>
+      <div class="what"><div><b>¿Qué es Windsor.ai?</b> Es una plataforma que lee las estadísticas de tu cuenta de Instagram con el permiso oficial de Meta, igual que el panel de estadísticas de la app. Proyecto Maestro solo lee tus números: no publica, no comenta y no ve tus mensajes. Su plan gratis alcanza para una cuenta de Instagram y no pide tarjeta.</div></div>
+      <ol class="how">
+        <li><b>Crea tu cuenta gratis</b>Entra a <a href="https://onboard.windsor.ai/" target="_blank" rel="noopener">onboard.windsor.ai</a> y regístrate con tu correo.</li>
+        <li><b>Conecta tu Instagram</b>En <a href="https://onboard.windsor.ai/app/instagram" target="_blank" rel="noopener">Windsor · Instagram</a> autoriza tu cuenta. Debe ser cuenta profesional (creador o empresa).</li>
+        <li><b>Copia tu API key</b>En tu panel de Windsor.ai busca tu "API key", cópiala completa y pégala aquí abajo.</li>
+      </ol>
+      <div class="keyrow"><input id="key" type="text" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu API key de Windsor.ai"><button class="btn vino" type="button" id="keyBtn">Conectar mi Instagram</button></div>
+      <p class="err" id="keyErr" hidden></p>
+      <p class="mini">Tu API key se guarda protegida en el servidor, nunca se muestra en la página y solo se usa para leer tus estadísticas. Puedes desconectarla cuando quieras.</p>
+    </section>
+
+    <section id="stats" hidden></section>
+
+    <section class="card gold" id="nicho">
+      <p class="eyebrow">Investigación de nicho</p>
+      <h2>Lo que hace crecer a tu nicho</h2>
+      <p class="sub">Tu IA abre Instagram en tu navegador, busca los cinco perfiles de tu nicho que más han crecido en los últimos tres meses y te trae sus tres reels con más reproducciones y el gancho de cada uno, en una tabla.</p>
+      <div class="warn"><b>Este paso lo hace tu IA con navegador, con tu sesión de Instagram abierta.</b> Proyecto Maestro no entra a Instagram por ti. Úsalo en Claude con la extensión Claude en Chrome, o en el modo agente de ChatGPT. Requiere plan de pago.</div>
+      <div class="nform"><div><label for="nNicho">Tu nicho</label><input id="nNicho" type="text" placeholder="Ej.: mamás emprendedoras en Estados Unidos"></div><div><label for="nPais">País o ciudad de tu público</label><input id="nPais" type="text" placeholder="Ej.: Estados Unidos y Latinoamérica"></div></div>
+      <pre id="nTxt"></pre>
+      <div class="row"><button class="btn vino" type="button" id="nCopy">Copiar prompt de investigación</button></div>
+      <p class="mini">Instagram no muestra cuánto creció una cuenta. Por eso el prompt le pide a tu IA usar datos públicos de crecimiento (como Social Blade) y marcar como estimado lo que no pueda confirmar.</p>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="pm-nav.js"></script>
+<script src="pm-lib.js"></script>
+<script>
+(function(){
+"use strict";
+var L=window.PMLib, esc=L.esc, $=function(s){ return document.querySelector(s); };
+var B=null, ST=null, USER="", NI={nicho:"",pais:""};
+var DEMO=window.__IG_DEMO||null;
+function fmt(x){ x=+x||0; return x>=1e6?(x/1e6).toFixed(1).replace(".",",")+" M":x>=1e4?Math.round(x/1e3)+" mil":String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function fdate(d){ var p=String(d||"").split("-"); return p.length===3?(+p[2])+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+p[1]-1]:d; }
+function api(path,opts){ return DEMO?Promise.resolve(DEMO):L.api(path,opts); }
+
+/* ---------- estadísticas ---------- */
+function insights(s){ var o=[], t=s.top||[];
+  if(t[0]&&s.views_prom_reel){ var x=Math.round(t[0].views/s.views_prom_reel); if(x>=2) o.push("Tu reel más visto tuvo "+x+" veces más reproducciones que tu promedio. Su gancho: \""+t[0].gancho.replace(/[.]+$/,"")+"\". Repite esa estructura con otro tema."); }
+  if(t[0]&&t[0].comentarios>t[0].likes*.5) o.push("Tu mejor reel generó muchos comentarios: la palabra clave en el llamado a la acción está funcionando. Úsala en todos tus reels de venta.");
+  if(s.formatos&&s.formatos.length>1) o.push("Tu formato más fuerte es "+s.formatos[0].tipo.toLowerCase()+" ("+fmt(s.formatos[0].views_prom)+" reproducciones en promedio). Dale más espacio en tu calendario.");
+  if(s.dias&&s.dias.length>1) o.push("Tus publicaciones del "+s.dias[0].dia+" son las que más se ven. Guarda ese día para tu mejor contenido de la semana.");
+  if(s.interaccion) o.push("Tu interacción es de "+String(s.interaccion).replace(".",",")+" % del alcance"+(s.interaccion>=5?": tu comunidad está muy activa.":s.interaccion>=2?": está en buen rango; los guardados y compartidos son lo que más la sube.":": invita a guardar y compartir para subirla."));
+  return o; }
+function renderStats(s,pending,msg){ var el=$("#stats"); el.hidden=false;
+  var top='<section class="card gold"><div class="acct"><span class="u">@'+esc(USER||s&&s.usuario||"")+'</span>'+(s?'<span class="when">Actualizado '+new Date(s.t).toLocaleString("es",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+'</span>':'')+'<span style="flex:1"></span><button class="btn sm" type="button" id="refresh">Actualizar</button><button class="btn sm" type="button" id="cpStats"'+(s?'':' disabled')+'>Copiar para mi Asistente</button><button class="btn sm" type="button" id="disc">Desconectar</button></div>';
+  if(pending&&!s){ el.innerHTML=top+'<div class="load"><div class="ring"></div>Windsor.ai está preparando tus números. La primera vez tarda un poco; esto se actualiza solo.</div></section>'; return; }
+  if(!s){ el.innerHTML=top+'<p class="sub">'+esc(msg||"Aún no tenemos tus números.")+'</p></section>'; return; }
+  var h=top;
+  if(msg) h+='<p class="err">'+esc(msg)+' Te mostramos tu última lectura.</p>';
+  h+='<div class="kpis">'+
+    '<div class="kpi"><div class="v">'+fmt(s.seguidores)+'</div><div class="l">Seguidores</div><div class="h">+'+fmt(s.nuevos_seguidores_30d)+' nuevos en 30 días</div></div>'+
+    '<div class="kpi"><div class="v">'+fmt(s.views_reels_90d)+'</div><div class="l">Reproducciones de reels</div><div class="h">'+s.reels_90d+' reels en 90 días</div></div>'+
+    '<div class="kpi"><div class="v">'+fmt(s.views_prom_reel)+'</div><div class="l">Promedio por reel</div><div class="h">Tu punto de partida para medir</div></div>'+
+    '<div class="kpi"><div class="v">'+String(s.interaccion).replace(".",",")+' %</div><div class="l">Interacción</div><div class="h">Likes, comentarios, guardados y compartidos sobre alcance</div></div></div>';
+  h+='<h3>Tus 5 reels con más reproducciones</h3><p class="sub">'+esc(s.periodo)+'. El gancho es la primera frase de tu descripción.</p><div class="scroll"><table class="tbl"><thead><tr><th>Fecha</th><th>Gancho</th><th class="n">Reproducciones</th><th class="n">Comentarios</th><th class="n">Guardados</th><th class="n">Compartidos</th><th></th></tr></thead><tbody>'+
+    (s.top||[]).map(function(r){ return '<tr><td>'+fdate(r.fecha)+'</td><td class="hk">'+esc(r.gancho||"(sin descripción)")+'</td><td class="n"><b>'+fmt(r.views)+'</b></td><td class="n">'+fmt(r.comentarios)+'</td><td class="n">'+fmt(r.guardados)+'</td><td class="n">'+fmt(r.compartidos)+'</td><td>'+(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">Ver ↗</a>':'')+'</td></tr>'; }).join("")+'</tbody></table></div></section>';
+  var mx=Math.max.apply(null,(s.formatos||[]).map(function(f){ return f.views_prom; }).concat([1])), md=Math.max.apply(null,(s.dias||[]).map(function(f){ return f.views_prom; }).concat([1]));
+  h+='<div class="two"><section class="card"><h3>Por formato</h3><p class="sub">Reproducciones promedio por publicación.</p><div class="bars">'+(s.formatos||[]).map(function(f,i){ return '<div class="bar"><span>'+f.tipo+'</span><i'+(i?' class="o"':'')+' style="width:'+Math.max(4,f.views_prom/mx*100)+'%"></i><span>'+fmt(f.views_prom)+'</span></div>'; }).join("")+'</div><p class="mini">'+(s.formatos||[]).map(function(f){ return f.tipo+": "+f.publicaciones+" publicaciones, "+String(f.interaccion).replace(".",",")+" % de interacción"; }).join(" · ")+'</p></section>'+
+    '<section class="card"><h3>Tus mejores días</h3><p class="sub">Reproducciones promedio según el día en que publicaste.</p><div class="bars">'+(s.dias||[]).map(function(d,i){ return '<div class="bar"><span style="text-transform:capitalize">'+d.dia+'</span><i'+(i?' class="o"':'')+' style="width:'+Math.max(4,d.views_prom/md*100)+'%"></i><span>'+fmt(d.views_prom)+'</span></div>'; }).join("")+'</div></section></div>';
+  var ins=insights(s); if(ins.length) h+='<section class="card"><h3>Lo que te dicen tus números</h3><ul class="ins">'+ins.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></section>';
+  el.innerHTML=h; }
+function statsText(s){ return ["MIS ESTADÍSTICAS REALES DE INSTAGRAM (@"+(USER||s.usuario)+", "+s.periodo+", leídas con Windsor.ai)",
+  "Seguidores: "+s.seguidores+" (+"+s.nuevos_seguidores_30d+" en 30 días) · Publicaciones en 90 días: "+s.publicaciones_90d+" ("+s.reels_90d+" reels)",
+  "Reproducciones de reels: "+s.views_reels_90d+" · Promedio por reel: "+s.views_prom_reel+" · Interacción: "+s.interaccion+" %",
+  "", "MIS 5 REELS CON MÁS REPRODUCCIONES:"].concat((s.top||[]).map(function(r,i){ return (i+1)+". "+r.fecha+" · "+r.views+" reproducciones · "+r.comentarios+" comentarios · "+r.guardados+" guardados · "+r.compartidos+" compartidos · Gancho: \""+r.gancho+"\""; }))
+  .concat(["","POR FORMATO: "+(s.formatos||[]).map(function(f){ return f.tipo+" "+f.views_prom+" reproducciones promedio, "+f.interaccion+" % interacción"; }).join(" · "),
+  "MEJORES DÍAS: "+(s.dias||[]).slice(0,3).map(function(d){ return d.dia+" ("+d.views_prom+")"; }).join(", "),
+  "","Con estos datos, dime qué repetir, qué dejar de hacer y propón 3 ideas de reels con ganchos parecidos a los que mejor me funcionaron, en mi voz y con mi marca."]).join("\n"); }
+
+var tries=0;
+function loadStats(fresh){ renderStats(ST,true); return api("/.netlify/functions/ig?a=stats"+(fresh?"&fresh=1":"")).then(function(r){ if(!r||!r.connected){ showConnect(); return; } USER=r.user_name||USER; ST=r.stats||ST;
+    if(r.pending&&tries<6){ tries++; renderStats(ST,true); setTimeout(function(){ loadStats(); },15000); return; }
+    tries=0; renderStats(ST,false,r.msg); }).catch(function(){ renderStats(ST,false,"No pudimos leer tus estadísticas ahora."); }); }
+function showConnect(){ $("#connect").hidden=false; $("#stats").hidden=true; }
+
+/* ---------- investigación de nicho ---------- */
+function nichoPrompt(){ var ni=NI.nicho||B&&B.nicho||"[escribe tu nicho]", pa=NI.pais||B&&B.ciudad||"[país o ciudad de tu público]";
+  return ["Abre tu navegador y busca en Instagram los cinco perfiles de mi nicho que más han crecido en los últimos tres meses. De cada uno, dime sus tres reels con más reproducciones y copia la primera frase de cada reel (el gancho). Dámelo en una tabla: perfil, seguidores, reel, reproducciones y gancho.",
+  "", "MI NICHO: "+ni, "MI PÚBLICO ESTÁ EN: "+pa, "MI CUENTA: "+(USER?"@"+USER:(B&&B.usuario)||"[mi usuario]")+" (no la incluyas en los cinco).",
+  "", "CÓMO HACERLO",
+  "1. Usa mi sesión de Instagram abierta en el navegador. No inicies sesión por mí ni escribas contraseñas. Si Instagram me pide iniciar sesión, detente y avísame.",
+  "2. Busca perfiles de mi nicho, en español, que hablen a un público como el mío. Revisa hashtags del nicho, la pestaña de Reels y las cuentas sugeridas. Reúne entre 10 y 15 candidatos.",
+  "3. Para saber cuáles crecieron más en los últimos tres meses, consulta su historial público de seguidores en Social Blade (socialblade.com/instagram/user/USUARIO). Si un perfil no tiene datos allí, estima con lo que veas (reproducciones recientes frente a las antiguas) y márcalo como \"estimado\". Nunca inventes cifras.",
+  "4. Quédate con los cinco que más crecieron. En la pestaña Reels de cada uno, identifica los tres reels con más reproducciones (el número que aparece sobre cada reel).",
+  "5. Para el gancho, copia la primera frase que se dice o aparece escrita en los primeros segundos del reel. Si no puedes verla, usa la primera frase de la descripción y márcalo con (desc.).",
+  "6. Solo mira y anota: no sigas cuentas, no des me gusta, no comentes ni envíes mensajes.",
+  "", "ENTREGA",
+  "Una tabla con las columnas: perfil, seguidores, crecimiento en 3 meses, reel (enlace), reproducciones y gancho.",
+  "Debajo, en 5 puntos cortos: qué tienen en común los ganchos que más funcionan, qué formatos y duraciones se repiten, y 3 ganchos adaptados a mi marca y a mi forma de hablar, sin copiar los suyos."].join("\n"); }
+function paintN(){ $("#nTxt").textContent=nichoPrompt(); }
+
+/* ---------- eventos ---------- */
+document.addEventListener("click",function(e){ var t=e.target;
+  if(t.closest("#refresh")){ loadStats(true); return; }
+  if(t.closest("#cpStats")){ if(ST) L.copy(statsText(ST),function(){ L.toast("Copiado. Pégalo en tu Asistente ♡"); }); return; }
+  if(t.closest("#disc")){ if(DEMO){ L.toast("Vista de ejemplo"); return; } L.api("/.netlify/functions/ig",{method:"DELETE"}).then(function(){ ST=null; USER=""; L.toast("Instagram desconectado"); showConnect(); }); return; }
+  if(t.closest("#nCopy")){ L.copy(L.sealed(nichoPrompt()),function(){ L.toast("Prompt copiado ♡"); }); return; } });
+$("#keyBtn").addEventListener("click",function(){ var k=$("#key").value.trim(), b=this, er=$("#keyErr"); er.hidden=true; if(!k){ L.toast("Pega tu API key de Windsor.ai"); return; }
+  b.disabled=true; b.textContent="Conectando…";
+  L.api("/.netlify/functions/ig",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k})}).then(function(r){ b.disabled=false; b.textContent="Conectar mi Instagram";
+    if(r&&r.ok){ $("#key").value=""; USER=r.user_name||""; $("#connect").hidden=true; L.toast(USER?"Conectado: @"+USER+" ♡":"Conectado ♡"); paintN(); loadStats(true); }
+    else { er.textContent=(r&&r.msg)||"No pudimos conectar. Intenta de nuevo."; er.hidden=false; } })
+  .catch(function(){ b.disabled=false; b.textContent="Conectar mi Instagram"; er.textContent="No pudimos conectar. Revisa tu internet e intenta de nuevo."; er.hidden=false; }); });
+["nNicho","nPais"].forEach(function(id){ $("#"+id).addEventListener("input",function(){ NI[id==="nNicho"?"nicho":"pais"]=this.value.trim(); try{ localStorage.setItem("pm-nicho",JSON.stringify(NI)); }catch(e){} paintN(); }); });
+try{ NI=Object.assign(NI,JSON.parse(localStorage.getItem("pm-nicho")||"{}")); }catch(e){}
+
+/* ---------- arranque ---------- */
+function start(){ $("#app").hidden=false; $("#nNicho").value=NI.nicho||B.nicho||""; $("#nPais").value=NI.pais||B.ciudad||""; paintN(); }
+if(DEMO){ B=L.brand({}); B.nicho="Mamás que quieren generar ingresos desde casa con habilidades digitales"; B.ciudad="Estados Unidos y Latinoamérica"; USER=DEMO.user_name; ST=DEMO.stats; start(); renderStats(ST,false); return; }
+if(!L.getAuth()){ $("#lock").innerHTML=L.lockHTML("none","Tus estadísticas reales"); $("#lock").hidden=false; return; }
+L.load().then(function(d){
+  if(d.tier!=="pm"&&d.tier!=="mem"){ $("#lock").innerHTML=L.lockHTML(d.tier,"Tus estadísticas reales"); $("#lock").hidden=false; return; }
+  B=L.brand({S:d.S,express:d.express,p00:d.p00,name:d.name}); start();
+  return L.api("/.netlify/functions/ig").then(function(r){ if(!r||!r.connected){ showConnect(); return; } USER=r.user_name||""; ST=r.stats||null; paintN();
+    if(ST&&Date.now()-ST.t<6*3600*1000) renderStats(ST,false); else loadStats(); });
+}).catch(function(){ $("#lock").innerHTML='<div class="lock-card"><p class="eyebrow">Sin conexión</p><h2>Tus estadísticas reales</h2><p>No pudimos cargar tu información. Cierra y vuelve a abrir la página.</p><a class="btn vino" href="/">Volver al inicio</a></div>'; $("#lock").hidden=false; });
+})();
+</script>
+</body>
+</html>

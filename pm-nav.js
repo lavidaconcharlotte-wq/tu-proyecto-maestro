@@ -1,6 +1,6 @@
 /* Proyecto Maestro · menú compartido de todas las páginas
    Mi historia · Mi obra · Auditoría · Bitácora · Estudio · Salir
-   Uso: <body data-nav="aud|bit|est" data-sub="levantamiento|canva|fotos|edicion"> y un <nav data-pmnav></nav> en el encabezado.
+   Uso: <body data-nav="aud|bit|est" data-sub="levantamiento|estadisticas|canva|fotos|edicion"> y un <nav data-pmnav></nav> en el encabezado.
    © Laura Tovar · Laura Tovar Studio. */
 (function(){
 "use strict";
@@ -12,7 +12,7 @@ var I={
  est:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>',
  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>'};
 var MAIN=[["hist","/#historia","Mi historia"],["obra","/","Mi obra"],["aud","/auditoria","Auditoría"],["bit","/historias","Bitácora"],["est","/portafolio","Estudio"]];
-var SUB={aud:[["levantamiento","/auditoria","Levantamiento de Instagram"],["canva","/canva","Plantillas Canva"]],
+var SUB={aud:[["levantamiento","/auditoria","Levantamiento de Instagram"],["estadisticas","/estadisticas","Mis estadísticas"],["canva","/canva","Plantillas Canva"]],
          est:[["fotos","/portafolio","Fotos y videos"],["edicion","/edicion","Edición de video"]]};
 var css=''+
 '.pmnav{display:none}'+
