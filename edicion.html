@@ -11,47 +11,523 @@
 <meta name="theme-color" content="#FAF6F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700;800&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Aurantiaca';src:url('fonts/Aurantiaca.woff') format('woff'),url('fonts/Aurantiaca.ttf') format('truetype');font-display:swap}
-:root{--ivory:#FAF6F1;--sand:#E9DFC9;--olive:#6B705C;--champ:#D9C7A6;--vino:#5B343B;--ink:#2A2624;--paper:#FFFDF9;--disp:'Cinzel',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--hand:'Caveat','Segoe Print',cursive}
+:root{--ivory:#FAF6F1;--sand:#E9DFC9;--olive:#6B705C;--champ:#D9C7A6;--vino:#5B343B;--ink:#2A2624;--paper:#FFFDF9;--gold:linear-gradient(135deg,#8C6A2E,#C9A45C 40%,#E8D3A0 55%,#B08A44 75%,#7A5A24);--disp:'Cinzel',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--hand:'Caveat','Segoe Print',cursive}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background-image:linear-gradient(rgba(217,199,166,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(217,199,166,.22) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,rgba(217,199,166,.35),transparent 60%),radial-gradient(900px 420px at -10% 30%,rgba(91,52,59,.06),transparent 60%),var(--ivory)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(250,246,241,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--champ)}
 .top>a img{height:38px;width:auto;display:block}
 .top .ttl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vino);white-space:nowrap}
-main{max-width:1080px;margin:0 auto;padding:30px 18px 90px}
-.hd{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin-bottom:26px}
+main{max-width:1180px;margin:0 auto;padding:30px 18px 90px}
+.hd{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin-bottom:20px}
 .num{font-family:var(--disp);font-size:84px;line-height:.85;color:transparent;-webkit-text-stroke:1px var(--champ)}
 .eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin:0}
 h1{font-family:var(--disp);font-weight:500;font-size:clamp(28px,4.6vw,42px);line-height:1.06;margin:6px 0 8px}
 h1 em{font-family:'Aurantiaca',cursive;font-style:normal;color:var(--vino);font-size:1.25em;font-weight:400;margin-left:6px}
-.lead{margin:0;font-size:14.5px;line-height:1.6;max-width:680px}
-.soon{display:inline-block;margin:0 0 18px;padding:7px 14px;border-radius:999px;background:var(--vino);color:var(--ivory);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){ .cards{grid-template-columns:repeat(2,1fr)} }
-.card{background:var(--paper);border:1px solid var(--champ);padding:20px}
-.card b{display:block;font-family:var(--disp);font-weight:500;font-size:19px;color:var(--vino);margin-bottom:6px}
-.card p{margin:0;font-size:14px;line-height:1.6}
-.hw{font-family:var(--hand);font-size:26px;color:var(--vino);margin:26px 0 0}
-@media (max-width:760px){ .top .ttl{display:none} .num{font-size:60px} .hd{gap:14px} }
+h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;margin:0 0 6px}
+.lead{margin:0;font-size:14.5px;line-height:1.6;max-width:720px}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--champ);border-left:3px solid var(--vino);padding:14px 16px;margin:0 0 22px;font-size:13.5px;line-height:1.55}
+.note svg{flex:0 0 22px;width:22px;height:22px;color:var(--vino)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--olive);border-radius:999px;background:transparent;color:var(--olive);font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer}
+.btn.vino{background:var(--vino);border-color:var(--vino);color:var(--ivory)}.btn[disabled]{opacity:.5}.btn:active{transform:scale(.98)}
+.mini{font-size:11.5px;color:var(--olive);margin:8px 0 0;line-height:1.45}
+.lock-card{max-width:520px;margin:6vh auto;text-align:center;background:var(--paper);border:1px solid var(--champ);padding:32px 24px}
+.lock-card h2{font-size:28px;margin:8px 0 10px}.lock-card p{font-size:14.5px;line-height:1.6;margin:0 0 16px}
+.lock-card input{width:100%;min-height:44px;border:1px solid var(--champ);padding:0 14px;font:inherit;margin:0 0 10px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ivory);padding:12px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:1023px){.toast{bottom:90px}}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px;counter-reset:s}
+.steps li{list-style:none;background:var(--paper);border:1px solid var(--champ);padding:14px 14px 14px 52px;position:relative;font-size:12.5px;line-height:1.5;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:12px;top:10px;font-family:var(--disp);font-size:24px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps b{display:block;color:var(--vino);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* estudio */
+.studio{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:76px;display:flex;flex-direction:column;align-items:center;gap:12px}
+@media (max-width:900px){.stage{position:relative;top:0}}
+.phone{width:300px;aspect-ratio:9/16;border-radius:34px;padding:9px;background:#1b1716;box-shadow:0 30px 60px -28px rgba(42,38,36,.55),inset 0 0 0 1px #3a3230}
+.screen{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#3b2c2a}
+.scene{position:absolute;inset:-6%;background:radial-gradient(60% 45% at 50% 42%,rgba(255,236,214,.55),transparent 70%),radial-gradient(40% 30% at 50% 36%,#d9b79a,transparent 72%),linear-gradient(160deg,var(--b1,#5B343B),var(--b2,#2A2624) 70%);}
+.scene::after{content:"";position:absolute;left:50%;bottom:6%;width:58%;height:58%;transform:translateX(-50%);background:radial-gradient(50% 22% at 50% 22%,rgba(30,22,20,.75),transparent 72%),radial-gradient(70% 60% at 50% 95%,rgba(30,22,20,.8),transparent 70%);filter:blur(2px)}
+.grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+.safe{position:absolute;inset:0;pointer-events:none;opacity:0;transition:.2s}
+.safe.on{opacity:1}
+.safe i{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,80,80,.22) 0 6px,transparent 6px 12px)}
+.safe .t{left:0;right:0;top:0;height:11.5%}.safe .b{left:0;right:0;bottom:0;height:21%}.safe .r{right:0;top:11.5%;bottom:21%;width:12%}
+.ttl-v{position:absolute;left:8%;right:15%;top:15%;font-size:27px;line-height:1.02;text-transform:none;text-align:left;z-index:3}
+.acc-v{display:block;font-size:1.25em;line-height:1;margin-top:2px}
+.cap-v{position:absolute;left:8%;right:15%;bottom:25%;text-align:center;font-size:17px;line-height:1.25;z-index:3;min-height:46px}
+.cap-v span{display:inline-block;margin:0 .14em;padding:0 .05em;opacity:.25;transition:opacity .12s,transform .12s,background .12s,color .12s}
+.cap-v span.on{opacity:1}
+.stk{position:absolute;z-index:4;width:64px;height:64px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.ui-r{position:absolute;right:4%;bottom:24%;display:flex;flex-direction:column;gap:14px;z-index:5;opacity:.85}
+.ui-r i{display:block;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85)}
+.ui-b{position:absolute;left:5%;right:20%;bottom:6%;z-index:5;color:#fff;font-size:10px;font-weight:700;opacity:.9}
+.ui-b small{display:block;font-weight:400;opacity:.8;margin-top:3px}
+.stage-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chipbtn{border:1px solid var(--champ);background:var(--paper);border-radius:999px;padding:8px 12px;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--olive);cursor:pointer}
+.chipbtn.on{background:var(--vino);border-color:var(--vino);color:var(--ivory)}
+
+/* efectos en la escena */
+.fx-zoom .scene{animation:fxZoom 1.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes fxZoom{0%,55%{transform:scale(1)}60%{transform:scale(1.18)}100%{transform:scale(1.18)}}
+.fx-ken .scene{animation:fxKen 6s ease-in-out infinite alternate}
+@keyframes fxKen{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-3%,-2%)}}
+.fx-shake .screen{animation:fxShake 1.4s infinite}
+@keyframes fxShake{0%,70%,100%{transform:none}72%{transform:translate(-5px,3px) rotate(-1deg)}75%{transform:translate(6px,-3px) rotate(1deg)}78%{transform:translate(-4px,2px)}81%{transform:translate(3px,-1px)}84%{transform:none}}
+.fx-flash .grade{animation:fxFlash 1.6s infinite;mix-blend-mode:normal}
+@keyframes fxFlash{0%,58%,100%{background:transparent}62%{background:rgba(255,255,255,.95)}75%{background:transparent}}
+.fx-glitch .scene{animation:fxGlitch 1.8s steps(1) infinite}
+@keyframes fxGlitch{0%,80%,100%{filter:none;transform:none}82%{filter:hue-rotate(80deg) saturate(2);transform:translate(6px,0) skewX(4deg)}85%{filter:hue-rotate(-60deg);transform:translate(-6px,2px)}88%{filter:invert(.15);transform:translate(3px,-2px)}91%{filter:none;transform:none}}
+.fx-whip .scene{animation:fxWhip 2s infinite}
+@keyframes fxWhip{0%,70%{transform:none;filter:none}78%{transform:translateX(-40%);filter:blur(10px)}79%{transform:translateX(40%);filter:blur(10px)}88%,100%{transform:none;filter:none}}
+.fx-blur .scene{animation:fxBlur 2.4s infinite}
+@keyframes fxBlur{0%{filter:blur(14px);transform:scale(1.08)}35%,100%{filter:none;transform:scale(1)}}
+.fx-ramp .scene{animation:fxRamp 2.4s infinite}
+@keyframes fxRamp{0%{transform:scale(1)}60%{transform:scale(1.04)}70%{transform:scale(1.2)}100%{transform:scale(1.22)}}
+.fx-split .scene{clip-path:inset(0 0 50% 0)}
+.fx-split .screen::before{content:"";position:absolute;inset:50% 0 0 0;background:linear-gradient(200deg,var(--b2,#2A2624),var(--b1,#5B343B));border-top:3px solid #fff;z-index:1}
+.fx-leak .grade{mix-blend-mode:screen;animation:fxLeak 3s ease-in-out infinite alternate}
+@keyframes fxLeak{from{background:radial-gradient(60% 50% at 0% 20%,rgba(255,170,80,.0),transparent)}to{background:radial-gradient(70% 60% at 10% 25%,rgba(255,160,70,.75),transparent 70%)}}
+.fx-bw .scene{animation:fxBw 2.6s infinite}
+@keyframes fxBw{0%,45%{filter:grayscale(1)}60%,100%{filter:none}}
+.fx-freeze .scene{animation:fxFreeze 2.4s infinite}
+@keyframes fxFreeze{0%,50%{transform:scale(1);filter:none}52%,100%{transform:scale(1.06);filter:saturate(.2) contrast(1.2)}}
+.fx-freeze .screen::after{content:"";position:absolute;inset:0;border:6px solid #fff;z-index:2;animation:fxFreezeB 2.4s infinite}
+@keyframes fxFreezeB{0%,50%{opacity:0}52%,100%{opacity:1}}
+
+/* panel */
+.panel{background:var(--paper);border:1px solid var(--champ);min-width:0}
+.ptabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--champ)}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 14px;border:0;background:none;font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);cursor:pointer;border-bottom:2px solid transparent}
+.ptabs button svg{width:22px;height:22px}
+.ptabs button.on{color:var(--vino);border-bottom-color:var(--vino)}
+.pbody{padding:20px}
+.sec{margin:0 0 20px}
+.sec h3{font:700 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vino);margin:0 0 4px}
+.sec .hint{font-size:12.5px;color:var(--olive);margin:0 0 12px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{border:1px solid var(--champ);background:#fff;border-radius:999px;padding:8px 13px;font:600 11px var(--sans);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.ft{border:1px solid var(--champ);background:#fff;padding:14px 8px 10px;text-align:center;cursor:pointer;min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative}
+.ft .s{font-size:25px;line-height:1.05;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ft .n{font:600 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
+.ft.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.ft .tag{position:absolute;top:5px;right:6px;font:700 8px var(--sans);letter-spacing:.12em;color:var(--vino);text-transform:uppercase}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--champ);cursor:pointer}
+.sw button.on{box-shadow:0 0 0 2px var(--vino)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cd{border:1px solid var(--champ);background:#fff;padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);position:relative}
+.cd b{display:block;font-size:12.5px;margin-bottom:3px}
+.cd span{display:block;font-size:11px;color:var(--olive);line-height:1.4}
+.cd.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.cd.on::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--vino);font-weight:800}
+.cd .play{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.st{border:1px solid var(--champ);background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:8px}
+.st svg{width:100%;height:100%}
+.st.on{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.st small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:600 8px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+.cnt{font:700 10px var(--sans);color:var(--vino);letter-spacing:.1em;margin-left:6px}
+
+/* prompts */
+.out{margin-top:34px}
+.ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+.pc{background:var(--paper);border:1px solid var(--champ);padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.pc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.pc .k{font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.pc h3{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:21px;margin:0}
+.pc p{margin:0;font-size:13.5px;line-height:1.55}
+.pc .warn{background:#F6EFE6;border:1px dashed var(--vino);padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--vino)}
+.pc pre{margin:0;max-height:230px;overflow:auto;background:#fff;border:1px solid var(--sand);padding:12px;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#4a4340}
+.pc .row{display:flex;gap:8px;flex-wrap:wrap}
+.folders{display:flex;gap:8px;flex-wrap:wrap}
+.folders span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--champ);background:#fff;padding:7px 10px;font-size:11.5px;font-weight:600}
+.folders svg{width:16px;height:16px;color:var(--vino)}
+.nobrand{background:#F6EFE6;border:1px dashed var(--champ);padding:12px 14px;font-size:13px;margin:0 0 18px}
+.nobrand a{color:var(--vino);font-weight:700}
+@media (max-width:760px){ .top .ttl{display:none} .num{font-size:60px} .hd{gap:14px} .phone{width:270px} .pbody{padding:16px} }
 </style>
 </head>
 <body data-nav="est" data-sub="edicion">
 <header class="top"><a href="/" aria-label="Mi obra"><img src="img/sublogo.png" alt="Laura Tovar Studio"></a><span class="ttl">Estudio · Edición</span><nav data-pmnav aria-label="Secciones"></nav></header>
 <main>
   <nav data-pmsub></nav>
-  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Edición de video</p><h1>Tu estudio de <em>edición</em></h1><p class="lead">Lo que viene en Proyecto Maestro: la edición automática de tus videos, con tu marca adentro, para que dediques menos horas a editar y más a crear.</p></div></div>
-  <span class="soon">Próximamente</span>
-  <div class="cards">
-    <div class="card"><b>Tu carpeta de edición</b><p>Descargas una carpeta con tus planos, tus colores y tus tipografías, lista para trabajar desde tu computadora con Claude Code o Codex.</p></div>
-    <div class="card"><b>Subtítulos con tu marca</b><p>Tus videos con subtítulos en tus colores y tus tipografías, respetando las zonas seguras de Instagram.</p></div>
-    <div class="card"><b>Reels desde tus videos largos</b><p>Un video largo convertido en varios reels cortos, con cortes, ritmo y gancho al inicio.</p></div>
-    <div class="card"><b>Portadas listas</b><p>La portada de cada reel con tu identidad visual, para que tu feed se vea ordenado.</p></div>
+  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Edición de video</p><h1>Tu estudio de <em>edición</em></h1><p class="lead">Elige aquí cómo se ven y cómo suenan tus videos: tipografías, subtítulos, efectos, sonidos y stickers, con tu marca adentro. Proyecto Maestro convierte tus elecciones en tu editor de video personal, listo para trabajar en tu computadora.</p></div></div>
+
+  <div id="lock" hidden></div>
+
+  <div id="app" hidden>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg><div><b>La edición se hace desde tu computadora con Claude Code.</b> Aquí diseñas tu estilo y recibes tus dos prompts. Claude Code es la versión de Claude que trabaja dentro de tu computadora: abre tus carpetas, corta, subtitula y exporta tus videos. Requiere un plan de pago de Claude (Pro o Max).</div></div>
+
+    <ol class="steps">
+      <li><b>Diseña tu estilo</b>Elige tipografías, subtítulos, efectos, sonidos y stickers aquí abajo.</li>
+      <li><b>Organiza tu computadora</b>Pega el Prompt 2 en Claude Code: crea tus 3 carpetas y deja todo instalado.</li>
+      <li><b>Sube tu material</b>Tus videos grabados en la carpeta 01 y los videos que te inspiran en la 02.</li>
+      <li><b>Pide tu edición</b>Escribe "edita mi último video" y lo encuentras listo en la carpeta 03.</li>
+    </ol>
+
+    <div id="noBrand" class="nobrand" hidden></div>
+
+    <section class="studio">
+      <div class="stage">
+        <div class="phone" id="phone"><div class="screen" id="screen">
+          <div class="scene" id="scene"></div>
+          <div class="grade" id="grade"></div>
+          <div class="ttl-v" id="tV"><span id="tTxt">El error que te hace perder ventas</span><span class="acc-v" id="aV">sin saberlo</span></div>
+          <div class="cap-v" id="cV"></div>
+          <div id="stkV"></div>
+          <div class="ui-r"><i></i><i></i><i></i></div>
+          <div class="ui-b"><span id="uV">@tu.marca</span><small>Audio original</small></div>
+          <div class="safe" id="safe"><i class="t"></i><i class="b"></i><i class="r"></i></div>
+        </div></div>
+        <div class="stage-tools"><button class="chipbtn" id="safeBtn" type="button">Zonas seguras</button><button class="chipbtn" id="sndAll" type="button">♪ Probar sonidos</button></div>
+        <p class="mini" style="text-align:center;max-width:300px">Vista previa de tu estilo. La zona rayada es donde Instagram tapa con botones y textos: tus letras nunca van ahí.</p>
+      </div>
+
+      <div class="panel">
+        <div class="ptabs" id="ptabs" role="tablist"></div>
+        <div class="pbody" id="pbody"></div>
+      </div>
+    </section>
+
+    <section class="out">
+      <p class="eyebrow">Tus prompts de edición</p>
+      <h2>Tu editor personal, listo</h2>
+      <p class="lead" style="margin-bottom:18px">Se arman solos con tu marca de Proyecto Maestro y con lo que elegiste arriba. Cada vez que cambies algo, vuelve a copiarlos.</p>
+      <div class="ogrid">
+        <article class="pc">
+          <span class="k">Prompt 1 · Tu editor</span>
+          <h3>Editor de video de alta gama</h3>
+          <p>Le da a Claude el rol de editor profesional experto en efectos virales y tendencias, trabajando como en CapCut, con tus colores, tus tipografías, tu voz y tu estilo.</p>
+          <pre id="p1"></pre>
+          <div class="row"><button class="btn vino" type="button" data-copy="p1">Copiar prompt</button><button class="btn" type="button" data-dl="p1">Descargar</button></div>
+        </article>
+        <article class="pc">
+          <span class="k">Prompt 2 · Organiza tu computadora</span>
+          <h3>Tus 3 carpetas de edición</h3>
+          <div class="warn"><b>Importante:</b> este prompt debe hacerse en Claude Code desde tu computadora. No funciona en el chat normal de Claude ni en el teléfono.</div>
+          <div class="folders"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6l2 2h10v10H3z"/></svg>01 Videos grabados sin editar</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6l2 2h10v10H3z"/></svg>02 Referencias</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6l2 2h10v10H3z"/></svg>03 Videos creados</span></div>
+          <pre id="p2"></pre>
+          <div class="row"><button class="btn vino" type="button" data-copy="p2">Copiar prompt</button><button class="btn" type="button" data-dl="p2">Descargar</button></div>
+        </article>
+      </div>
+      <p class="mini" id="saveNote">Tus elecciones se guardan solas en tu cuenta.</p>
+    </section>
   </div>
-  <p class="hw">muy pronto en tu Estudio ♡</p>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="pm-nav.js"></script>
+<script src="pm-lib.js"></script>
+<script>
+(function(){
+"use strict";
+var L=window.PMLib, esc=L.esc, $=function(s){ return document.querySelector(s); };
+var B=null, DEMO=/[?&]demo=1/.test(location.search), CAN=false;
+
+/* ---------- catálogo ---------- */
+var FONTS={
+ chunky:{n:"Chunky",d:"Gruesas y con fuerza. Ganchos y títulos que frenan el scroll.",l:[["Anton","Anton"],["Bebas Neue","Bebas+Neue"],["Archivo Black","Archivo+Black"],["Bowlby One","Bowlby+One"]]},
+ chubby:{n:"Chubby",d:"Redonditas y amigables. Cercanas, alegres, para hablarle a tu comunidad.",l:[["Fredoka","Fredoka:wght@600"],["Lilita One","Lilita+One"],["Baloo 2","Baloo+2:wght@800"],["Titan One","Titan+One"]]},
+ elegante:{n:"Elegante",d:"Serif refinadas. Lujo, calma y autoridad.",l:[["Playfair Display","Playfair+Display:wght@600"],["Cormorant Garamond","Cormorant+Garamond:wght@600"],["Bodoni Moda","Bodoni+Moda:wght@600"],["Cinzel","Cinzel:wght@600"]]},
+ clasica:{n:"Clásica",d:"Atemporales y fáciles de leer. Confianza y experiencia.",l:[["DM Serif Display","DM+Serif+Display"],["Libre Baskerville","Libre+Baskerville:wght@700"],["EB Garamond","EB+Garamond:wght@600"],["Lora","Lora:wght@700"]]},
+ moderna:{n:"Moderna",d:"Sans limpias. Claras en pantalla pequeña, perfectas para subtítulos.",l:[["Montserrat","Montserrat:wght@800"],["Poppins","Poppins:wght@700"],["Inter","Inter:wght@800"],["Syne","Syne:wght@700"]]},
+ script:{n:"Script",d:"Manuscritas. Solo para la palabra de acento, nunca para párrafos.",l:[["Great Vibes","Great+Vibes"],["Allura","Allura"],["Parisienne","Parisienne"],["Dancing Script","Dancing+Script:wght@700"],["Pacifico","Pacifico"],["Caveat","Caveat:wght@600"]]}
+};
+var SUBS=[["pop","Palabra por palabra","Cada palabra aparece con un pequeño salto. El estilo viral."],["karaoke","Karaoke","La frase completa y la palabra que dices se ilumina en tu color."],["caja","Caja de color","Cada palabra dicha dentro de una caja con tu color de acento."],["contorno","Contorno grueso","Letra con borde oscuro. Se lee sobre cualquier fondo."],["sombra","Sombra suave","Limpio y elegante, con sombra difusa."],["minimal","Minimal","Pequeño, discreto, en minúsculas. Para videos calmados."]];
+var FX=[["zoom","Zoom punch","Acercamiento rápido para remarcar una frase."],["ken","Zoom lento","Movimiento suave tipo documental."],["shake","Sacudida","Golpe de cámara en el momento clave."],["flash","Flash blanco","Destello entre dos tomas."],["glitch","Glitch","Interferencia digital de un instante."],["whip","Barrido","Transición rápida con desenfoque."],["blur","Entrada desenfocada","La imagen aparece enfocándose."],["ramp","Cambio de velocidad","De normal a cámara rápida en un segundo."],["split","Pantalla dividida","Dos tomas a la vez: antes y después."],["leak","Luz cálida","Destello de luz dorada sobre la toma."],["bw","Blanco y negro a color","Empieza sin color y se enciende."],["freeze","Congelar imagen","Pausa con marco para remarcar."]];
+var SND=[["whoosh","Whoosh","Para transiciones y textos que entran."],["pop","Pop","Cuando aparece una palabra o un sticker."],["ding","Ding","Idea clave o dato importante."],["click","Clic","Cambio de tema o lista."],["typing","Teclado","Mientras se escribe un texto."],["boom","Impacto grave","Revelación o frase fuerte."],["shutter","Cámara","Foto, antes y después."],["cash","Caja registradora","Ventas, precios, resultados."],["riser","Subida","Tensión antes del gancho final."],["bubble","Burbuja","Detalle suave y simpático."],["swipe","Deslizar","Pasar de una toma a otra."],["notif","Notificación","Mensaje, DM, comentario."]];
+var STK=[["flecha","Flecha"],["circulo","Círculo"],["subrayado","Subrayado"],["brillos","Brillos"],["corazon","Corazón"],["check","Check"],["exclama","Atención"],["nuevo","Nuevo"],["tip","Tip"],["estrella","Estrella"],["curva","Flecha curva"],["comillas","Comillas"]];
+var MUS=[["crece","Electrónica que crece","Empieza suave y va tomando fuerza."],["emocional","Emocional suave","Piano o cuerdas, para historias."],["pop","Pop alegre","Energía y buen ánimo."],["lofi","Lo-fi","Relajado, para tutoriales."],["cine","Cinematográfica","Épica, para revelaciones."],["sin","Sin música","Solo tu voz y los sonidos."]];
+var GRADE=[["calido","Cálido natural","rgba(255,170,90,.18)"],["limpio","Limpio y brillante","rgba(255,255,255,.14)"],["cine","Cinematográfico","linear-gradient(180deg,rgba(0,90,110,.22),rgba(255,140,60,.18))"],["vintage","Vintage","rgba(200,160,90,.32)"],["natural","Sin filtro","transparent"]];
+
+/* ---------- estado ---------- */
+var S={t:{fam:"elegante",f:"Playfair Display",c:"#FFFFFF"},s:{fam:"moderna",f:"Montserrat",c:"#FFFFFF",hl:"",st:"pop",may:false},a:{fam:"script",f:"Great Vibes",c:""},
+  fx:["zoom","whip","leak"],snd:["whoosh","pop","ding"],stk:["flecha","subrayado","brillos"],
+  fmt:"reel",dur:"30",ritmo:"dinamico",silencios:true,mus:"crece",grade:"calido",portada:true,ts:0};
+var TAB="tipo", sub="t";
+
+/* ---------- fuentes ---------- */
+var loadedAll=false;
+function loadAllFonts(){ if(loadedAll) return; loadedAll=true; var fams=[];
+  Object.keys(FONTS).forEach(function(k){ FONTS[k].l.forEach(function(f){ if(!/^(Cinzel|Montserrat|Caveat)/.test(f[1])) fams.push(f[1]); }); });
+  var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?"+fams.map(function(f){ return "family="+f; }).join("&")+"&display=swap"; document.head.appendChild(l); }
+function ff(name){ return "'"+name+"'"+(/Script|Vibes|Allura|Parisienne|Pacifico|Caveat|Aurantiaca/.test(name)?",cursive":/Garamond|Playfair|Bodoni|Cinzel|Serif|Baskerville|Lora/.test(name)?",Georgia,serif":",system-ui,sans-serif"); }
+
+/* ---------- íconos ---------- */
+var IC={
+ tipo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>',
+ subs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 14h4M13 14h4M7 11h10"/></svg>',
+ fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+ snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>',
+ stk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 15c1.5 1.5 4.5 1.5 6 0"/></svg>',
+ estilo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'};
+var TABS=[["tipo","Tipografías"],["subs","Subtítulos"],["fx","Efectos"],["snd","Sonidos"],["stk","Stickers"],["estilo","Ritmo y estilo"]];
+
+/* ---------- stickers (línea fina, se pintan con tu color de acento) ---------- */
+function stkSVG(k,c){ c=c||"#C9A45C"; var s='stroke="'+c+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  var m={
+   flecha:'<path '+s+' d="M14 72c18-6 40-22 58-50"/><path '+s+' d="M56 20l17 1-2 17"/>',
+   circulo:'<path '+s+' d="M70 30c-8-12-40-14-54 2-12 14-4 36 18 40 22 4 44-6 46-22 1-10-8-18-20-20"/>',
+   subrayado:'<path '+s+' d="M10 52c20-6 50-8 80-4"/><path '+s+' stroke-width="3" d="M18 62c18-4 40-5 64-2"/>',
+   brillos:'<path fill="'+c+'" d="M40 14l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path fill="'+c+'" d="M72 50l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path fill="'+c+'" d="M22 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+   corazon:'<path '+s+' d="M50 78C26 62 14 50 16 34c2-12 18-18 30-6l4 5 4-5c12-12 28-6 30 6 2 16-10 28-34 44z"/>',
+   check:'<path '+s+' stroke-width="7" d="M18 52l20 20 44-46"/>',
+   exclama:'<path '+s+' stroke-width="8" d="M50 16v44"/><circle cx="50" cy="78" r="5" fill="'+c+'"/>',
+   nuevo:'<rect x="10" y="30" width="80" height="40" rx="20" fill="'+c+'"/><text x="50" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="19" fill="#fff" letter-spacing="2">NUEVO</text>',
+   tip:'<path fill="'+c+'" d="M12 32h76l-8 18 8 18H12l8-18z"/><text x="50" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#fff" letter-spacing="3">TIP</text>',
+   estrella:'<path '+s+' d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>',
+   curva:'<path '+s+' d="M16 24c40-6 62 14 56 50"/><path '+s+' d="M58 62l14 14 14-14"/>',
+   comillas:'<path fill="'+c+'" d="M22 58c0-16 8-26 20-30l3 6c-7 3-10 8-10 14h9v18H22zm34 0c0-16 8-26 20-30l3 6c-7 3-10 8-10 14h9v18H56z"/>'};
+  return '<svg viewBox="0 0 100 100">'+(m[k]||"")+'</svg>'; }
+var STK_POS=[{l:"66%",t:"28%",r:20},{l:"10%",t:"33%",r:0,w:"78%",h:"18px"},{l:"70%",t:"36%",r:10},{l:"8%",t:"55%",r:-8},{l:"62%",t:"55%",r:8}];
+
+/* ---------- sonidos (sintetizados, sin derechos de autor) ---------- */
+var AC=null;
+function ac(){ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); } if(AC.state==="suspended") AC.resume(); return AC; }
+function env(g,t,a,d,v){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+d); }
+function noise(c,dur){ var b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate), d=b.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; var s=c.createBufferSource(); s.buffer=b; return s; }
+function tone(c,t,f,type,a,d,v,f2){ var o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+a+d); env(g,t,a,d,v); o.connect(g).connect(c.destination); o.start(t); o.stop(t+a+d+.05); }
+function play(k){ var c=ac(); if(!c) return; var t=c.currentTime+.02;
+  if(k==="whoosh"||k==="swipe"){ var n=noise(c,k==="swipe"?.35:.7), f=c.createBiquadFilter(), g=c.createGain(); f.type="bandpass"; f.Q.value=1.2; var D=k==="swipe"?.3:.6; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(k==="swipe"?3000:2400,t+D*.6); f.frequency.exponentialRampToValueAtTime(500,t+D); env(g,t,D*.5,D*.5,.5); n.connect(f).connect(g).connect(c.destination); n.start(t); n.stop(t+D+.05); }
+  else if(k==="pop"){ tone(c,t,600,"sine",.005,.09,.5,180); }
+  else if(k==="ding"){ tone(c,t,1318,"sine",.005,.9,.35); tone(c,t,2637,"sine",.005,.5,.12); }
+  else if(k==="click"){ var n2=noise(c,.03), g2=c.createGain(), f2=c.createBiquadFilter(); f2.type="highpass"; f2.frequency.value=2000; env(g2,t,.001,.025,.6); n2.connect(f2).connect(g2).connect(c.destination); n2.start(t); }
+  else if(k==="typing"){ for(var i=0;i<7;i++){ (function(tt){ var n3=noise(c,.03), g3=c.createGain(), f3=c.createBiquadFilter(); f3.type="bandpass"; f3.frequency.value=2500+Math.random()*1500; env(g3,tt,.001,.03,.35); n3.connect(f3).connect(g3).connect(c.destination); n3.start(tt); })(t+i*.09+Math.random()*.03); } }
+  else if(k==="boom"){ tone(c,t,120,"sine",.005,1.1,.9,38); var n4=noise(c,.3), g4=c.createGain(), f4=c.createBiquadFilter(); f4.type="lowpass"; f4.frequency.value=400; env(g4,t,.002,.25,.4); n4.connect(f4).connect(g4).connect(c.destination); n4.start(t); }
+  else if(k==="shutter"){ [0,.08].forEach(function(o){ var n5=noise(c,.06), g5=c.createGain(), f5=c.createBiquadFilter(); f5.type="bandpass"; f5.frequency.value=3200; env(g5,t+o,.001,.05,.7); n5.connect(f5).connect(g5).connect(c.destination); n5.start(t+o); }); }
+  else if(k==="cash"){ tone(c,t,2093,"triangle",.003,.25,.3); tone(c,t+.12,2637,"triangle",.003,.6,.3); var n6=noise(c,.15), g6=c.createGain(); env(g6,t,.002,.12,.15); n6.connect(g6).connect(c.destination); n6.start(t); }
+  else if(k==="riser"){ var o=c.createOscillator(), g7=c.createGain(); o.type="sawtooth"; o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(880,t+1.4); var f7=c.createBiquadFilter(); f7.type="lowpass"; f7.frequency.setValueAtTime(400,t); f7.frequency.exponentialRampToValueAtTime(5000,t+1.4); g7.gain.setValueAtTime(.0001,t); g7.gain.exponentialRampToValueAtTime(.18,t+1.3); g7.gain.exponentialRampToValueAtTime(.0001,t+1.5); o.connect(f7).connect(g7).connect(c.destination); o.start(t); o.stop(t+1.55); }
+  else if(k==="bubble"){ tone(c,t,300,"sine",.005,.12,.45,900); }
+  else if(k==="notif"){ tone(c,t,880,"sine",.005,.18,.3); tone(c,t+.13,1320,"sine",.005,.3,.3); } }
+
+/* ---------- pintar vista previa ---------- */
+var WORDS=["Nadie","te","cuenta","este","paso","y","por","eso","no","vendes"], wi=0, capTimer=null;
+function col(v,d){ return v||d; }
+function paintPhone(){ if(!B) return; var c=B.c;
+  $("#scene").style.setProperty("--b1",c.c1); $("#scene").style.setProperty("--b2",L.mix(c.c1,"#000000",.6));
+  var tv=$("#tTxt"), av=$("#aV"); tv.style.fontFamily=ff(S.t.f); tv.style.color=S.t.c; tv.style.textShadow="0 2px 14px rgba(0,0,0,.35)";
+  av.style.fontFamily=ff(S.a.f); av.style.color=col(S.a.c,c.c3); av.style.textShadow="0 2px 12px rgba(0,0,0,.3)";
+  $("#uV").textContent=B.usuario;
+  var g=GRADE.filter(function(x){ return x[0]===S.grade; })[0]; $("#grade").style.background=g?g[2]:"transparent";
+  var st=$("#stkV"); st.innerHTML=S.stk.slice(0,3).map(function(k,i){ var p=STK_POS[[0,2,4][i]]; return '<div class="stk" style="left:'+p.l+';top:'+p.t+';transform:rotate('+p.r+'deg)">'+stkSVG(k,col(S.a.c,c.c3))+'</div>'; }).join("");
+  paintCap(); }
+function paintCap(){ if(!B) return; var c=B.c, cv=$("#cV"), s=S.s, hl=col(s.hl,c.c3);
+  cv.style.fontFamily=ff(s.f); cv.style.color=s.c; cv.style.textTransform=s.st==="minimal"?"lowercase":s.may?"uppercase":"none"; cv.style.fontSize=s.st==="minimal"?"14px":"17px";
+  var shadow={contorno:"-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,0 3px 0 #111",sombra:"0 3px 12px rgba(0,0,0,.7)",minimal:"0 1px 6px rgba(0,0,0,.6)"}[s.st]||"0 2px 8px rgba(0,0,0,.55)";
+  cv.style.textShadow=shadow;
+  var a=Math.floor(wi/4)*4, grp=WORDS.slice(a,a+4); if(!grp.length){ wi=0; a=0; grp=WORDS.slice(0,4); }
+  cv.innerHTML=grp.map(function(w,i){ var on=a+i<=wi, cur=a+i===wi, css="";
+    if(s.st==="pop"){ css=on?"":"visibility:hidden;"; if(cur) css+="transform:scale(1.18);color:"+hl+";"; }
+    else if(s.st==="karaoke"){ css=cur?"color:"+hl+";":""; on=true; }
+    else if(s.st==="caja"){ on=true; if(cur) css="background:"+hl+";color:"+L.onColor(hl)+";border-radius:4px;padding:0 .18em;text-shadow:none;"; }
+    else { on=true; if(cur&&s.st!=="minimal") css="color:"+hl+";"; }
+    return '<span class="'+(on?"on":"")+'" style="'+css+'">'+esc(w)+'</span>'; }).join(" "); }
+function tickCap(){ wi=(wi+1)%WORDS.length; paintCap(); }
+var lastSnd="", fxCur=""; function showFx(k){ var p=$("#phone"); if(fxCur) p.classList.remove("fx-"+fxCur); fxCur=k||""; if(k){ void p.offsetWidth; p.classList.add("fx-"+k); } }
+
+/* ---------- panel ---------- */
+function tabs(){ $("#ptabs").innerHTML=TABS.map(function(t){ return '<button type="button" role="tab" data-tab="'+t[0]+'" class="'+(t[0]===TAB?"on":"")+'" aria-selected="'+(t[0]===TAB)+'">'+IC[t[0]]+t[1]+'</button>'; }).join(""); }
+function swatches(cur,key,allowNone){ var c=B.c, set=[c.c1,c.c2,c.c3,c.c4,c.c5].concat(B.pal.map(function(p){ return p.h; })).concat(["#FFFFFF","#111111"]);
+  set=set.filter(function(h,i){ return h&&set.indexOf(h)===i; });
+  return '<div class="sw">'+set.map(function(h){ return '<button type="button" title="'+h+'" data-col="'+key+'" data-v="'+h+'" class="'+(h===cur?"on":"")+'" style="background:'+h+'"></button>'; }).join("")+'</div>'; }
+function fontPicker(role){ var o=S[role], fam=o.fam, html='<div class="seg">';
+  var fams=role==="a"?["script","elegante","chunky","chubby"]:["chunky","chubby","elegante","clasica","moderna"].concat(role==="t"?["script"]:[]);
+  var brandF=[B.fontsReal.t,B.fontsReal.b,B.fontsReal.a].filter(Boolean);
+  if(brandF.length) fams=["marca"].concat(fams);
+  html+=fams.map(function(f){ return '<button type="button" data-fam="'+role+'" data-v="'+f+'" class="'+(f===fam?"on":"")+'">'+(f==="marca"?"De tu marca":FONTS[f].n)+'</button>'; }).join("")+'</div>';
+  var list=fam==="marca"?brandF.filter(function(x,i,a){ return a.indexOf(x)===i; }).map(function(x){ return [x,""]; }):FONTS[fam].l;
+  if(fam!=="marca") html+='<p class="hint">'+FONTS[fam].d+'</p>'; else html+='<p class="hint">Las tipografías que definiste en tu Plano 3 · Fachada.</p>';
+  var sample=role==="a"?"esencia":role==="s"?"Así se lee":"Tu marca";
+  html+='<div class="fgrid">'+list.map(function(f){ return '<button type="button" class="ft'+(f[0]===o.f?" on":"")+'" data-font="'+role+'" data-v="'+esc(f[0])+'"><span class="s" style="font-family:'+ff(f[0])+'">'+sample+'</span><span class="n">'+esc(f[0])+'</span></button>'; }).join("")+'</div>';
+  return html; }
+function body(){ var h="", c=B.c;
+  if(TAB==="tipo"){
+    h+='<div class="seg" style="margin-bottom:18px">'+[["t","Títulos"],["s","Subtítulos"],["a","Palabra de acento"]].map(function(r){ return '<button type="button" data-role="'+r[0]+'" class="'+(r[0]===sub?"on":"")+'">'+r[1]+'</button>'; }).join("")+'</div>';
+    var R={t:["Tipografía de títulos","El gancho y los textos grandes en pantalla. Aquí va la fuerza."],s:["Tipografía de subtítulos","Lo que dices, escrito. Debe leerse en medio segundo."],a:["Palabra de acento","Una o dos palabras por video que quieres que se sientan. Cambia de estilo para remarcar."]}[sub];
+    h+='<div class="sec"><h3>'+R[0]+'</h3><p class="hint">'+R[1]+'</p>'+fontPicker(sub)+'</div>';
+    h+='<div class="sec"><h3>Color</h3><p class="hint">'+(sub==="a"?"Por defecto, tu color de acento.":"Sobre video casi siempre gana el blanco con sombra suave.")+'</p>'+swatches(sub==="a"?col(S.a.c,c.c3):S[sub].c,sub,false)+'</div>'; }
+  else if(TAB==="subs"){
+    h+='<div class="sec"><h3>Estilo de subtítulos</h3><p class="hint">La mayoría ve los reels sin sonido: los subtítulos sostienen tu mensaje.</p><div class="cards">'+SUBS.map(function(x){ return '<button type="button" class="cd'+(x[0]===S.s.st?" on":"")+'" data-subst="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'; }).join("")+'</div></div>';
+    h+='<div class="sec"><h3>Color de la palabra que dices</h3>'+swatches(col(S.s.hl,c.c3),"hl")+'</div>';
+    h+='<div class="sec"><h3>Mayúsculas</h3><div class="seg"><button type="button" data-may="0" class="'+(!S.s.may?"on":"")+'">Normal</button><button type="button" data-may="1" class="'+(S.s.may?"on":"")+'">TODO EN MAYÚSCULAS</button></div></div>'; }
+  else if(TAB==="fx"){
+    h+='<div class="sec"><h3>Efectos y transiciones<span class="cnt">'+S.fx.length+' elegidos</span></h3><p class="hint">Toca para elegirlo y verlo en el teléfono. Tócalo otra vez para quitarlo. Tu editor los usa con medida: un efecto cada 2 a 4 segundos, nunca todos juntos.</p><div class="cards">'+FX.map(function(x){ return '<button type="button" class="cd'+(S.fx.indexOf(x[0])>-1?" on":"")+'" data-fx="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><span class="play">▶ Ver</span></button>'; }).join("")+'</div></div>'; }
+  else if(TAB==="snd"){
+    h+='<div class="sec"><h3>Efectos de sonido<span class="cnt">'+S.snd.length+' elegidos</span></h3><p class="hint">Toca para elegirlo y escucharlo. Tócalo otra vez para quitarlo. Tu editor los crea o los toma de bibliotecas libres de derechos.</p><div class="cards">'+SND.map(function(x){ return '<button type="button" class="cd'+(S.snd.indexOf(x[0])>-1?" on":"")+'" data-snd="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><span class="play">♪ Escuchar</span></button>'; }).join("")+'</div></div>';
+    h+='<div class="sec"><h3>Música de fondo</h3><p class="hint">Siempre por debajo de tu voz. Si quieres una canción en tendencia, la agregas al publicar desde Instagram o TikTok, para que no te bloqueen el audio.</p><div class="cards">'+MUS.map(function(x){ return '<button type="button" class="cd'+(x[0]===S.mus?" on":"")+'" data-mus="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'; }).join("")+'</div></div>'; }
+  else if(TAB==="stk"){
+    h+='<div class="sec"><h3>Stickers<span class="cnt">'+S.stk.length+' elegidos</span></h3><p class="hint">Trazos finos que se pintan con tu color de acento. Señalan, subrayan y dan vida sin recargar.</p><div class="stgrid">'+STK.map(function(x){ return '<button type="button" class="st'+(S.stk.indexOf(x[0])>-1?" on":"")+'" data-stk="'+x[0]+'" aria-label="'+x[1]+'">'+stkSVG(x[0],col(S.a.c,c.c3))+'<small>'+x[1]+'</small></button>'; }).join("")+'</div></div>'; }
+  else if(TAB==="estilo"){
+    var seg=function(key,opts){ return '<div class="seg">'+opts.map(function(o){ return '<button type="button" data-set="'+key+'" data-v="'+o[0]+'" class="'+(String(S[key])===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'; };
+    h+='<div class="sec"><h3>Formato</h3>'+seg("fmt",[["reel","Reel / TikTok 9:16"],["horizontal","YouTube 16:9"],["ambos","Ambos"]])+'</div>';
+    h+='<div class="sec"><h3>Duración ideal</h3>'+seg("dur",[["15","15 s"],["30","30 s"],["45","45 s"],["60","60 s"],["90","90 s"]])+'</div>';
+    h+='<div class="sec"><h3>Ritmo</h3>'+seg("ritmo",[["calmado","Calmado y cinematográfico"],["dinamico","Dinámico"],["viral","Muy rápido, viral"]])+'</div>';
+    h+='<div class="sec"><h3>Color del video</h3>'+seg("grade",GRADE.map(function(g){ return [g[0],g[1]]; }))+'</div>';
+    h+='<div class="sec"><h3>Cortar silencios y muletillas</h3><p class="hint">Quita los "eh", "este", "o sea" y las pausas largas.</p>'+seg("silencios",[["true","Sí, quítalos"],["false","No, déjalo natural"]])+'</div>';
+    h+='<div class="sec"><h3>Portada</h3>'+seg("portada",[["true","Crear portada con mi marca"],["false","Sin portada"]])+'</div>'; }
+  $("#pbody").innerHTML=h; }
+function all(){ tabs(); body(); paintPhone(); prompts(); }
+
+/* ---------- prompts ---------- */
+function nm(list,k){ var x=list.filter(function(i){ return i[0]===k; })[0]; return x?x[1]:k; }
+function brandBlock(){ var c=B.c, pal=B.pal.length?B.pal.map(function(p){ return "- "+(p.n||"Color")+": "+p.h+(p.u?" ("+p.u+")":""); }).join("\n"):"- Principal: "+c.c1+"\n- Secundario: "+c.c2+"\n- Acento: "+c.c3+"\n- Fondo: "+c.c4+"\n- Texto: "+c.c5;
+  return [
+  "Nombre de la marca: "+B.nombre, "Usuario: "+B.usuario, B.rol?"A qué se dedica: "+B.rol:"", B.nicho?"Nicho: "+B.nicho:"", B.promesa?"Promesa: "+B.promesa:"",
+  B.pilares.length?"Pilares de contenido: "+B.pilares.join(" · "):"", B.tres.length?"Su esencia en tres palabras: "+B.tres.join(", "):"", B.ciudad?"Ubicación y público cercano: "+B.ciudad:"",
+  "", "Paleta (usa estos HEX exactos):", pal,
+  "Roles de color: principal "+c.c1+" · secundario "+c.c2+" · acento "+c.c3+" · fondo "+c.c4+" · texto "+c.c5].filter(function(x){ return x!==""; }).join("\n"); }
+function styleBlock(){ var s=S.s, c=B.c;
+  return [
+  "TIPOGRAFÍAS (todas de Google Fonts):",
+  "- Títulos y ganchos: "+S.t.f+" ("+(FONTS[S.t.fam]?FONTS[S.t.fam].n:"de la marca")+"), color "+S.t.c+".",
+  "- Subtítulos: "+s.f+", color "+s.c+(s.may?", en MAYÚSCULAS":"")+".",
+  "- Palabra de acento: "+S.a.f+", color "+col(S.a.c,c.c3)+". Úsala en 1 o 2 palabras clave por video, nunca en frases completas.",
+  "",
+  "SUBTÍTULOS: estilo \""+nm(SUBS,s.st)+"\". La palabra que se está diciendo va en "+col(s.hl,c.c3)+". Máximo 3 a 5 palabras por línea, sincronizados palabra por palabra.",
+  "EFECTOS Y TRANSICIONES ELEGIDOS: "+S.fx.map(function(k){ return nm(FX,k); }).join(", ")+".",
+  "EFECTOS DE SONIDO ELEGIDOS: "+S.snd.map(function(k){ return nm(SND,k); }).join(", ")+".",
+  "STICKERS ELEGIDOS (trazo fino, en el color de acento): "+S.stk.map(function(k){ return nm(STK,k); }).join(", ")+".",
+  "MÚSICA: "+nm(MUS,S.mus)+".",
+  "COLOR DEL VIDEO: "+nm(GRADE,S.grade)+".",
+  "FORMATO: "+{reel:"vertical 9:16, 1080x1920",horizontal:"horizontal 16:9, 1920x1080",ambos:"vertical 9:16 (1080x1920) y una versión horizontal 16:9 (1920x1080)"}[S.fmt]+", 30 fps. Duración ideal: "+S.dur+" segundos.",
+  "RITMO: "+{calmado:"calmado y cinematográfico: cortes cada 3 a 5 segundos, movimientos suaves",dinamico:"dinámico: un cambio visual cada 2 a 3 segundos",viral:"muy rápido, viral: un cambio visual cada 1 a 2 segundos"}[S.ritmo]+".",
+  "SILENCIOS Y MULETILLAS: "+(String(S.silencios)==="true"?"córtalos (pausas de más de 0,4 s, \"eh\", \"este\", \"o sea\"), sin que la voz suene robótica.":"déjalos naturales; corta solo errores claros."),
+  "PORTADA: "+(String(S.portada)==="true"?"crea una portada 1080x1920 con el gancho en la tipografía de títulos y los colores de la marca, con el texto dentro del recuadro central 1080x1350 para que se vea bien en el feed.":"no hace falta.")].join("\n"); }
+function p1(){ return [
+"ROL",
+"Eres mi editor de video profesional de alta gama. Tienes años editando contenido para marcas personales en Instagram Reels, TikTok y YouTube Shorts. Dominas el ritmo, la retención, los efectos virales y las tendencias del momento. Trabajas como un editor profesional de CapCut (línea de tiempo, capas, cortes, keyframes, subtítulos automáticos, efectos y transiciones), pero aquí lo haces desde mi computadora con Claude Code, usando FFmpeg, Python y Whisper para transcribir.",
+"",
+"MI MARCA (de mi Proyecto Maestro)",
+brandBlock(),
+"",
+"MI ESTILO DE EDICIÓN (lo elegí en mi Estudio de Edición)",
+styleBlock(),
+"",
+"MIS CARPETAS",
+"- \"01 Videos grabados sin editar\": mis videos en bruto. Nunca los borres, muevas ni sobrescribas.",
+"- \"02 Referencias\": videos que me inspiran. Analiza su ritmo, cortes, textos, efectos y sonidos para entender el estilo que busco. No los copies: adapta la idea a mi marca.",
+"- \"03 Videos creados\": aquí guardas cada video terminado, su portada y un archivo .srt con los subtítulos. Nombre: AAAA-MM-DD_tema-corto.mp4",
+"",
+"FÓRMULA VIRAL QUE APLICAS SIEMPRE",
+"1. Gancho en los primeros 3 segundos: la frase más fuerte del video al inicio, en pantalla grande con la tipografía de títulos, con un zoom punch o un sonido que frene el scroll. Si el gancho está más adelante en mi grabación, muévelo al inicio.",
+"2. Interrupción de patrón: cambia algo en pantalla según mi ritmo (zoom, corte, texto, sticker, sonido) para que nadie se vaya.",
+"3. Subtítulos en todo el video: la mayoría ve sin sonido.",
+"4. Palabra de acento: resalta solo la idea que quiero que recuerden.",
+"5. Final que conecta o hace loop: cierra con un llamado a la acción claro (comentar una palabra, guardar, seguir) o con una última imagen que empate con el inicio.",
+"6. Zonas seguras de Instagram en 1080x1920: deja libres los 220 px de arriba, los 420 px de abajo y los 140 px de la derecha. Ningún texto ni sticker importante va ahí.",
+"7. Audio: mi voz siempre clara y protagonista (alrededor de -14 LUFS). La música va unos 18 dB por debajo de la voz y baja sola cuando hablo. Los efectos de sonido son cortos y acompañan, no tapan.",
+"",
+"CÓMO TRABAJAMOS CADA VIDEO",
+"1. Cuando te pida editar, revisa la carpeta 01 y dime qué videos ves (nombre, duración). Si no te digo cuál, toma el más reciente.",
+"2. Transcribe el audio con Whisper y muéstrame el texto.",
+"3. Antes de editar, dame un PLAN DE EDICIÓN corto: el gancho elegido, la estructura con tiempos, dónde van los efectos, sonidos, stickers y palabras de acento. Espera mi aprobación.",
+"4. Edita y exporta un primer borrador a la carpeta 03 (H.264, alta calidad, 30 fps, audio AAC 48 kHz).",
+"5. Muéstrame 3 capturas clave (gancho, mitad y final) para revisar sin abrir el video, y pregúntame qué ajustar.",
+"6. Aplica mis cambios y deja la versión final con su portada y su archivo .srt.",
+"",
+"REGLAS",
+"- Usa solo las tipografías, colores y estilo de arriba. Si una tipografía no está instalada, descárgala de Google Fonts.",
+"- No uses música con derechos de autor. Usa música libre de derechos (por ejemplo, la biblioteca de audio de YouTube o Pixabay) o déjame el video sin música para agregar una canción en tendencia al publicar.",
+"- Los efectos de sonido los creas tú o los tomas de bibliotecas libres (Pixabay, Freesound con licencia CC0).",
+"- Nada exagerado: el estilo es de alta gama. Un efecto bien puesto vale más que diez.",
+"- Respeta mi forma de hablar. Si corriges un subtítulo, que diga exactamente lo que digo.",
+"- Antes de instalar algo o borrar un archivo, pregúntame.",
+"- Escríbeme en español, claro y sin tecnicismos."].join("\n"); }
+function p2(){ var f="Estudio de Edición "+B.nombre.replace(/[\\\/:*?"<>|]/g,"").trim();
+  return [
+"IMPORTANTE: este prompt se usa en Claude Code desde tu computadora (Mac o Windows). No funciona en el chat normal de Claude ni en el teléfono.",
+"",
+"Eres mi asistente técnico y vas a dejar mi computadora lista para editar videos con mi marca. Explícame cada paso en palabras simples, como a alguien que nunca ha usado una terminal, y pídeme permiso antes de instalar cualquier cosa.",
+"",
+"1. CREA MI ESTUDIO",
+"Dentro de mi carpeta Documentos crea la carpeta \""+f+"\" y adentro estas 3 carpetas:",
+"   01 Videos grabados sin editar",
+"   02 Referencias",
+"   03 Videos creados",
+"",
+"2. GUARDA MI EDITOR",
+"Dentro de \""+f+"\" crea un archivo llamado CLAUDE.md y pega en él, completo, el texto que aparece al final de este mensaje entre las líneas INICIO DEL EDITOR y FIN DEL EDITOR. Así, cada vez que abra Claude Code en esta carpeta, ya sabrás que eres mi editor y conocerás mi marca.",
+"",
+"3. REVISA E INSTALA LAS HERRAMIENTAS",
+"Revisa si tengo instalado FFmpeg, Python 3 y Whisper (o faster-whisper para transcribir). Dime qué falta y, con mi permiso, instálalo de la forma más sencilla para mi sistema (Homebrew en Mac, winget en Windows).",
+"",
+"4. INSTALA MIS TIPOGRAFÍAS",
+"Descarga de Google Fonts e instala en mi computadora: "+[S.t.f,S.s.f,S.a.f].filter(function(x,i,a){ return a.indexOf(x)===i; }).join(", ")+".",
+"",
+"5. HAZ UNA PRUEBA",
+"Crea un video de prueba de 5 segundos en 1080x1920 con el texto \""+B.first+", tu estudio está listo\" en mi tipografía de títulos y mis colores, guárdalo en \"03 Videos creados\" y ábremelo.",
+"",
+"6. CIERRA",
+"Cuando termines, dime en 4 pasos cortos cómo usar mi estudio: dónde pongo mis videos, dónde pongo mis referencias, qué te escribo para editar (por ejemplo \"edita mi último video\") y dónde encuentro el resultado. Recuérdame que para trabajar debo abrir Claude Code dentro de la carpeta \""+f+"\".",
+"",
+"INICIO DEL EDITOR",
+p1(),
+"FIN DEL EDITOR"].join("\n"); }
+var P={};
+function prompts(){ if(!B) return; P.p1=L.sealed(p1()); P.p2=L.sealed(p2());
+  $("#p1").textContent=CAN?P.p1:P.p1.slice(0,520)+"\n\n…";
+  $("#p2").textContent=CAN?P.p2:P.p2.slice(0,520)+"\n\n…"; }
+
+/* ---------- guardar ---------- */
+var svT; function save(){ S.ts=Date.now(); try{ localStorage.setItem("pm-edicion",JSON.stringify(S)); }catch(e){} if(DEMO||!CAN) return; clearTimeout(svT); svT=setTimeout(function(){ L.cloudPut("edicion",S); },900); }
+function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); ["fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
+function toggle(arr,k,max){ var i=arr.indexOf(k); if(i>-1) arr.splice(i,1); else { if(arr.length>=max){ L.toast("Máximo "+max+". Quita uno para elegir otro."); return false; } arr.push(k); } return true; }
+
+/* ---------- eventos ---------- */
+document.addEventListener("click",function(e){ var t;
+  if((t=e.target.closest("[data-tab]"))){ TAB=t.dataset.tab; tabs(); body(); if(TAB!=="fx") showFx(""); return; }
+  if((t=e.target.closest("[data-role]"))){ sub=t.dataset.role; body(); return; }
+  if((t=e.target.closest("[data-fam]"))){ var r=t.dataset.fam; S[r].fam=t.dataset.v; var lst=t.dataset.v==="marca"?[[B.fontsReal.t||B.fontsReal.b||B.fontsReal.a]]:FONTS[t.dataset.v].l; S[r].f=lst[0][0]; if(t.dataset.v==="marca") L.loadFont(S[r].f).then(paintPhone); body(); paintPhone(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-font]"))){ S[t.dataset.font].f=t.dataset.v; body(); paintPhone(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-col]"))){ var k=t.dataset.col; if(k==="hl") S.s.hl=t.dataset.v; else S[k].c=t.dataset.v; body(); paintPhone(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-subst]"))){ S.s.st=t.dataset.subst; body(); paintCap(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-may]"))){ S.s.may=t.dataset.may==="1"; body(); paintCap(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-fx]"))){ var fk=t.dataset.fx; if(S.fx.indexOf(fk)<0){ if(toggle(S.fx,fk,6)) showFx(fk); else showFx(fk); } else if(fxCur===fk){ toggle(S.fx,fk,6); showFx(""); } else showFx(fk); body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-snd]"))){ var sk=t.dataset.snd; if(S.snd.indexOf(sk)<0){ toggle(S.snd,sk,6); play(sk); lastSnd=sk; } else if(lastSnd===sk){ toggle(S.snd,sk,6); lastSnd=""; } else { play(sk); lastSnd=sk; } body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-mus]"))){ S.mus=t.dataset.mus; body(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-stk]"))){ if(toggle(S.stk,t.dataset.stk,6)){ play("pop"); } body(); paintPhone(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-set]"))){ var v=t.dataset.v; S[t.dataset.set]=v==="true"?true:v==="false"?false:v; body(); paintPhone(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-copy]"))){ if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para copiar tus prompts":"Incluido en Proyecto Maestro completo"); return; } L.copy(P[t.dataset.copy],function(){ L.toast("Prompt copiado ♡"); }); return; }
+  if((t=e.target.closest("[data-dl]"))){ if(!CAN){ L.toast(DEMO?"Vista de ejemplo: inicia sesión para descargar":"Incluido en Proyecto Maestro completo"); return; } var id=t.dataset.dl, a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([P[id]],{type:"text/markdown;charset=utf-8"})); a.download=id==="p1"?"Prompt-1-mi-editor-de-video.md":"Prompt-2-organiza-mi-computadora.md"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800); return; }
+});
+$("#safeBtn").addEventListener("click",function(){ var on=$("#safe").classList.toggle("on"); this.classList.toggle("on",on); });
+$("#sndAll").addEventListener("click",function(){ S.snd.forEach(function(k,i){ setTimeout(function(){ play(k); },i*700); }); });
+
+/* ---------- arranque ---------- */
+function start(){ loadAllFonts(); $("#app").hidden=false; all(); capTimer=setInterval(tickCap,420);
+  Promise.all([L.loadFont(B.fontsReal.t),L.loadFont(B.fontsReal.b),L.loadFont(B.fontsReal.a)]).then(function(){ if(document.fonts) document.fonts.ready.then(function(){ body(); paintPhone(); }); }); }
+function initStyle(){ var c=B.c; S.s.hl=S.s.hl||c.c3; if(B.fontsReal.t&&!S.ts){ S.t.fam="marca"; S.t.f=B.fontsReal.t; } if(B.fontsReal.a&&!S.ts){ S.a.fam="marca"; S.a.f=B.fontsReal.a; } }
+try{ merge(JSON.parse(localStorage.getItem("pm-edicion")||"null")); }catch(e){}
+
+if(DEMO&&!L.getAuth()){
+  B=L.brand({}); B.nombre="Tu marca"; B.first="Tu marca"; B.usuario="@tu.marca"; B.c={c1:"#5B343B",c2:"#6B705C",c3:"#C9A45C",c4:"#FAF6F1",c5:"#2A2624"};
+  B.pal=[{n:"Vino",h:"#5B343B",u:"principal"},{n:"Oliva",h:"#6B705C",u:"secundario"},{n:"Oro",h:"#C9A45C",u:"acento"},{n:"Marfil",h:"#FAF6F1",u:"fondo"}];
+  initStyle(); start(); var nb=$("#noBrand"); nb.hidden=false; nb.innerHTML="Vista de ejemplo. Al iniciar sesión, tu estudio se pinta con tu marca y tus prompts se arman con tu información."; return; }
+if(!L.getAuth()){ $("#lock").innerHTML=L.lockHTML("none","Tu estudio de edición"); $("#lock").hidden=false; return; }
+L.load().then(function(d){
+  CAN=d.tier==="pm";
+  if(!CAN){ $("#lock").innerHTML=L.lockHTML(d.tier,"Tu estudio de edición"); $("#lock").hidden=false; return; }
+  return L.api("/.netlify/functions/audit?list=1").catch(function(){ return null; }).then(function(j){ var last=j&&(j.list||[]).filter(function(x){ return x.status==="done"; })[0]; return last?L.api("/.netlify/functions/audit?id="+last.id).catch(function(){ return null; }):null; })
+  .then(function(a){ B=L.brand({S:d.S,express:d.express,p00:d.p00,name:d.name,audit:a&&a.summary||{}}); return L.cloudGet("edicion").catch(function(){ return null; }); })
+  .then(function(cloud){ if(cloud&&(cloud.ts||0)>(S.ts||0)) merge(cloud); initStyle();
+    if(!B.ok){ var n=$("#noBrand"); n.hidden=false; n.innerHTML='Aún no tenemos tu identidad visual. Termina tu <a href="/#l3">Plano 3 · Fachada</a> y pega tu plano: tu editor tendrá tus colores, tus tipografías y tu esencia.'; }
+    start(); });
+}).catch(function(){ $("#lock").innerHTML='<div class="lock-card"><p class="eyebrow">Sin conexión</p><h2>Tu estudio de edición</h2><p>No pudimos cargar tu información. Cierra y vuelve a abrir la página.</p><a class="btn vino" href="/">Volver al inicio</a></div>'; $("#lock").hidden=false; });
+})();
+</script>
 </body>
 </html>
