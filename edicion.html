@@ -369,6 +369,17 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
 .cmpbox .scroll{margin-top:10px}
 .sw2{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid var(--champ)}
 #cvC{width:100%;max-width:280px;aspect-ratio:9/16;border-radius:14px;box-shadow:0 20px 40px -24px rgba(42,38,36,.6);background:#eee}
+.capmeta{font-size:11.5px;color:var(--olive);margin:6px 0 0}
+.madd{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.madd .lbl{margin-top:0}
+@media (max-width:1000px){.madd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mgo{display:flex;align-items:flex-end}.mgo .btn{width:100%}
+select.inp{appearance:auto}
+.bbig{font-family:var(--disp);font-size:34px;color:var(--ink);line-height:1.1}.bbig small{display:block;font:600 11px var(--sans);color:var(--olive);margin-top:2px}
+.win{margin-top:16px;background:var(--verde);color:var(--ivory);padding:16px 18px}
+.win span{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--salvia)}
+.win b{display:block;font-family:var(--disp);font-weight:500;font-size:24px;margin:4px 0}.win p{margin:0;font-size:13.5px;line-height:1.5}
+.rules li b{display:inline;font:inherit;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
 /* prompts */
 .out{margin-top:34px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -669,8 +680,56 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
       </div>
     </section>
 
-    <section class="step" data-step="caption"><div class="sh"><span>08</span><div><h2>Caption y CTA</h2><p>Próximamente: caption corto que es mensaje directo, un solo CTA de palabra clave con contexto, tu disclaimer, tu ubicación y tus hashtags. Nunca precios.</p></div></div><div class="soon">Este paso se está construyendo.</div></section>
-    <section class="step" data-step="medir"><div class="sh"><span>09</span><div><h2>Publicar y medir</h2><p>Próximamente: checklist de publicación y registro de métricas a 24 y 48 horas comparado con tu línea base. Ganadora: más seguidores nuevos por cada 1.000 vistas de no seguidores, más compartidos.</p></div></div><div class="soon">Este paso se está construyendo.</div></section>
+    <section class="step" data-step="caption">
+      <div class="sh"><span>08</span><div><h2>Caption y CTA</h2><p>El caption es un mensaje directo a quien te ve, no la descripción del video. Lo armamos con tu gancho, tu guion y tu ficha: un solo CTA de palabra clave, tu frase de aclaración y tus hashtags. Nunca precios.</p></div></div>
+      <div class="fgrid2">
+        <div class="card2">
+          <div class="qbox"><span class="qn">1</span><div><b>¿Qué recibe quien comenta tu palabra?</b><p>Le da contexto a tu CTA. Ejemplo: "te envío por mensaje cómo empecé".</p><input class="inp" id="cRec" maxlength="120" placeholder="Ej.: te envío por mensaje cómo empecé"></div></div>
+          <div class="qbox"><span class="qn">2</span><div><b>Tu mensaje en 2 o 3 frases (opcional)</b><p>Si lo dejas vacío, usamos la moraleja de tu guion.</p><textarea class="inp" id="cMsg" maxlength="600"></textarea></div></div>
+          <div class="row"><button class="btn vino" type="button" id="cBuild">Armar mi caption</button><button class="btn" type="button" data-cp="cap">Copiar prompt para que tu IA lo pula</button></div>
+          <div class="ctab" id="cCtaBox"></div>
+        </div>
+        <div class="card2">
+          <h3 class="st3">Tu caption</h3>
+          <textarea class="inp" id="cTxt" maxlength="2200" style="min-height:300px"></textarea>
+          <div class="capmeta"><span id="cLen"></span></div>
+          <div class="lts" id="cL"></div>
+          <div class="row" style="margin-top:10px"><button class="btn vino" type="button" id="cCopy">Copiar caption</button></div>
+          <p class="mini" id="cUbi"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="medir">
+      <div class="sh"><span>09</span><div><h2>Publicar y medir</h2><p>Antes de publicar, repasa la lista. Después, anota tus números a las 24 y a las 48 horas: la plataforma calcula cuál versión ganó comparándola con tu línea base.</p></div></div>
+      <div class="fgrid2">
+        <div class="card2">
+          <h3 class="st3">Antes de publicar</h3>
+          <div class="chk" id="mChk"></div>
+          <p class="mini" id="mChkN"></p>
+        </div>
+        <div class="card2">
+          <h3 class="st3">Tu línea base</h3>
+          <p class="hint">Las vistas que suele tener un reel tuyo. Es tu punto de comparación.</p>
+          <div id="mBase"></div>
+          <div class="rules" style="margin-top:14px"><b>¿Cómo se elige la ganadora?</b><ul><li>Gana la versión que trae <b>más seguidores nuevos por cada 1.000 vistas de no seguidores</b>, más los compartidos.</li><li>Las vistas solas no deciden: un reel puede tener muchas vistas y no traer a nadie.</li><li>La ganadora la compartes con tus seguidores y repites su gancho en tu próximo video.</li></ul></div>
+        </div>
+      </div>
+      <h3 class="st3" style="margin-top:22px">Tus números</h3>
+      <p class="hint">En Instagram, abre el reel y toca "Ver estadísticas". Anota lo que ves a las 24 h y a las 48 h.</p>
+      <div class="madd">
+        <div><label class="lbl" for="mN">Versión</label><input class="inp" id="mN" maxlength="40" list="mNl" placeholder="Ej.: Versión 1 · Confesión"><datalist id="mNl"></datalist></div>
+        <div><label class="lbl" for="mT">Momento</label><select class="inp" id="mT"><option>24 h</option><option>48 h</option><option>7 días</option></select></div>
+        <div><label class="lbl" for="mV">Vistas</label><input class="inp" id="mV" type="number" min="0" inputmode="numeric"></div>
+        <div><label class="lbl" for="mP">% de no seguidores</label><input class="inp" id="mP" type="number" min="0" max="100" inputmode="numeric"></div>
+        <div><label class="lbl" for="mS">Seguidores nuevos</label><input class="inp" id="mS" type="number" min="0" inputmode="numeric"></div>
+        <div><label class="lbl" for="mC">Compartidos</label><input class="inp" id="mC" type="number" min="0" inputmode="numeric"></div>
+        <div><label class="lbl" for="mK">Comentarios</label><input class="inp" id="mK" type="number" min="0" inputmode="numeric"></div>
+        <div class="mgo"><button class="btn vino" type="button" id="mAdd">Anotar</button></div>
+      </div>
+      <div id="mTab" class="scroll"></div>
+      <div id="mWin"></div>
+    </section>
     <section class="step" data-step="ayuda"><div class="sh"><span>10</span><div><h2>Ayuda y fallas frecuentes</h2><p>Qué hacer y qué decirle a tu editor cuando algo no sale. Cada corrección de gusto se anota en tu ficha para el próximo video.</p></div></div><div id="aBody" class="help"></div></section>
 
     <div class="stepnav"><button class="btn" type="button" id="sPrev">← Anterior</button><button class="btn vino" type="button" id="sNext">Siguiente →</button></div>
@@ -1104,7 +1163,7 @@ document.addEventListener("input",function(e){ var t=e.target;
 
 /* ---------- guardar ---------- */
 var svT; function save(){ S.ts=Date.now(); try{ localStorage.setItem("pm-edicion",JSON.stringify(S)); }catch(e){} if(DEMO||!CAN) return; clearTimeout(svT); svT=setTimeout(function(){ L.cloudPut("edicion",S); },900); }
-function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk","anim","estr","refs"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); if(o.cta) S.cta=Object.assign(S.cta,o.cta); if(o.pr&&typeof o.pr==="object") S.pr=Object.assign(prS(),o.pr); ["k","f","b","cv"].forEach(function(z){ if(o[z]&&typeof o[z]==="object") S[z]=o[z]; }); if(o.plat) S.plat=o.plat; if(o.paso) S.paso=o.paso; ["ver","modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
+function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk","anim","estr","refs"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); if(o.cta) S.cta=Object.assign(S.cta,o.cta); if(o.pr&&typeof o.pr==="object") S.pr=Object.assign(prS(),o.pr); ["k","f","b","cv","cap","pub"].forEach(function(z){ if(o[z]&&typeof o[z]==="object") S[z]=o[z]; }); if(o.plat) S.plat=o.plat; if(o.paso) S.paso=o.paso; ["ver","modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
 function toggle(arr,k,max){ var i=arr.indexOf(k); if(i>-1) arr.splice(i,1); else { if(arr.length>=max){ L.toast("Máximo "+max+". Quita uno para elegir otro."); return false; } arr.push(k); } return true; }
 
 /* ---------- eventos ---------- */
@@ -1135,7 +1194,7 @@ $("#safeBtn").addEventListener("click",function(){ var on=$("#safe").classList.t
 $("#sndAll").addEventListener("click",function(){ S.snd.forEach(function(k,i){ setTimeout(function(){ play(k); },i*700); }); });
 
 /* ---------- estudio de contenido: pasos ---------- */
-var STEPS=[["ficha","Ficha de marca"],["ganchos","Ganchos"],["guion","Guion"],["brief","Brief y plan"],["edicion","Edición"],["subs","Subtítulos"],["portada","Portada"],["caption","Caption y CTA",1],["medir","Publicar y medir",1],["ayuda","Ayuda"]];
+var STEPS=[["ficha","Ficha de marca"],["ganchos","Ganchos"],["guion","Guion"],["brief","Brief y plan"],["edicion","Edición"],["subs","Subtítulos"],["portada","Portada"],["caption","Caption y CTA"],["medir","Publicar y medir"],["ayuda","Ayuda"]];
 var PLATS={codex:"ChatGPT / Codex",claude:"Claude Code",muse:"Muse",cel:"Claude en el celular"};
 var FMTS=[["reel","Reel"],["post","Post o carrusel"],["historia","Historias"]];
 var MEC=[["emocion","Emoción y vida real","Abre con una frase emocional breve de tu vida (cansancio, logro, identidad) antes de enseñar nada.","Diálogo corto, afirmación que duele un poquito o pregunta íntima"],
@@ -1159,7 +1218,7 @@ function bS(){ if(!S.b) S.b={clip:"",siente:"",msg:"",ref:"",obj:"atraer",dur:"4
 function paso(){ return S.paso||"ficha"; }
 function showStep(){ var cur=paso(), ix=0; STEPS.forEach(function(x,i){ if(x[0]===cur) ix=i; });
   $("#stepper").innerHTML=STEPS.map(function(x,i){ return '<button type="button" data-paso="'+x[0]+'" class="'+(x[0]===cur?"on":"")+(x[2]?" soon2":"")+'"><i>'+String(i+1).padStart(2,"0")+'</i>'+x[1]+(x[2]?'<em>pronto</em>':'')+'</button>'; }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".step"),function(el){ el.hidden=el.dataset.step!==cur; }); if(cur==="portada"&&typeof cvUI==="function") cvUI(); if(cur==="subs"&&typeof sUI==="function") sUI();
+  Array.prototype.forEach.call(document.querySelectorAll(".step"),function(el){ el.hidden=el.dataset.step!==cur; }); if(cur==="portada"&&typeof cvUI==="function") cvUI(); if(cur==="subs"&&typeof sUI==="function") sUI(); if(cur==="caption") capUI(); if(cur==="medir") medirUI();
   $("#sPrev").disabled=ix===0; $("#sNext").disabled=ix===STEPS.length-1; $("#sNext").textContent=ix<STEPS.length-1?STEPS[ix+1][1]+" →":"Listo"; }
 function platUI(){ var p=S.plat||"claude"; $("#app").setAttribute("data-plat",p); Array.prototype.forEach.call(document.querySelectorAll("button[data-plat]"),function(b){ b.classList.toggle("on",b.dataset.plat===p); });
   var n={codex:"Pégalo en ChatGPT o en Codex.",claude:"Pégalo en Claude Code, dentro de tu carpeta de edición.",muse:"Pégalo en Muse.",cel:"Pégalo en la app de Claude, junto con tu video."}[p];
@@ -1434,6 +1493,60 @@ document.addEventListener("input",function(e){ var t=e.target, v=t.value;
   if(t.id==="cvT"||t.id==="cvS"||t.id==="cvA"){ cvS()[{cvT:"t",cvS:"s",cvA:"a"}[t.id]]=v; drawCover(); clearTimeout(t._s); t._s=setTimeout(save,700); return; }
   if(t.id==="cvD"){ cvS().dark=+v; drawCover(); clearTimeout(t._s); t._s=setTimeout(save,700); return; } });
 function v3All(){ kObjUI(); kLocalUI(); kAIUI(); $("#kOwn").value=kS().gancho||""; $("#kOwnL").innerHTML=kS().gancho?lintHTML(lint(kS().gancho,true)):""; kCredUI(); sUI(); cvUI(); }
+
+/* ---------- paso 8: caption ---------- */
+function cS(){ if(!S.cap) S.cap={rec:"",msg:"",txt:""}; return S.cap; }
+function ctaLine(){ var w=S.cta.palabra?S.cta.palabra.toUpperCase():""; if(!w) return ""; var r=(cS().rec||"").trim(); return "Comenta "+w+(r?" y "+r.replace(/^y\s+/i,""):" y te escribo por mensaje")+"."; }
+function buildCap(){ var k=kS(), c=cS(), f=fS(), msg=(c.msg||"").trim()||(k.g.moraleja||"").trim(), hook=(k.gancho||"").trim();
+  var out=[]; if(hook) out.push(hook); if(msg) out.push(msg); var cta=ctaLine(); if(cta) out.push(cta); if(f.dis) out.push(f.dis); if(f.tags) out.push(f.tags);
+  return out.join("\n\n"); }
+function capUI(){ var c=cS(); $("#cRec").value=c.rec||""; $("#cMsg").value=c.msg||""; $("#cTxt").value=c.txt||""; capCheck();
+  $("#cCtaBox").innerHTML='<span>Tu CTA (uno solo)</span><b>'+(S.cta.palabra?esc(ctaLine()):'Define tu palabra en tu ficha de marca (paso 1)')+'</b>';
+  var f=fS(); $("#cUbi").textContent="Al publicar, agrega tu ubicación en Instagram"+((f.ubi||B.ciudad)?": "+(f.ubi||B.ciudad):"")+". La ubicación va en la publicación, no en el texto."; }
+function capCheck(){ var t=$("#cTxt").value||"", o=lint(t,false); if(t&&S.cta.palabra&&t.toUpperCase().indexOf(S.cta.palabra.toUpperCase())<0) o.push(["av","No aparece tu palabra clave"]); var f=fS(); if(t&&f.dis&&t.indexOf(f.dis.slice(0,20))<0) o.push(["av","Falta tu frase de aclaración"]);
+  $("#cL").innerHTML=t.trim()?lintHTML(o):""; $("#cLen").textContent=t.length+" / 2.200 caracteres"; }
+function capPrompt(){ var k=kS(), c=cS();
+  return ["Pule el caption de mi "+({reel:"reel",post:"post",historia:"publicación"}[k.fmt]||"reel")+". Es un mensaje directo a quien me ve, no la descripción del video.","","MI FICHA",fichaTxt(),"",
+   "MI GANCHO: "+(k.gancho||"[mi gancho]"),k.g.txt?"MI GUION:\n"+k.g.txt:"","MI CTA (uno solo): "+(ctaLine()||"[mi palabra clave]"),"",
+   "MI BORRADOR:",$("#cTxt").value||buildCap(),"",
+   "CÓMO LO QUIERO","- Corto: de 3 a 6 líneas antes de los hashtags.","- La primera línea engancha (puede ser el gancho o una variación); nada de saludos.","- Un solo CTA de palabra clave, con el contexto de qué recibe quien comenta.","- Al final, mi frase de aclaración y mis hashtags.","",REGLAS.join("\n"),"","Dame 2 versiones y dime cuál usarías."].filter(function(x){ return x!==""||true; }).join("\n"); }
+CPS.cap=capPrompt;
+
+/* ---------- paso 9: publicar y medir ---------- */
+var PUBCHK=["Mi gancho está en los primeros 3 segundos, sin saludo.","Hay un solo CTA de palabra clave, en el video y en el caption.","Mi automatización de mensajes responde a esa palabra clave.","Revisé el video completo y leí todos los subtítulos.","No hay precios ni promesas de dinero en ningún lado.","El caption tiene mi frase de aclaración y mis hashtags.","Puse la ubicación al publicar.","Elegí mi portada.","Publico en la mañana de mi ciudad.","Si es una versión de prueba, la publiqué como reel de prueba."];
+function mS(){ if(!S.pub) S.pub={chk:[],rows:[],base:""}; return S.pub; }
+function score(r){ var nf=(+r.v||0)*((+r.p||0)/100); var per=nf>0?(+r.s||0)/nf*1000:0; return {nf:Math.round(nf),per:per,total:per+(+r.c||0)}; }
+function baseVal(){ var m=mS(); return +m.base||(ST&&ST.views_prom_reel)||0; }
+function medirUI(){ var m=mS();
+  $("#mChk").innerHTML=PUBCHK.map(function(t,i){ return '<label><input type="checkbox" data-mchk="'+i+'"'+(m.chk.indexOf(i)>-1?" checked":"")+'><span>'+esc(t)+'</span></label>'; }).join("");
+  $("#mChkN").textContent=m.chk.length===PUBCHK.length?"Todo listo. Puedes publicar.":(PUBCHK.length-m.chk.length)+" puntos por revisar.";
+  var st=ST&&ST.views_prom_reel;
+  $("#mBase").innerHTML=(st?'<div class="bbig">'+fmtN(st)+'<small>vistas promedio por reel · de tus estadísticas</small></div>':'')+'<label class="lbl" for="mB">'+(st?"O escribe otra":"Escríbela")+'</label><input class="inp" id="mB" type="number" min="0" inputmode="numeric" value="'+esc(m.base||"")+'" placeholder="Ej.: 1000">'+(st?'':'<p class="mini">Si conectas tu Instagram en <a href="/estadisticas">Mis estadísticas</a> (gratis), la tomamos sola.</p>');
+  var names=[]; if(prS().res&&prS().res.versiones) prS().res.versiones.forEach(function(v,i){ names.push("Versión "+(i+1)+" · "+v.tipo); }); names.push("Video principal");
+  $("#mNl").innerHTML=names.map(function(n){ return '<option value="'+esc(n)+'">'; }).join("");
+  mTable(); }
+function fmtN(x){ return String(Math.round(+x||0)).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function mTable(){ var m=mS(), b=baseVal();
+  if(!m.rows.length){ $("#mTab").innerHTML='<div class="soon" style="margin-top:12px">Aún no anotas números. Cuando publiques, vuelve aquí a las 24 h.</div>'; $("#mWin").innerHTML=""; return; }
+  $("#mTab").innerHTML='<table class="tbl2" style="margin-top:12px"><tr><th>Versión</th><th>Momento</th><th>Vistas</th><th>% no seg.</th><th>Seguidores nuevos</th><th>Compartidos</th><th>Comentarios</th><th>Seguidores por cada 1.000 no seguidores</th><th>vs. línea base</th><th></th></tr>'+
+   m.rows.map(function(r,i){ var sc=score(r); return '<tr><td><b>'+esc(r.n)+'</b></td><td>'+esc(r.t)+'</td><td>'+fmtN(r.v)+'</td><td>'+(r.p||0)+' %</td><td>'+fmtN(r.s)+'</td><td>'+fmtN(r.c)+'</td><td>'+fmtN(r.k)+'</td><td><b>'+sc.per.toFixed(1).replace(".",",")+'</b></td><td>'+(b?(Math.round((+r.v||0)/b*10)/10).toString().replace(".",",")+"×":"–")+'</td><td><button class="btn sm" type="button" data-mdel="'+i+'">Quitar</button></td></tr>'; }).join("")+'</table>';
+  var best={}; m.rows.forEach(function(r){ var sc=score(r).total; if(!best[r.t]||sc>best[r.t].sc) best[r.t]={r:r,sc:sc}; });
+  var latest=["7 días","48 h","24 h"].filter(function(t){ return best[t]; })[0], w=best[latest], cnt=m.rows.filter(function(r){ return r.t===latest; }).length;
+  $("#mWin").innerHTML=cnt>1?'<div class="win"><span>Ganadora a las '+esc(latest)+'</span><b>'+esc(w.r.n)+'</b><p>'+score(w.r).per.toFixed(1).replace(".",",")+' seguidores nuevos por cada 1.000 vistas de no seguidores y '+fmtN(w.r.c)+' compartidos. Compártela con tus seguidores y repite su gancho en tu próximo video.</p></div>':'<p class="mini">Anota al menos dos versiones en el mismo momento para ver cuál gana.</p>'; }
+CPS.medir=function(){ return ""; };
+
+document.addEventListener("click",function(e){ var t;
+  if(e.target.id==="cBuild"){ var c=cS(); c.txt=buildCap(); $("#cTxt").value=c.txt; capCheck(); save(); return; }
+  if(e.target.id==="cCopy"){ var tx=$("#cTxt").value; if(!tx.trim()){ L.toast("Primero arma tu caption"); return; } L.copy(tx,function(){ L.toast("Caption copiado ♡"); }); return; }
+  if(e.target.id==="mAdd"){ var r={n:($("#mN").value||"").trim()||"Video principal",t:$("#mT").value,v:+$("#mV").value||0,p:Math.min(100,+$("#mP").value||0),s:+$("#mS").value||0,c:+$("#mC").value||0,k:+$("#mK").value||0};
+    if(!r.v){ L.toast("Escribe al menos las vistas"); return; } mS().rows.push(r); ["mV","mP","mS","mC","mK"].forEach(function(id){ $("#"+id).value=""; }); mTable(); save(); L.toast("Anotado ♡"); return; }
+  if((t=e.target.closest("[data-mdel]"))){ mS().rows.splice(+t.dataset.mdel,1); mTable(); save(); return; } });
+document.addEventListener("change",function(e){ var t=e.target;
+  if(t.dataset&&t.dataset.mchk!=null){ var m=mS(), n=+t.dataset.mchk, i=m.chk.indexOf(n); if(t.checked&&i<0) m.chk.push(n); if(!t.checked&&i>-1) m.chk.splice(i,1); medirUI(); save(); return; } });
+document.addEventListener("input",function(e){ var t=e.target, v=t.value;
+  if(t.id==="cRec"||t.id==="cMsg"){ cS()[t.id==="cRec"?"rec":"msg"]=v; if(t.id==="cRec") $("#cCtaBox").innerHTML='<span>Tu CTA (uno solo)</span><b>'+(S.cta.palabra?esc(ctaLine()):'Define tu palabra en tu ficha de marca (paso 1)')+'</b>'; clearTimeout(t._s); t._s=setTimeout(save,700); return; }
+  if(t.id==="cTxt"){ cS().txt=v; capCheck(); clearTimeout(t._s); t._s=setTimeout(save,700); return; }
+  if(t.id==="mB"){ mS().base=v; mTable(); clearTimeout(t._s); t._s=setTimeout(save,700); return; } });
 
 /* ---------- arranque ---------- */
 function start(){ loadAllFonts(); $("#app").hidden=false; all(); capTimer=setInterval(tickCap,420);
