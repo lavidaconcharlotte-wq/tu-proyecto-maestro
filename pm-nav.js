@@ -13,7 +13,7 @@ var I={
  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>'};
 var MAIN=[["hist","/#historia","Mi historia"],["obra","/","Mi obra"],["aud","/auditoria","Auditoría"],["bit","/historias","Bitácora"],["est","/portafolio","Estudio"]];
 var SUB={aud:[["levantamiento","/auditoria","Levantamiento de Instagram"],["estadisticas","/estadisticas","Mis estadísticas"],["canva","/canva","Plantillas Canva"]],
-         est:[["fotos","/portafolio","Fotos y videos"],["edicion","/edicion","Edición de video"]]};
+         est:[["fotos","/portafolio","Fotos y videos"],["edicion","/edicion","Contenido y edición"]]};
 var css=''+
 '.pmnav{display:none}'+
 '@media (min-width:1024px){.pmnav{display:flex;gap:6px;margin-left:auto;align-items:center;overflow-x:auto;scrollbar-width:none}.pmnav::-webkit-scrollbar{display:none}'+
