@@ -198,8 +198,9 @@ h1{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:clamp(30p
 .pf-other{margin-top:8px}
 .pf-ta,.pf-in{width:100%;border:1px solid var(--champ);border-radius:10px;background:#fff;padding:12px;font:inherit;font-size:14px}
 .pf-ta{min-height:80px;resize:vertical}
+.pf-att{margin:4px 0 10px;padding-left:20px;font-size:13px;line-height:1.55}.pf-att:empty{display:none}.pf-att b{color:var(--vino);font-weight:600}.pf-pal{margin-top:10px}
 .pf-out{margin-top:16px;border-top:1px dashed var(--champ);padding-top:4px}
-#pfOut{white-space:pre-wrap;word-break:break-word;background:var(--ivory);border:1px solid var(--champ);border-radius:10px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--ink);max-height:280px;overflow:auto;margin:0 0 12px}
+#pfOut{white-space:pre-wrap;word-break:break-word;background:var(--ivory);border:1px solid var(--champ);border-radius:10px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--ink);max-height:440px;overflow:auto;margin:0 0 12px}
 .pf-rules{margin-top:18px}
 .pf-rules ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
 @media (min-width:900px){ .pf-flow{grid-template-columns:repeat(3,1fr)} .pf-box{padding:24px 26px} .pf-wrap2{display:grid;grid-template-columns:1fr 1fr;gap:20px} }
@@ -263,19 +264,20 @@ body.locked #builderSec .pf-box *{pointer-events:none}
   <section class="sec" aria-labelledby="bt" id="builderSec">
     <p class="eyebrow">Arma tu pedido</p><h2 id="bt">¿Qué quieres crear hoy?</h2>
     <ol class="pf-flow">
-      <li><b>1 · Arma tu pedido aquí</b><span>Foto o video de 8 segundos.</span></li>
-      <li><b>2 · Pégalo en tu Director Creativo</b><span>Te entrega el prompt final.</span></li>
-      <li><b>3 · Produce</b><span>Video: en Higgsfield, Kling o Google Flow con tu foto maestra. Foto: en tu Estudio Fotográfico con tus fotos.</span></li>
+      <li><b>1 · Arma tu foto o video aquí</b><span>Toca los botones: el prompt se escribe solo.</span></li>
+      <li><b>2 · Foto: llévalo a ChatGPT o Gemini</b><span>Abre un chat nuevo, adjunta tus fotos en el orden que te indicamos y pega el prompt. Video: pégalo en tu Director Creativo.</span></li>
+      <li><b>3 · Revisa</b><span>Si un detalle falla, pide solo esa corrección en el mismo chat, sin cambiar nada más.</span></li>
     </ol>
     <div class="pf-box">
       <div class="pf-mode" role="group" aria-label="Qué quieres crear"><button type="button" data-pfmode="foto" aria-pressed="true">📸 Foto</button><button type="button" data-pfmode="video" aria-pressed="false">🎬 Video de 8 s</button></div>
       <p class="pf-lab">Atajos</p><div class="pf-chips" id="pfPresets"></div>
       <div id="pfGroups"></div>
-      <label class="pf-lab" for="pfDet">Cuéntale los detalles (qué pasa, qué producto, qué quieres que se vea)</label>
-      <textarea id="pfDet" class="pf-ta" placeholder="Ej: estoy en mi cocina preparando café para mi hija antes de trabajar, luz de mañana…"></textarea>
+      <label class="pf-lab" for="pfDet">¿Qué está pasando en la foto? (una frase corta, opcional)</label>
+      <textarea id="pfDet" class="pf-ta" placeholder="Ej: preparando café en la mañana antes de trabajar"></textarea>
       <div class="pf-say" id="pfSayWrap" hidden><label class="pf-lab" for="pfSay">¿Qué dices a cámara? (máximo 20 palabras, en tu idioma)</label><input id="pfSay" class="pf-in" maxlength="140" placeholder="Ej: Esto me cambió las mañanas, y te cuento por qué."></div>
-      <div class="pf-out"><p class="pf-lab">Tu pedido para el Director Creativo</p><pre id="pfOut"></pre>
-      <button type="button" class="btn primary" id="pfCopy"><span>Copiar pedido para mi Director Creativo</span></button>
+      <div class="pf-pal" id="pfPalWrap" hidden><label class="pf-lab" for="pfPal">¿Cuáles son los colores de tu marca? (en palabras)</label><input id="pfPal" class="pf-in" maxlength="80" placeholder="Ej: verde oliva, beige y blanco"></div>
+      <div class="pf-out"><p class="pf-lab" id="pfOutLab">Tu prompt, listo para ChatGPT o Gemini</p><p class="mini" id="pfAttLab" style="margin:2px 0 0">Adjunta tus fotos en este orden:</p><ol class="pf-att" id="pfAtt"></ol><pre id="pfOut"></pre>
+      <button type="button" class="btn primary" id="pfCopy"><span>Copiar prompt</span></button>
       <p class="mini" id="pfNext"></p></div>
     </div>
     
@@ -365,40 +367,88 @@ function render(){
   out();
 }
 function v(k,d){ if(SEL[k]==="Otro") return (OTHER[k]||"").trim()||d; return SEL[k]||d; }
+var LUGAR={"Estudio con fondo liso":"en un estudio con fondo liso de color neutro","Mi casa, sala luminosa":"en la sala luminosa de una casa","Cocina":"en una cocina hogareña","Escritorio u oficina":"en un escritorio de trabajo ordenado","Café":"en una cafetería acogedora","Calle o ciudad":"en una calle de la ciudad","Naturaleza o playa":"al aire libre, en la naturaleza","Obra o proyecto en construcción":"en una obra en construcción"};
+var LUZ={"Natural de ventana":"Luz natural suave de una ventana lateral.","Hora dorada":"Luz cálida de hora dorada, de lado, con sombras suaves.","Estudio suave":"Luz de estudio suave y difusa, de frente y un poco de lado.","Día nublado":"Luz difusa de día nublado.","Noche cálida":"Luz cálida de lámparas, de noche."};
+var ROPA={"Casual":"ropa casual","Ejecutivo":"ropa ejecutiva elegante","Boho":"ropa estilo boho","Deportivo":"ropa deportiva"};
+var PLANO={"Retrato cercano":["Retrato cercano de","de los hombros hacia arriba","85 mm f/1.8, fondo desenfocado"],"Medio cuerpo":["Plano medio de","de la cintura hacia arriba","50 mm f/2"],"Cuerpo completo":["Foto de cuerpo completo de","","35 mm"],"Detalle o beauty":["Primer plano beauty del rostro de","","macro de 100 mm"],"Manos con producto":["Primer plano de las manos de","sosteniendo el producto","50 mm"]};
+var ANG={"De frente":"cámara a la altura de los ojos","3/4":"cuerpo en tres cuartos hacia la cámara","Perfil":"de perfil","Desde arriba suave":"cámara un poco por encima de los ojos"};
+var EXP={"Sonrisa natural":"sonrisa natural","Segura y serena":"expresión segura y serena","Riendo de verdad":"riendo de forma espontánea","Mirando fuera de cámara":"mirando fuera de cámara, natural"};
+var FMT={"9:16 vertical":"Formato vertical 9:16.","4:5 feed":"Formato vertical 4:5.","1:1 cuadrado":"Formato cuadrado 1:1.","16:9 horizontal":"Formato horizontal 16:9."};
+function low(t){ return t.charAt(0).toLowerCase()+t.slice(1); }
+function fotoPrompt(det){
+  var quien=v("quien","Solo yo"), plano=v("plano","Medio cuerpo"), ugc=/UGC/.test(v("cam","")), pal=document.getElementById("pfPal").value.trim();
+  var cuerpo=/Medio|completo/.test(plano), refs=[], n=0, R={};
+  function add(k,txt){ n++; R[k]="Foto "+n; refs.push(["Foto "+n,txt]); }
+  if(quien!=="Solo mis manos y el producto"){ add("yo","tu rostro de frente, nítido, con buena luz y sin filtros"); if(cuerpo) add("cuerpo","tu cuerpo completo de frente"); }
+  if(/hijos/.test(quien)){ add("hijos","tus hijos, de frente (si son varios, una foto de cada uno a partir de aquí)"); R.hijos+=" en adelante"; }
+  if(/pareja/.test(quien)) add("pareja","tu pareja, de frente");
+  if(/producto/.test(quien)) add("prod","tu producto real, con su etiqueta visible");
+  if(quien==="Solo mis manos y el producto") add("manos","tus manos, con tus tatuajes o anillos si los tienes");
+  var L=[], quienEs;
+  if(R.yo){
+    L.push("Crea una fotografía real de la persona de la "+R.yo+(R.cuerpo?" (rostro) y la "+R.cuerpo+" (cuerpo y proporciones).":", usando su foto como referencia exacta de identidad."));
+    quienEs="la persona";
+  } else { L.push("Crea una fotografía real de producto: unas manos como las de la "+R.manos+" sosteniendo el producto de la "+R.prod+"."); }
+  var acomp=R.hijos?" junto a sus hijos ("+R.hijos+")":R.pareja?" junto a su pareja ("+R.pareja+")":R.prod&&R.yo?" con el producto de la "+R.prod:"";
+  var ropa=v("ropa","");
+  ropa=ropa==="Con la paleta de mi marca"?"ropa en tonos "+(pal||"neutros y elegantes"):ROPA[ropa]||(ropa?low(ropa):"");
+  if(!R.yo) plano="Manos con producto";
+  var pl=PLANO[plano]||[plano,"",""], esc1=[R.yo?pl[0]+" "+quienEs+acomp:"Primer plano de las manos con el producto", R.yo?pl[1]:"", LUGAR[v("lugar","")]||(v("lugar","")?"en "+low(v("lugar","")):"")];
+  if(ropa&&R.yo) esc1.push("con "+ropa);
+  if(R.yo) esc1.push(EXP[v("exp","Sonrisa natural")]||low(v("exp","")));
+  esc1.push(ANG[v("ang","")]||"");
+  L.push(esc1.filter(Boolean).join(", ")+".");
+  if(det) L.push(det.charAt(0).toUpperCase()+det.slice(1).replace(/\s+$/,"").replace(/([^.!?])$/,"$1."));
+  L.push((LUZ[v("luz","Natural de ventana")]||"Luz "+low(v("luz",""))+".")+" "+(ugc?"Foto tomada con un iPhone en mano, espontánea y natural.":"Cámara profesional full frame, lente "+(pl[2]||"50 mm")+"."));
+  if(R.yo) L.push("Mantén su identidad exacta: rostro, rasgos, tono de piel, cabello, complexión, lunares y tatuajes del lado correcto. Sin embellecer, adelgazar ni rejuvenecer.");
+  if(R.hijos) L.push("Escena familiar y cotidiana. Respeta la edad, la estatura y los rasgos reales de cada niño o niña.");
+  if(R.pareja) L.push("Respeta también el rostro y la complexión reales de su pareja.");
+  if(R.prod) L.push("Conserva la forma, los colores y la etiqueta reales del producto.");
+  L.push(R.yo?"Piel real con poros, sin filtro de belleza. Sin texto ni marcas de agua.":"Textura y reflejos reales del producto. Sin texto añadido ni marcas de agua.");
+  L.push(FMT[v("fmt","4:5 feed")]||"Formato "+v("fmt",""));
+  return {txt:L.join("\n"),refs:refs};
+}
 function out(){
   var det=document.getElementById("pfDet").value.trim(), say=document.getElementById("pfSay").value.trim(), L=[];
   var kids=/hijos/.test(v("quien",""));
+  document.getElementById("pfPalWrap").hidden=!(SEL.ropa==="Con la paleta de mi marca");
+  var att=document.getElementById("pfAtt");
   if(MODE==="foto"){
-    L.push("PEDIDO DE PORTAFOLIO · FOTO");
-    L.push("Para: "+v("para","post")+" · Formato: "+v("fmt","4:5 feed"));
-    L.push("Quién aparece: "+v("quien","solo yo"));
-    L.push("Plano: "+v("plano","medio cuerpo")+" · Ángulo: "+v("ang","3/4")+" · Expresión: "+v("exp","sonrisa natural"));
-  } else {
-    L.push("PEDIDO DE PORTAFOLIO · VIDEO DE 8 SEGUNDOS");
-    L.push("Tipo: "+v("tipo","UGC de producto")+" · Para: "+v("para","historia o reel")+" · Formato: "+v("fmt","9:16 vertical"));
-    L.push("Quién aparece: "+v("quien","solo yo"));
-    L.push("Voz: "+v("voz","sin voz")+(v("voz","")==="Hablo a cámara"&&say?' → "'+say+'" (en mi idioma, con sincronía de labios)':""));
-    L.push("Movimiento de cámara: "+v("mov","en mano, natural"));
-    L.push("Plataforma: "+v("plat","la que me recomiendes"));
+    var f=fotoPrompt(det);
+    document.getElementById("pfOutLab").textContent="Tu prompt, listo para ChatGPT o Gemini";
+    att.innerHTML=f.refs.map(function(r){ return "<li><b>"+r[0]+":</b> "+esc(r[1])+"</li>"; }).join(""); document.getElementById("pfAttLab").hidden=false;
+    document.getElementById("pfOut").textContent=f.txt;
+    document.querySelector("#pfCopy span").textContent="Copiar prompt";
+    document.getElementById("pfNext").textContent="Abre un chat nuevo en ChatGPT o Gemini, adjunta tus fotos en ese orden y pega el prompt. Si un detalle falla, escribe en el mismo chat: \"Corrige solo [el detalle], sin cambiar nada más.\"";
+    return;
   }
+  att.innerHTML=""; document.getElementById("pfAttLab").hidden=true;
+  document.getElementById("pfOutLab").textContent="Tu pedido para el Director Creativo";
+  document.querySelector("#pfCopy span").textContent="Copiar pedido para mi Director Creativo";
+  L.push("PEDIDO DE PORTAFOLIO · VIDEO DE 8 SEGUNDOS");
+  L.push("Tipo: "+v("tipo","UGC de producto")+" · Para: "+v("para","historia o reel")+" · Formato: "+v("fmt","9:16 vertical"));
+  L.push("Quién aparece: "+v("quien","solo yo"));
+  L.push("Voz: "+v("voz","sin voz")+(v("voz","")==="Hablo a cámara"&&say?' → "'+say+'" (en mi idioma, con sincronía de labios)':""));
+  L.push("Movimiento de cámara: "+v("mov","en mano, natural"));
+  L.push("Plataforma: "+v("plat","la que me recomiendes"));
   L.push("Locación: "+v("lugar","la que mejor represente mi marca")+" · Luz: "+v("luz","natural de ventana"));
   L.push("Vestuario: "+v("ropa","con la paleta de mi marca")+" · Cámara: "+v("cam","producción cinematográfica"));
   if(det) L.push("Detalles: "+det);
   L.push("");
-  L.push("Dirección visual obligatoria: hiperrealista, cinematográfica, detalle tipo 8K, piel y luz reales (poros, vello fino, textura), "+(MODE==="video"?"movimientos naturales (parpadeo, respiración, microgestos), nada robótico ni rostros que cambian, ":"")+"y mi identidad exacta según mis fotos de referencia.");
+  L.push("Dirección visual: video real, piel y luz naturales, movimientos naturales (parpadeo, respiración, microgestos), sin rostros que cambian, y mi identidad exacta según mi foto maestra.");
   if(kids) L.push("Escena familiar y cotidiana, respetando la edad y los rasgos reales de mis hijos.");
-  L.push(MODE==="video"?"Entrégame el prompt final en inglés, listo para pegar en "+v("plat","la plataforma")+", con la línea de tiempo de 8 segundos y la configuración recomendada.":"Entrégame el PROMPT PARA ESTUDIO FOTOGRÁFICO, listo para pegarlo en mi Estudio con mis fotos.");
+  L.push("Entrégame el prompt final en inglés, corto y claro, listo para pegar en "+v("plat","la plataforma")+", con la línea de tiempo de 8 segundos y la configuración recomendada.");
   document.getElementById("pfOut").textContent=L.join("\n");
-  document.getElementById("pfNext").textContent=MODE==="video"?"Pégalo en tu DIRECTOR CREATIVO. Te dará el prompt final: llévalo a "+v("plat","tu plataforma de video")+" junto con tu foto maestra.":"Pégalo en tu DIRECTOR CREATIVO. Te dará el prompt: llévalo a tu ESTUDIO FOTOGRÁFICO junto con tus fotos.";
+  document.getElementById("pfNext").textContent="Pégalo en tu DIRECTOR CREATIVO. Te dará el prompt final: llévalo a "+v("plat","tu plataforma de video")+" junto con tu foto maestra.";
 }
 document.addEventListener("click",function(e){
   var m=e.target.closest("[data-pfmode]"); if(m){ MODE=m.dataset.pfmode; SEL={}; render(); return; }
   var p=e.target.closest("[data-pfpre]"); if(p){ SEL=JSON.parse(JSON.stringify(PRE[MODE][p.dataset.pfpre])); render(); return; }
   var c=e.target.closest("[data-pfg]"); if(c){ var k=c.dataset.pfg; SEL[k]=SEL[k]===c.dataset.pfv?undefined:c.dataset.pfv; render(); if(SEL[k]==="Otro"){ var inp=document.querySelector('[data-pfo="'+k+'"]'); if(inp) inp.focus(); } return; }
-  if(e.target.closest("#pfCopy")){ if(document.body.classList.contains("locked")) return; var txt=document.getElementById("pfOut").textContent; var done=function(){ var b=document.getElementById("pfCopy"); b.querySelector("span").textContent="¡Copiado! ♡"; setTimeout(function(){ b.querySelector("span").textContent="Copiar pedido para mi Director Creativo"; },1800); };
+  if(e.target.closest("#pfCopy")){ if(document.body.classList.contains("locked")) return; var txt=document.getElementById("pfOut").textContent; var done=function(){ var b=document.getElementById("pfCopy"); b.querySelector("span").textContent="¡Copiado! ♡"; setTimeout(function(){ b.querySelector("span").textContent=MODE==="foto"?"Copiar prompt":"Copiar pedido para mi Director Creativo"; },1800); };
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(done,function(){}); else { var a=document.createElement("textarea"); a.value=txt; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); done(); }catch(err){} a.remove(); } }
 });
-document.addEventListener("input",function(e){ if(e.target.dataset&&e.target.dataset.pfo){ OTHER[e.target.dataset.pfo]=e.target.value; out(); return; } if(e.target.id==="pfDet"||e.target.id==="pfSay") out(); });
+document.addEventListener("input",function(e){ if(e.target.dataset&&e.target.dataset.pfo){ OTHER[e.target.dataset.pfo]=e.target.value; out(); return; } if(e.target.id==="pfDet"||e.target.id==="pfSay"||e.target.id==="pfPal") out(); });
 render();
 })();
 </script>
