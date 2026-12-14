@@ -348,7 +348,7 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
 .say span{font:700 9.5px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
 .say .btn{margin-left:auto;font-style:normal}
 .stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--champ)}
-#app[data-plat="codex"] [data-plat-only]:not([data-plat-only="codex"]),#app[data-plat="claude"] [data-plat-only]:not([data-plat-only="claude"]),#app[data-plat="muse"] [data-plat-only]:not([data-plat-only="muse"]){display:none}
+#app[data-plat="codex"] [data-plat-only]:not([data-plat-only="codex"]),#app[data-plat="claude"] [data-plat-only]:not([data-plat-only="claude"]),#app[data-plat="muse"] [data-plat-only]:not([data-plat-only="muse"]),#app[data-plat="cel"] [data-plat-only]:not([data-plat-only="cel"]){display:none}
 [data-fmt-only][hidden]{display:none}
 /* prompts */
 .out{margin-top:34px}
@@ -374,7 +374,7 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
 <header class="top"><a href="/" aria-label="Mi obra"><img src="img/sublogo.png" alt="Laura Tovar Studio"></a><span class="ttl">Estudio · Edición</span><nav data-pmnav aria-label="Secciones"></nav></header>
 <main>
   <nav data-pmsub></nav>
-  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Contenido y edición de video</p><h1>Tu estudio de <em>contenido</em></h1><p class="lead">De la idea al video publicado, paso a paso: tu ficha de marca, tus ganchos (también para posts, carruseles e historias), tu guion, el brief y el plan de edición, y la edición en tu computadora con ChatGPT/Codex, Claude Code o Muse. Nada se exporta ni se publica sin tu aprobación.</p></div></div>
+  <div class="hd"><div class="num" aria-hidden="true">11</div><div><p class="eyebrow">Estudio · Contenido y edición de video</p><h1>Tu estudio de <em>contenido</em></h1><p class="lead">De la idea al video publicado, paso a paso: tu ficha de marca, tus ganchos (también para posts, carruseles e historias), tu guion, el brief y el plan de edición, y la edición con ChatGPT/Codex, Claude Code o Muse desde tu computadora, o con Claude desde tu celular. Nada se exporta ni se publica sin tu aprobación.</p></div></div>
 
   <div id="lock" hidden></div>
 
@@ -384,6 +384,7 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
       <button type="button" data-plat="codex"><b>ChatGPT / Codex</b><small>En tu computadora</small></button>
       <button type="button" data-plat="claude"><b>Claude Code</b><small>En tu computadora</small></button>
       <button type="button" data-plat="muse"><b>Muse</b><small>En la nube, sin instalar</small></button>
+      <button type="button" data-plat="cel"><b>Claude en el celular</b><small>Gratis, en la app de Claude</small></button>
     </div>
     <nav class="stepper" id="stepper" aria-label="Pasos"></nav>
 
@@ -551,7 +552,47 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
     </section>
       </div>
       <div data-plat-only="muse" id="ePMuse"></div>
-      <h3 class="st3" style="margin-top:26px">Las tres plataformas, lado a lado</h3>
+      <div data-plat-only="cel">
+        <div class="pp"><div class="pph"><h3>Claude en el celular</h3><span class="bdg ok">Gratis · probado por Laura</span></div><p>Subes tu video a una conversación de la app de Claude y Claude lo edita en una computadora en la nube. Tus pasos 1 a 4 sirven igual: pega tu prompt de editor y después tu prompt de brief y plan.</p></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><b>Editas desde tu celular, en la app de Claude.</b> Subes tu video a una conversación, pegas tu prompt de editor y Claude lo edita en una computadora en la nube: corta, subtitula, agrega efectos y sonidos, y te devuelve el video listo para descargar. No instalas nada y <b>funciona con la cuenta gratis de Claude</b>.</div></div>
+      <ol class="steps">
+        <li><b>Prepara tu pieza</b>Tu ficha, tu gancho, tu guion y tu brief en los pasos 1 a 4.</li>
+        <li><b>Abre una conversación</b>En la app de Claude abre una conversación nueva y pega tu prompt de editor.</li>
+        <li><b>Sube tu video</b>Toca el clip y elige tu video de tu galería. Si quieres, sube también un video de referencia.</li>
+        <li><b>Aprueba y descarga</b>Apruebas el brief, el plan y las muestras, y descargas tu video terminado.</li>
+      </ol>
+      <div class="avisos"><p class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ten en cuenta antes de empezar</p><ul>
+        <li><b>Activa "Crear y editar archivos".</b> En la app de Claude entra a Configuración → Funciones (Capabilities) y deja encendida la opción de ejecutar código y crear archivos. Está incluida en la cuenta gratis.</li>
+        <li><b>Máximo 30 MB por video.</b> Si tu video pesa más, expórtalo en 720p desde CapCut o Edits, recórtalo o súbelo en partes.</li>
+        <li><b>La cuenta gratis tiene un límite de uso.</b> Si Claude te avisa que llegaste al límite, espera unas horas y continúa en la misma conversación. El plan Pro te da más uso, pero es opcional.</li>
+        <li><b>Cada conversación empieza de cero.</b> Claude no recuerda tu estilo de una conversación a otra: pega tu prompt de editor al inicio de cada una.</li>
+        <li><b>Sube tu video con buena señal.</b> Usa wifi. Los videos largos o muy pesados tardan más o pueden no subir completos. Si Claude te dice que el archivo llegó vacío o cortado, vuelve a subirlo.</li>
+        <li><b>Descarga tu video terminado.</b> Guárdalo en tu galería apenas esté listo; la conversación no reemplaza tu galería.</li>
+        <li><b>Música con derechos de autor.</b> No pidas canciones famosas dentro del video: Instagram o TikTok pueden silenciarlo. Agrega la canción en tendencia al publicar.</li>
+        <li><b>Revisa siempre antes de publicar.</b> Mira el video completo y lee los subtítulos: la IA puede equivocarse en una palabra o un nombre.</li>
+      </ul></div>
+          <div class="ogrid" style="margin-top:16px">
+        <article class="pc">
+          <span class="k">Tu prompt · Desde el celular</span>
+          <h3>Tu editor de video en el celular</h3>
+          <p>Le da a Claude el rol de editor profesional experto en efectos virales y tendencias, trabajando como en CapCut, con tus colores, tus tipografías, tu voz y tu estilo. Pégalo al inicio de cada conversación de edición.</p>
+          <pre id="p3"></pre>
+          <div class="row"><button class="btn vino" type="button" data-copy="p3">Copiar prompt</button><button class="btn" type="button" data-dl="p3">Descargar</button></div>
+        </article>
+        <article class="pc">
+          <span class="k">Antes de subir tu video</span>
+          <h3>Consejos para editar desde el celular</h3>
+          <ul class="tips">
+            <li><b>Graba vertical</b>9:16, en 1080p y a 30 cuadros por segundo. Así no hay que recortar nada.</li>
+            <li><b>Mientras más corto, mejor</b>Los videos cortos suben y se editan más rápido. Si tu video es largo, súbelo en partes.</li>
+            <li><b>Una conversación por video</b>Abre una conversación nueva para cada video o tanda de videos y pega tu prompt al inicio.</li>
+            <li><b>Guarda tu prompt a mano</b>Pégalo en las Notas de tu celular para copiarlo rápido cada vez.</li>
+            <li><b>Descarga y publica</b>Guarda el video terminado en tu galería y súbelo a Instagram o TikTok. La canción en tendencia la agregas allí.</li>
+          </ul>
+        </article>
+      </div>
+      </div>
+      <h3 class="st3" style="margin-top:26px">Las cuatro opciones, lado a lado</h3>
       <div class="scroll" id="eTable"></div>
     </section>
 
@@ -858,7 +899,7 @@ function p2(){ var f="Estudio de Edición "+B.nombre.replace(/[\\\/:*?"<>|]/g,""
 p1("pc"),
 "FIN DEL EDITOR"].join("\n"); }
 var P={};
-function prompts(){ if(!B) return; P.p1=L.sealed(p1("pc")); P.p2=L.sealed(p2());
+function prompts(){ if(!B) return; P.p1=L.sealed(p1("pc")); P.p2=L.sealed(p2()); P.p3=L.sealed(p1("cel")); if($("#p3")) $("#p3").textContent=CAN?P.p3:P.p3.slice(0,520)+"\n\n…";
   $("#p1").textContent=CAN?P.p1:P.p1.slice(0,520)+"\n\n…";
   $("#p2").textContent=CAN?P.p2:P.p2.slice(0,520)+"\n\n…"; }
 
@@ -1024,7 +1065,7 @@ $("#sndAll").addEventListener("click",function(){ S.snd.forEach(function(k,i){ s
 
 /* ---------- estudio de contenido: pasos ---------- */
 var STEPS=[["ficha","Ficha de marca"],["ganchos","Ganchos"],["guion","Guion"],["brief","Brief y plan"],["edicion","Edición"],["subs","Subtítulos",1],["portada","Portada",1],["caption","Caption y CTA",1],["medir","Publicar y medir",1],["ayuda","Ayuda"]];
-var PLATS={codex:"ChatGPT / Codex",claude:"Claude Code",muse:"Muse"};
+var PLATS={codex:"ChatGPT / Codex",claude:"Claude Code",muse:"Muse",cel:"Claude en el celular"};
 var FMTS=[["reel","Reel"],["post","Post o carrusel"],["historia","Historias"]];
 var MEC=[["emocion","Emoción y vida real","Abre con una frase emocional breve de tu vida (cansancio, logro, identidad) antes de enseñar nada.","Diálogo corto, afirmación que duele un poquito o pregunta íntima"],
  ["humor","Humor de identificación","Ríete de una situación real y torpe de tu propia vida.","Tú, sin estar lista, haciéndolo igual"],
@@ -1050,7 +1091,7 @@ function showStep(){ var cur=paso(), ix=0; STEPS.forEach(function(x,i){ if(x[0]=
   Array.prototype.forEach.call(document.querySelectorAll(".step"),function(el){ el.hidden=el.dataset.step!==cur; });
   $("#sPrev").disabled=ix===0; $("#sNext").disabled=ix===STEPS.length-1; $("#sNext").textContent=ix<STEPS.length-1?STEPS[ix+1][1]+" →":"Listo"; }
 function platUI(){ var p=S.plat||"claude"; $("#app").setAttribute("data-plat",p); Array.prototype.forEach.call(document.querySelectorAll("button[data-plat]"),function(b){ b.classList.toggle("on",b.dataset.plat===p); });
-  var n={codex:"Pégalo en ChatGPT o en Codex.",claude:"Pégalo en Claude Code, dentro de tu carpeta de edición.",muse:"Pégalo en Muse."}[p];
+  var n={codex:"Pégalo en ChatGPT o en Codex.",claude:"Pégalo en Claude Code, dentro de tu carpeta de edición.",muse:"Pégalo en Muse.",cel:"Pégalo en la app de Claude, junto con tu video."}[p];
   Array.prototype.forEach.call(document.querySelectorAll("[data-platnote]"),function(el){ el.textContent=n; }); }
 
 /* --- revisor de reglas (sin IA) --- */
@@ -1142,9 +1183,9 @@ function guionPrompt(){ var k=kS(), g=k.g, f=k.fmt, hook=k.gancho||"[mi gancho]"
    :f==="post"?["ESTRUCTURA","- Lámina 1: mi gancho, sin saludo.","- Láminas de desarrollo: una idea por lámina, máximo 25 palabras cada una.","- Última lámina: mi único CTA de palabra clave.","- Después, el caption: corto, mensaje directo, con mi disclaimer y mis hashtags. Sin precios."]
    :["ESTRUCTURA","- Historia 1: mi gancho.","- Desarrollo con vida real: conecta antes de vender.","- Escalera de interacción: una encuesta, después un slider, después una caja de preguntas. Dime qué pregunta va en cada sticker; yo los pongo desde el teléfono.","- Última historia: mi único CTA de palabra clave.","- Texto corto por historia, fácil de leer en 3 segundos."];
   return head.filter(function(x,i,a){ return x!==""||a[i-1]!==""; }).concat(body).concat(["",REGLAS.join("\n")]).join("\n"); }
-function where(){ var p=S.plat||"claude"; return p==="muse"?"Te comparto el clip en esta conversación. Trabaja sobre una copia y entrégame cada archivo con un nombre nuevo.":p==="codex"?"El clip está en mi carpeta \"01 - Videos para editar\". Trabaja sobre una copia y guarda cada versión como archivo nuevo en \"03 - Videos editados\".":"El clip está en mi carpeta \"01 - Videos para editar\". Trabaja sobre una copia y guarda cada versión como archivo nuevo en \"03 - Videos editados\"."; }
+function where(){ var p=S.plat||"claude"; return p==="cel"?"Te subo el clip en esta conversación. Trabaja sobre una copia y entrégame cada archivo con un nombre nuevo.":p==="muse"?"Te comparto el clip en esta conversación. Trabaja sobre una copia y entrégame cada archivo con un nombre nuevo.":p==="codex"?"El clip está en mi carpeta \"01 - Videos para editar\". Trabaja sobre una copia y guarda cada versión como archivo nuevo en \"03 - Videos editados\".":"El clip está en mi carpeta \"01 - Videos para editar\". Trabaja sobre una copia y guarda cada versión como archivo nuevo en \"03 - Videos editados\"."; }
 function briefPrompt(){ var b=bS(), k=kS(), p=S.plat||"claude";
-  return ["Actúa como mi editor de video profesional"+(p==="muse"?"":" en mi computadora")+". Hoy NO exportas el video final: primero brief, después plan y después muestras, y esperas mi aprobación en cada paso.","",
+  return ["Actúa como mi editor de video profesional"+(p==="muse"||p==="cel"?"":" en mi computadora")+". Hoy NO exportas el video final: primero brief, después plan y después muestras, y esperas mi aprobación en cada paso.","",
    "MI FICHA DE MARCA",fichaTxt(),"","MI ESTILO DE EDICIÓN",styleBlock(),"",
    "EL BRIEF","- Clip: "+(b.clip||"[nombre o descripción]")+". "+where(),"- Mensaje: "+(b.msg||"[una frase]"),"- Qué debe sentir quien lo ve: "+(b.siente||"[sensación]"),"- Objetivo: "+nm(BOBJ,b.obj)+". Duración: "+b.dur+" segundos.",b.ref?"- Referencia: "+b.ref+". Toma solo la mecánica; nunca frases ni contenido.":null,"- Gancho (uno solo, en los primeros 3 segundos, sin saludo): "+(k.gancho||"[mi gancho]"),"- CTA (uno solo): "+(S.cta.palabra?"Comenta "+S.cta.palabra.toUpperCase():"[mi palabra clave]"),
    k.g.txt?"\nMI GUION APROBADO\n"+k.g.txt:null,"",
@@ -1155,7 +1196,7 @@ function briefPrompt(){ var b=bS(), k=kS(), p=S.plat||"claude";
    "",REGLAS.join("\n"),"",TECH.join("\n")].filter(function(x){ return x!==null; }).join("\n"); }
 function exportPrompt(){ var p=S.plat||"claude";
   return ["Aprobé el brief, el plan y las muestras. Ahora sí, exporta el video final.","",TECH.join("\n"),"",
-   p==="muse"?"Entrégamelo aquí como archivo nuevo, con nombre versionado.":"Guárdalo como archivo nuevo, con nombre versionado, en \"03 - Videos editados\".",
+   p==="muse"||p==="cel"?"Entrégamelo aquí como archivo nuevo, con nombre versionado, listo para descargar.":"Guárdalo como archivo nuevo, con nombre versionado, en \"03 - Videos editados\".",
    "Entrega también: la portada con mi gancho y mi marca, y el caption (mensaje directo, un solo CTA de palabra clave, mi disclaimer, mi ubicación y mis hashtags, sin precios).",
    "No publiques nada. Yo reviso el video completo y decido cuándo publicarlo."].concat(prBlock().length?[""].concat(prBlock()):[]).join("\n"); }
 
@@ -1179,8 +1220,8 @@ function platPanels(){
    '<ol class="ol2"><li>Copia el prompt de brief y plan del paso 4 y pégalo en Muse con tu clip.</li><li>Aprueba el brief, el plan y las muestras.</li><li>Copia el prompt de exportación final y recibe tu video con subtítulos, portada y caption.</li></ol>'+
    '<div class="two2"><div><b class="mh">Sí puede</b><ul><li>Editar con FFmpeg: cortes, subtítulos quemados, textos y logo.</li><li>Transcribir y crear subtítulos con tiempos.</li><li>Voz en off sobre tu video.</li><li>Portadas e historias con tu marca.</li><li>Investigar ganchos de tu nicho y analizar tus métricas.</li><li>Programar tu publicación, siempre con tu aprobación del texto exacto.</li></ul></div>'+
    '<div><b class="mh">No puede (por ahora)</b><ul><li>No es un editor visual con línea de tiempo: trabaja por instrucciones y cada ajuste es una versión nueva.</li><li>No entra solo a los archivos de tu computadora o tu celular: tú compartes el clip.</li><li>Los stickers interactivos (encuesta, slider, preguntas) los pones tú desde el teléfono.</li><li>Al animar una imagen con IA, la redibuja; tampoco escribe bien muchos números pequeños.</li><li>Los videos generados con IA tienen límite de duración por clip.</li><li>No publica nada sin tu aprobación.</li></ul></div></div></div>';
-  $("#eTable").innerHTML='<table class="tbl2 cmp"><tr><th></th><th>ChatGPT / Codex</th><th>Claude Code</th><th>Muse</th></tr>'+
-   [["Dónde corre","En tu computadora","En tu computadora","En la nube de Muse"],["Qué necesitas","Espacio libre, instalar el motor y ejecutar con guía; plan de pago de ChatGPT (plan exacto sin verificar)","Plan de pago de Claude, instalar herramientas una vez (unos 3 GB, 15 a 30 min) y dar permiso a tu carpeta","Compartir el clip y aprobar; nada que instalar"],["Fortalezas","Edición completa y render final; comandos del skill; Remotion","Más skills y efectos; manual paso a paso para quien no programa; muestras antes de renderizar","El paquete completo: ganchos, guion, edición, subtítulos, portada, caption y métricas"],["Límites","Skill en borrador, sin probar en video real; no usar a la vez que Claude Code","HyperFrames sin verificar en Windows; si la computadora se duerme, se corta","No es editor visual; no entra a tus archivos locales; stickers interactivos a mano"],["Estado","En preparación","Usado en reels reales","En uso diario por Laura; en tu cuenta puede variar"]].map(function(r){ return "<tr><th>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"; }).join("")+'</table>'; }
+  $("#eTable").innerHTML='<table class="tbl2 cmp"><tr><th></th><th>ChatGPT / Codex</th><th>Claude Code</th><th>Muse</th><th>Claude en el celular</th></tr>'+
+   [["Dónde corre","En tu computadora","En tu computadora","En la nube de Muse","En la nube de Claude, desde la app"],["Qué necesitas","Espacio libre, instalar el motor y ejecutar con guía; plan de pago de ChatGPT (plan exacto sin verificar)","Plan de pago de Claude, instalar herramientas una vez (unos 3 GB, 15 a 30 min) y dar permiso a tu carpeta","Compartir el clip y aprobar; nada que instalar","Tu cuenta de Claude (sirve la gratis) y videos de máximo 30 MB"],["Fortalezas","Edición completa y render final; comandos del skill; Remotion","Más skills y efectos; manual paso a paso para quien no programa; muestras antes de renderizar","El paquete completo: ganchos, guion, edición, subtítulos, portada, caption y métricas","Gratis, sin instalar nada, desde cualquier lugar"],["Límites","Skill en borrador, sin probar en video real; no usar a la vez que Claude Code","HyperFrames sin verificar en Windows; si la computadora se duerme, se corta","No es editor visual; no entra a tus archivos locales; stickers interactivos a mano","30 MB por archivo; límite de uso en la cuenta gratis; cada conversación empieza de cero"],["Estado","En preparación","Usado en reels reales","En uso diario por Laura; en tu cuenta puede variar","Probado por Laura"]].map(function(r){ return "<tr><th>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td></tr>"; }).join("")+'</table>'; }
 var AYUDA=[["Claude no ve mi carpeta","Usa la app de escritorio, no el navegador ni el celular, y dale acceso con el botón + → Add folder.","Te doy acceso a mi carpeta de edición."],["Rechacé un permiso por error","Vuelve a pedirle lo mismo y esta vez aprueba.","Vuelve a pedirme el permiso, lo rechacé por error."],["Se cortó a la mitad","La computadora se durmió o perdió internet. Conéctala a la corriente y no cierres la tapa.","Continúa donde te quedaste."],["Todo va lentísimo y uso OneDrive o iCloud","La sincronización con miles de archivos lo frena. Crea tu carpeta de edición fuera de la nube o pausa la sincronización.","Mueve mi carpeta de edición fuera de la nube."],["La instalación parece congelada","Es normal: Whisper pesa 1,5 GB. Con internet lento puede pasar de 30 minutos.","¿Cómo va la instalación?"],["Se cayó el internet en plena instalación","Al volver, reinstala solo lo que faltó.","Revisa qué faltó por instalar y termínalo."],["No hay espacio","Libera unos 5 GB.","¿Cuánto espacio necesitas y qué puedo borrar sin riesgo?"],["Me pide correr comandos a mano","Recuérdale que lo haga él; tú solo tocas los botones de permiso.","Hazlo tú, yo solo apruebo los permisos."],["Mac pide herramientas de desarrollo de Apple","Es oficial y seguro: acepta.",""],["Mac bloquea un programa de desarrollador no identificado","Ajustes → Privacidad y seguridad → Abrir igualmente.",""],["Windows o el antivirus bloquea Node o Whisper","Más información → Ejecutar de todas formas, o restaura el archivo de la cuarentena.",""],["Chat nuevo que no conoce mi editor","No hay que reconfigurar: vuelve a darle acceso a tu carpeta.","Te doy acceso a mi carpeta de edición: ahí está mi ficha."],["No encuentro el video terminado","Está en tu carpeta de videos editados, no en Descargas.","¿Dónde guardaste el video final?"],["Palabras mal escritas en los subtítulos","Corrígelas y pide que las anote en tu ficha.","Corrige [palabra] y anótala en mi ficha para la próxima."],["Mi fuente no se ve","Si no es de Google Fonts, pasa el archivo .ttf u .otf.","Te paso mi fuente: guárdala en mi marca."],["El render se pegó o va lento","Cierra programas pesados, conecta a la corriente, o haz el reel más corto o por partes.","Hazlo por partes."],["Algo no me gusta y no sé explicarlo","Di el segundo y la sensación: cargado, lento, aburrido, no se lee. Pide 2 opciones.","En el segundo [X] se siente [cargado]. Dame 2 opciones."],["Un error que no entiendo","Manda la captura completa.","Te mando la captura del error: explícamelo simple."],["Último recurso","Reinstala solo la carpeta de herramientas, sin tocar tus videos, tu marca ni tus resultados.","Reinstala solo las herramientas, sin tocar mis carpetas."]];
 function ayudaUI(){ $("#aBody").innerHTML=AYUDA.map(function(a){ return '<details><summary>'+esc(a[0])+'</summary><p>'+esc(a[1])+'</p>'+(a[2]?'<div class="say"><span>Dile a tu editor:</span> "'+esc(a[2])+'"'+'<button type="button" class="btn sm" data-ctext="'+esc(a[2])+'">Copiar</button></div>':'')+'</details>'; }).join("")+'<p class="mini">Fallas tomadas del Manual de Reels Express. Están pensadas para Claude Code; en Codex y Muse la idea es la misma.</p>'; }
 function kAll(){ platUI(); showStep(); fichaUI(); kUI(); gUI(); bUI(); platPanels(); ayudaUI(); drawTest(); }
