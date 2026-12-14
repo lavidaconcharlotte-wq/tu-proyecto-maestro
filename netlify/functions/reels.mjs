@@ -1,6 +1,6 @@
-// Reels de prueba: la estratega de Proyecto Maestro mira el video (fotogramas + lo que dice la persona),
+// Reels de prueba (dentro de Estudio · Edición de video): la estratega de Proyecto Maestro mira el video (fotogramas + lo que dice la persona),
 // cruza su marca y sus estadísticas reales, y propone 3 a 5 versiones con ganchos virales distintos.
-//   POST /.netlify/functions/reels {frames:[{type,data}], dice, objetivo, duracion, marca, cuantos}
+//   POST /.netlify/functions/reels {frames:[{type,data}], dice, objetivo, duracion, marca, cuantos (2 a 5), tipos:[{tipo,desc,ejemplo}]}
 //        → descuenta 1 crédito de reels, crea el trabajo y lo envía a la función de fondo
 //   GET  /.netlify/functions/reels?id=…  → estado y resultado
 //   GET  /.netlify/functions/reels       → créditos disponibles
@@ -59,7 +59,7 @@ export const handler = async (event, context) => {
   const stats = await store.get(`${user.sub}/igstats`, { type: "json" });
   await store.setJSON(`${user.sub}/reels-credit`, { mk: cr.mk, used: cr.used + 1 });
   const id = Date.now().toString(36) + randomBytes(5).toString("hex"), key = randomBytes(16).toString("hex"), created = Date.now();
-  await store.setJSON(`rjobs/${id}`, { id, key, sub: user.sub, frames, dice, objetivo: str(b.objetivo, 40), duracion: num(b.duracion, 0), cuantos: Math.min(5, Math.max(3, num(b.cuantos, 5))), marca: str(b.marca, 4000), stats: stats || null, created, mk: cr.mk });
+  await store.setJSON(`rjobs/${id}`, { id, key, sub: user.sub, frames, dice, objetivo: str(b.objetivo, 40), duracion: num(b.duracion, 0), cuantos: Math.min(5, Math.max(2, num(b.cuantos, 3))), tipos: (Array.isArray(b.tipos) ? b.tipos : []).slice(0, 5).map((t) => ({ tipo: str(t && t.tipo, 60), desc: str(t && t.desc, 160), ejemplo: str(t && t.ejemplo, 120) })).filter((t) => t.tipo), marca: str(b.marca, 4000), stats: stats || null, created, mk: cr.mk });
   await store.setJSON(`${user.sub}/reels/${id}`, { id, status: "working", created });
   list.unshift({ id, created, status: "working", titulo: str(b.titulo, 60) });
   await store.setJSON(`${user.sub}/reels-list`, list.slice(0, 15));

@@ -74,6 +74,52 @@ h2{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:24px;marg
 .ui-b{position:absolute;left:5%;right:20%;bottom:6%;z-index:5;color:#fff;font-size:10px;font-weight:700;opacity:.9}
 .ui-b small{display:block;font-weight:400;opacity:.8;margin-top:3px}
 .stage-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.screen .myv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.screen.has-v .scene{display:none}
+/* reels de prueba */
+.pr{margin-top:34px}
+.pr .box{background:var(--paper);border:1px solid var(--champ);padding:20px;position:relative}
+.pr .box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.pr .what{background:#F4F4EC;border-left:3px solid var(--verde);padding:12px 14px;font-size:13px;line-height:1.55;margin:0 0 16px}
+.pr .what b{color:var(--verde)}
+.pr .nov{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--champ);background:#fff;padding:14px 16px;font-size:13px;margin:0 0 6px}
+.pr .nov.ok{border-style:solid;border-color:var(--verde)}
+.pr .nov b{color:var(--verde)}
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.hooks button{border:1px solid var(--champ);background:#fff;padding:11px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);position:relative}
+.hooks button b{display:block;font-size:12.5px;margin-bottom:3px}
+.hooks button span{display:block;font-size:11px;color:var(--olive);line-height:1.4}
+.hooks button i{display:block;font-size:11px;font-style:italic;color:var(--vino);margin-top:5px}
+.hooks button.on{border-color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
+.hooks button.on::after{content:attr(data-n);position:absolute;top:8px;right:9px;width:18px;height:18px;border-radius:50%;background:var(--verde);color:#fff;font:700 10px/18px var(--sans);text-align:center}
+.stline{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--champ);padding:10px 12px;font-size:12.5px;margin:14px 0 0;line-height:1.45}
+.stline i{flex:0 0 10px;height:10px;border-radius:50%;background:#B9B9A6}.stline.ok i{background:var(--verde)}
+.stline a{color:var(--verde);font-weight:700}
+.prgo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.cred{font-size:12px;color:var(--olive)}
+.load{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--olive);padding:14px 0}
+.ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--champ);border-top-color:var(--verde);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lect{font-size:14px;line-height:1.6;margin:16px 0;padding:14px 16px;background:#F4F4EC;border-left:3px solid var(--verde)}
+.vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.vc{background:#fff;border:1px solid var(--champ);padding:14px;display:flex;flex-direction:column;gap:9px}
+.vc .mph{position:relative;width:100%;max-width:190px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;background:#1b1716}
+.vc .mph video{width:100%;height:100%;object-fit:cover}
+.vc .hk{position:absolute;left:8%;right:10%;top:15%;font-size:18px;line-height:1.05;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);animation:hkIn 3.6s ease-out infinite}
+@keyframes hkIn{0%{opacity:0;transform:translateY(14px)}12%,82%{opacity:1;transform:none}100%{opacity:0}}
+.vc .tp{align-self:flex-start;font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--salvia);color:var(--verde);padding:4px 9px;border-radius:999px}
+.vc h4{margin:0;font-family:var(--disp);font-weight:500;font-size:17px;color:var(--vino);line-height:1.25}
+.vc p{margin:0;font-size:12.5px;line-height:1.5}.vc .vz{font-style:italic;color:var(--olive)}
+.vc details{font-size:12.5px}.vc summary{cursor:pointer;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
+.vc .desc{white-space:pre-wrap;background:#FAF8F3;border:1px solid var(--sand);padding:10px;margin-top:6px;font-size:12px;line-height:1.5}
+.vc .acts{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.prog{height:6px;background:var(--sand);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--verde);transition:width .2s}
+.ptest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:760px){.ptest{grid-template-columns:1fr}}
+.ptest div{background:#fff;border:1px solid var(--champ);padding:14px;font-size:13px;line-height:1.55}
+.ptest b{display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--verde);margin-bottom:4px}
+.inc{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;line-height:1.5;cursor:pointer}
+.inc input{width:18px;height:18px;accent-color:var(--verde);margin-top:1px}
 .chipbtn{border:1px solid var(--champ);background:var(--paper);border-radius:999px;padding:8px 12px;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--olive);cursor:pointer}
 .chipbtn.on{background:var(--verde);border-color:var(--verde);color:var(--ivory)}
 
@@ -313,7 +359,8 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
           <div class="ui-b"><span id="uV">@tu.marca</span><small>Audio original</small></div>
           <div class="safe" id="safe"><i class="t"></i><i class="b"></i><i class="r"></i></div>
         </div></div>
-        <div class="stage-tools"><button class="chipbtn" id="safeBtn" type="button">Zonas seguras</button><button class="chipbtn" id="sndAll" type="button">♪ Probar sonidos</button></div>
+        <div class="stage-tools"><label class="chipbtn on" for="mvf" id="mvBtn">▲ Subir mi video</label><button class="chipbtn" id="safeBtn" type="button">Zonas seguras</button><button class="chipbtn" id="sndAll" type="button">♪ Probar sonidos</button></div>
+        <input id="mvf" type="file" accept="video/*" hidden><p class="mini" id="mvInfo" style="text-align:center;max-width:300px" hidden></p>
         <p class="mini" style="text-align:center;max-width:300px">Vista previa de tu estilo. La zona rayada es donde Instagram tapa con botones y textos: tus letras nunca van ahí.</p>
       </div>
 
@@ -348,6 +395,24 @@ textarea.inp{min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
           <div class="reflist" id="refList" style="margin-top:12px"></div>
           <p class="mini">Para que tu editor la estudie a fondo, toca "Prompt para analizarla", pégalo en Claude junto con el video y guarda aquí lo que te responda en "Lo que encontró Claude". Después vuelve a copiar tu prompt de editor.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="pr" id="prSec">
+      <p class="eyebrow">Reels de prueba</p>
+      <h2>Del mismo video, varias versiones para probar</h2>
+      <p class="lead" style="margin-bottom:18px">Tu estratega mira el video que estás editando, lo cruza con tu marca, tu nicho y tus estadísticas, y le saca de 2 a 5 versiones con ganchos distintos. Tú eliges los ganchos.</p>
+      <div class="box">
+        <div class="what"><b>¿Qué es un reel de prueba?</b> Instagram te deja publicar un reel que se muestra primero a personas que no te siguen. Así pruebas varias versiones del mismo video sin llenar tu perfil, y la que más funcione la compartes con tu comunidad.</div>
+        <div class="nov" id="prNov"></div>
+        <div class="sec" style="margin-top:18px"><h3>¿Cuántas versiones?</h3><div class="seg" id="prN"></div></div>
+        <div class="sec"><h3>Elige tus ganchos<span class="cnt" id="prCnt"></span></h3><p class="hint">Marca los tipos de gancho que quieres probar. Si eliges menos que las versiones, tu estratega completa el resto con los que mejor le van a tu video.</p><div class="hooks" id="prHooks"></div></div>
+        <div class="sec"><h3>¿Qué dices o qué pasa en tu video?</h3><p class="hint">Tu estratega ve imágenes de tu video pero no escucha el audio: cuéntaselo en una o dos frases.</p><textarea class="inp" id="prDice" maxlength="2500" placeholder="Ej.: Cuento que hace un año decía que no sabía nada de redes, muestro mi celular y termino invitando a comentar QUIERO."></textarea></div>
+        <div class="sec"><h3>¿Para qué es este reel?</h3><div class="seg" id="prObj"></div></div>
+        <div class="stline" id="prSt"><i></i><span></span></div>
+        <div class="prgo"><button class="btn vino" type="button" id="prGo" disabled>Crear mis reels de prueba</button><span class="cred" id="prCred"></span></div>
+        <div id="prRes"></div>
+        <label class="inc"><input type="checkbox" id="prInc"><span><b>Incluir mis reels de prueba en mi prompt de editor.</b> Cuando Claude termine tu video principal, también te entrega cada versión de prueba con su gancho.</span></label>
       </div>
     </section>
 
@@ -562,7 +627,7 @@ function body(){ var h="", c=B.c;
     h+='<div class="sec"><h3>Portada</h3>'+seg("portada",[["true","Crear portada con mi marca"],["false","Sin portada"]])+'</div>'; }
   $("#pbody").innerHTML=h; }
 function modo(){ $("#app").setAttribute("data-modo",S.modo); Array.prototype.forEach.call(document.querySelectorAll("[data-modo]"),function(b){ if(b.tagName==="BUTTON"){ var on=b.dataset.modo===S.modo; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); } }); }
-function all(){ modo(); tabs(); body(); paintPhone(); likesUI(); renderRefs(); prompts(); }
+function all(){ modo(); tabs(); body(); paintPhone(); likesUI(); renderRefs(); $("#prDice").value=prS().dice||""; prUI(); prRender(); prompts(); }
 
 /* ---------- prompts ---------- */
 function nm(list,k){ var x=list.filter(function(i){ return i[0]===k; })[0]; return x?x[1]:k; }
@@ -621,7 +686,7 @@ styleBlock(),
 "- Gancho (0 a 3 s): la frase o imagen que frena el scroll.",
 "- Información: depende del tipo de reel. Antes de editar, dime qué tipo de reel crees que es y confírmalo conmigo:"].concat(ESTR.filter(function(x){ return S.estr.indexOf(x[0])>-1; }).map(function(x){ return "   · "+x[1]+" ("+x[2].toLowerCase().replace(/\.$/,"")+"): "+x[3].join(" → "); })).concat([
 "- CTA: "+nm(CTAS,S.cta.tipo)+((S.cta.tipo==="comentar"||S.cta.tipo==="dm")&&S.cta.palabra?", con la palabra clave \""+S.cta.palabra.toUpperCase()+"\"":"")+". Va escrito en pantalla, claro, en los últimos segundos; si lo digo en voz, sincronízalo con mi voz.",
-""]).concat(refsBlock()).concat([
+""]).concat(refsBlock()).concat(prBlock()).concat([
 "FÓRMULA VIRAL QUE APLICAS SIEMPRE",
 "1. Gancho en los primeros 3 segundos: la frase más fuerte del video al inicio, en pantalla grande con la tipografía de títulos, con un zoom punch o un sonido que frene el scroll. Si el gancho está más adelante en mi grabación, muévelo al inicio.",
 "2. Interrupción de patrón: cambia algo en pantalla según mi ritmo (zoom, corte, texto, sticker, sonido) para que nadie se vaya.",
@@ -686,6 +751,105 @@ function prompts(){ if(!B) return; P.p1=L.sealed(p1("pc")); P.p2=L.sealed(p2());
   $("#p1").textContent=CAN?P.p1:P.p1.slice(0,520)+"\n\n…";
   $("#p2").textContent=CAN?P.p2:P.p2.slice(0,520)+"\n\n…"; }
 
+/* ---------- reels de prueba ---------- */
+/* Lista de ganchos: se reemplaza por la lista oficial de Laura */
+var HOOKS=[["pregunta","Pregunta incómoda","Toca algo que tu audiencia no se ha respondido.","¿Cuánto vale una hora de tu día?"],
+ ["numero","Número que sorprende","Un dato o cifra que rompe lo que creen.","3 de cada 5 mamás quieren esto"],
+ ["error","Error común","Nombra el error que están cometiendo.","Esperar a tener tiempo te está costando caro"],
+ ["confesion","Confesión","Algo personal que nadie más puede decir.","Lloré cuando vi lo que hice en un día"],
+ ["contraste","Contraste antes y después","De dónde vienes a dónde estás.","Antes: no sé de tecnología. Hoy: esto"],
+ ["advertencia","Advertencia","Para quien está por tomar una decisión.","No compres otro curso sin ver esto"],
+ ["curiosidad","Curiosidad","Deja una pregunta abierta hasta el final.","Mira su cara al final"],
+ ["mito","Mito o realidad","Desmiente algo que todos creen.","No necesitas muchos seguidores para vender"],
+ ["opinion","Opinión impopular","Una postura valiente que divide.","Publicar todos los días no te hace crecer"],
+ ["directo","Directo a ti","Llama a una persona en específico.","Si eres mamá y trabajas desde casa, esto es para ti"],
+ ["lista","Lista o secreto","Promete pasos o un secreto concreto.","3 cosas que haría si empezara hoy"],
+ ["enmedio","Historia en caliente","Empieza en el momento más intenso.","Eran las 2 de la mañana y aquí seguía"]];
+var PROBJ=[["atraer","Atraer seguidores"],["vender","Vender"],["conectar","Conectar"],["ensenar","Enseñar"],["informar","Informar"]];
+var PROBJN={atraer:"atraer seguidores nuevos",vender:"vender (llevar a la compra)",conectar:"conectar con mi comunidad",ensenar:"enseñar y posicionarme como referente",informar:"informar una novedad"};
+var MV=null, ST=null, CR=null, PRBUSY=false;
+function prS(){ if(!S.pr) S.pr={n:3,tipos:[],obj:"atraer",dice:"",inc:true,res:null}; return S.pr; }
+function loadMyVideo(f){ if(MV&&MV.url) URL.revokeObjectURL(MV.url); var url=URL.createObjectURL(f); MV={url:url,name:f.name.replace(/\.[^.]+$/,"").slice(0,40),size:f.size,dur:0};
+  var sc=$("#screen"), old=sc.querySelector(".myv"); if(old) old.remove(); var v=document.createElement("video"); v.className="myv"; v.src=url; v.muted=true; v.loop=true; v.playsInline=true; v.autoplay=true; sc.insertBefore(v,sc.firstChild); sc.classList.add("has-v");
+  v.onloadedmetadata=function(){ MV.dur=Math.round(v.duration||0); $("#mvInfo").hidden=false; $("#mvInfo").innerHTML="Tu video: "+MV.dur+" s · "+(f.size/1048576).toFixed(1)+' MB · <a href="#" id="mvOff" style="color:var(--verde);font-weight:700">Quitar</a>'; $("#mvBtn").textContent="▲ Cambiar video"; prUI(); if(prS().res) prRender(); }; }
+function prUI(){ var P=prS();
+  $("#prNov").className="nov"+(MV?" ok":""); $("#prNov").innerHTML=MV?'<b>✓ Tu video está listo</b><span>'+esc(MV.name)+' · '+MV.dur+' s</span>':'<span>Para sacar reels de prueba, primero sube el video que estás editando.</span><label class="btn sm vino" for="mvf">Subir mi video</label>';
+  $("#prN").innerHTML=[2,3,4,5].map(function(n){ return '<button type="button" data-prn="'+n+'" class="'+(P.n===n?"on":"")+'">'+n+' versiones</button>'; }).join("");
+  $("#prHooks").innerHTML=HOOKS.map(function(h){ var k=P.tipos.indexOf(h[0]); return '<button type="button" data-hk="'+h[0]+'" data-n="'+(k+1)+'" class="'+(k>-1?"on":"")+'"><b>'+h[1]+'</b><span>'+h[2]+'</span><i>"'+esc(h[3])+'"</i></button>'; }).join("");
+  $("#prCnt").textContent=P.tipos.length+" de "+P.n;
+  $("#prObj").innerHTML=PROBJ.map(function(o){ return '<button type="button" data-probj="'+o[0]+'" class="'+(P.obj===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("");
+  var st=$("#prSt"); if(ST){ st.className="stline ok"; st.querySelector("span").innerHTML='Tu estratega usará tus estadísticas reales de <b>@'+esc(ST.usuario)+'</b>: los ganchos y formatos que mejor te funcionaron.'; } else { st.className="stline"; st.querySelector("span").innerHTML='Aún no conectas tu Instagram. Funciona igual con tu marca y tu nicho; si lo conectas en <a href="/estadisticas">Mis estadísticas</a> (gratis), tu estratega usará tus números reales.'; }
+  $("#prInc").checked=P.inc!==false; prReady(); }
+function prReady(){ var P=prS(); $("#prGo").disabled=!(MV&&(P.dice||"").trim().length>=15)||PRBUSY||(CR&&CR.used>=CR.limit)||(!CAN&&!DEMO);
+  if(CR){ var left=Math.max(0,CR.limit-CR.used); $("#prCred").textContent=CR.limit>=999?"Sin límite":"Te quedan "+left+" de "+CR.limit+" este mes"; } }
+function grabFrames(n){ return new Promise(function(res,rej){ var v=document.createElement("video"); v.src=MV.url; v.muted=true; v.playsInline=true; v.preload="auto";
+  var out=[], i=0, W=360, H=640, cv=document.createElement("canvas"); cv.width=W; cv.height=H; var x=cv.getContext("2d");
+  function next(){ if(i>=n){ res(out); return; } var d=v.duration||1; v.currentTime=Math.min(d-0.1,(d*(i+0.5))/n); }
+  v.onloadedmetadata=next; v.onerror=function(){ rej(new Error("video")); };
+  v.onseeked=function(){ var vw=v.videoWidth,vh=v.videoHeight,sc=Math.max(W/vw,H/vh); x.fillStyle="#000"; x.fillRect(0,0,W,H); x.drawImage(v,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc); out.push({type:"image/jpeg",data:cv.toDataURL("image/jpeg",.72).split(",")[1]}); i++; next(); }; }); }
+function marcaTxt(){ return ["Nombre: "+B.nombre,"Usuario: "+B.usuario,B.rol?"A qué se dedica: "+B.rol:"",B.nicho?"Nicho: "+B.nicho:"",B.promesa?"Promesa: "+B.promesa:"",B.pilares.length?"Pilares: "+B.pilares.join(" · "):"",B.tres.length?"Esencia en tres palabras: "+B.tres.join(", "):"",B.ciudad?"Ubicación: "+B.ciudad:"",S.cta&&S.cta.palabra?"Su palabra clave de CTA: "+S.cta.palabra.toUpperCase():""].filter(Boolean).join("\n"); }
+function tiposSel(){ return prS().tipos.map(function(k){ var h=HOOKS.filter(function(x){ return x[0]===k; })[0]; return h?{tipo:h[1],desc:h[2],ejemplo:h[3]}:null; }).filter(Boolean); }
+function demoRes(){ var P=prS(), base=[["Confesión","Lloré cuando vi lo que hice en un día",3],["Pregunta incómoda","¿Cuánto vale una hora de tu día?",0],["Contraste antes y después","Antes: \"no sé de tecnología\". Hoy: esto",2],["Error común","Esperar a \"tener tiempo\" te está costando caro",0],["Curiosidad","Mira la cara de mi esposo al final",0]];
+  var sel=tiposSel(); return {lectura:"Tu video tiene algo que no se copia: la reacción real. Lo más fuerte llega en el segundo 3; conviene empezar ahí en una de las versiones.",versiones:base.slice(0,P.n).map(function(b,i){ var t=sel[i]?sel[i].tipo:b[0]; return {tipo:t,gancho:b[1],voz:"",inicio:b[2],por_que:"Ejemplo de vista previa: en tu cuenta, tu estratega lo explica con tus datos.",descripcion:"No fue suerte, fue una decisión.\nComenta QUIERO y te cuento cómo empecé 💚",hashtags:["#marcapersonal","#trabajodesdecasa"]}; }),
+   prueba:{como:"Publica cada versión como reel de prueba con unas horas de diferencia, a tu mejor hora. No las compartas en historias mientras dura la prueba.",medir:"A las 24 a 72 horas compara reproducciones, tiempo de visualización y compartidos. La ganadora es la que más gente vio hasta el final: compártela con tus seguidores."}}; }
+function prGo(){ var P=prS(); if(PRBUSY||!MV) return; PRBUSY=true; prReady();
+  $("#prRes").innerHTML='<div class="load"><div class="ring"></div>Tu estratega está mirando tu video y cruzándolo con tu marca'+(ST?' y tus estadísticas':'')+'. Tarda entre 30 segundos y 2 minutos.</div>';
+  if(DEMO){ setTimeout(function(){ PRBUSY=false; P.res=demoRes(); save(); prRender(); prReady(); prompts(); },1400); return; }
+  grabFrames(6).then(function(frames){ return L.api("/.netlify/functions/reels",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({frames:frames,dice:P.dice.trim(),objetivo:PROBJN[P.obj],duracion:MV.dur,cuantos:P.n,tipos:tiposSel(),marca:marcaTxt(),titulo:MV.name})}); })
+  .then(function(r){ if(!r||!r.ok) throw {own:(r&&r.msg)||"No se pudo iniciar."}; if(r.credits) CR=r.credits; prReady(); prPoll(r.id,0); })
+  .catch(function(e){ PRBUSY=false; prReady(); $("#prRes").innerHTML='<p class="err" style="color:#9B2C2C;font-size:13px">'+esc((e&&e.own)||"No pudimos conectar. Revisa tu internet e intenta de nuevo.")+'</p>'; }); }
+function prPoll(id,n){ L.api("/.netlify/functions/reels?id="+id).then(function(r){
+    if(r.status==="done"){ PRBUSY=false; prS().res=r.data; save(); prRender(); prReady(); prompts(); return; }
+    if(r.status==="error"){ PRBUSY=false; prReady(); $("#prRes").innerHTML='<p style="color:#9B2C2C;font-size:13px">'+esc(r.msg||"No se pudo completar. No se descontó tu crédito.")+'</p>'; return; }
+    setTimeout(function(){ prPoll(id,n+1); },n<6?5000:8000); }).catch(function(){ if(n<40) setTimeout(function(){ prPoll(id,n+1); },8000); }); }
+function prRender(){ var R=prS().res; if(!R) { $("#prRes").innerHTML=""; return; }
+  var h='<p class="lect">'+esc(R.lectura||"")+'</p><div class="vers">'+R.versiones.map(function(v,i){ return '<article class="vc"><div class="mph">'+(MV?'<video data-pv="'+i+'" src="'+MV.url+'#t='+(v.inicio||0)+'" muted playsinline loop autoplay></video>':'<div style="color:#d9c7a6;font-size:11.5px;padding:40% 12px;text-align:center">Sube tu video para verla</div>')+'<div class="hk" style="font-family:'+esc(ff(S.t.f))+';color:'+esc(S.t.c)+'">'+esc(v.gancho)+'</div></div>'+
+    '<span class="tp">'+(i+1)+' · '+esc(v.tipo)+'</span><h4>'+esc(v.gancho)+'</h4>'+(v.voz?'<p class="vz">Di en voz: "'+esc(v.voz)+'"</p>':'')+'<p>'+esc(v.por_que)+'</p>'+(v.inicio?'<p class="vz">Arranca desde el segundo '+v.inicio+'.</p>':'')+
+    '<details><summary>Descripción y hashtags</summary><div class="desc">'+esc(v.descripcion+"\n\n"+(v.hashtags||[]).join(" "))+'</div></details>'+
+    '<div class="acts"><button class="btn vino sm" type="button" data-prdl="'+i+'"'+(MV?'':' disabled')+'>Descargar con el gancho</button><div class="prog" id="prg'+i+'" hidden><i></i></div><button class="btn sm" type="button" data-prcd="'+i+'">Copiar descripción</button></div></article>'; }).join("")+'</div>';
+  if(R.prueba) h+='<div class="ptest"><div><b>Cómo publicarlas</b>'+esc(R.prueba.como||"")+'</div><div><b>Cómo elegir la ganadora</b>'+esc(R.prueba.medir||"")+'</div></div>';
+  h+='<p class="mini">"Descargar con el gancho" crea la versión en tu dispositivo: tu video con el gancho en pantalla, en tu tipografía y tus colores. Para la edición completa con subtítulos, efectos y sonidos, deja marcada la casilla de abajo y copia tu prompt de editor.</p>';
+  $("#prRes").innerHTML=h; Array.prototype.forEach.call(document.querySelectorAll("[data-pv]"),function(v){ var st=R.versiones[+v.dataset.pv].inicio||0; v.addEventListener("timeupdate",function(){ if(v.currentTime>st+6) v.currentTime=st; }); }); }
+function pickMime(){ var c=["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm"]; if(!window.MediaRecorder) return ""; for(var i=0;i<c.length;i++){ if(MediaRecorder.isTypeSupported(c[i])) return c[i]; } return ""; }
+function wrapT(x,text,maxW){ var w=text.split(/\s+/), lines=[], cur=""; w.forEach(function(t){ var n=cur?cur+" "+t:t; if(x.measureText(n).width>maxW&&cur){ lines.push(cur); cur=t; } else cur=n; }); if(cur) lines.push(cur); return lines; }
+function prMake(i){ var v0=prS().res.versiones[i], mime=pickMime();
+  if(!mime||!HTMLCanvasElement.prototype.captureStream){ L.toast("Tu navegador no puede crear videos. Usa Chrome o Safari actualizados, o tu prompt de editor en Claude."); return; }
+  if(PRBUSY){ L.toast("Espera a que termine el video que se está creando"); return; } PRBUSY=true;
+  var mobile=matchMedia("(pointer:coarse)").matches, W=mobile?720:1080, H=mobile?1280:1920, cv=document.createElement("canvas"); cv.width=W; cv.height=H; var x=cv.getContext("2d");
+  var v=document.createElement("video"); v.src=MV.url; v.playsInline=true; v.preload="auto";
+  var AC=window.AudioContext||window.webkitAudioContext, ac=new AC(), src=ac.createMediaElementSource(v), dest=ac.createMediaStreamDestination(); src.connect(dest);
+  var stream=cv.captureStream(30); dest.stream.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+  var rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:mobile?6e6:10e6}), chunks=[]; rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+  var pg=$("#prg"+i), bar=pg.querySelector("i"), btn=document.querySelector('[data-prdl="'+i+'"]'); pg.hidden=false; btn.disabled=true; btn.textContent="Creando… no cambies de pestaña";
+  var font=S.t.f, st=v0.inicio||0, end=0, fs=Math.round(W*0.085), acc=col(S.a.c,B.c.c3);
+  function draw(){ var vw=v.videoWidth,vh=v.videoHeight,sc=Math.max(W/vw,H/vh); x.fillStyle="#000"; x.fillRect(0,0,W,H); x.drawImage(v,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc);
+    var t=v.currentTime-st; if(t<3.6){ var a=Math.min(1,t/0.35)*(t>3.2?Math.max(0,(3.6-t)/0.4):1), dy=(1-Math.min(1,t/0.35))*30, g=x.createLinearGradient(0,0,0,H*0.5); g.addColorStop(0,"rgba(0,0,0,"+(0.45*a)+")"); g.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=g; x.fillRect(0,0,W,H*0.5);
+      var size=fs, lines; x.font="800 "+size+"px "+ff(font); lines=wrapT(x,v0.gancho,W*0.8); while(lines.length>4&&size>W*0.05){ size-=4; x.font="800 "+size+"px "+ff(font); lines=wrapT(x,v0.gancho,W*0.8); }
+      x.globalAlpha=a; x.textBaseline="top"; x.shadowColor="rgba(0,0,0,.5)"; x.shadowBlur=size*0.35; var y=H*0.14+dy; lines.forEach(function(l,k){ x.fillStyle=(k===lines.length-1&&lines.length>1)?acc:S.t.c; x.fillText(l,W*0.08,y); y+=size*1.12; }); x.globalAlpha=1; x.shadowBlur=0; }
+    bar.style.width=Math.min(100,(v.currentTime-st)/Math.max(1,(v.duration-st))*100)+"%"; }
+  function loop(){ draw(); if(!end){ if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop); } }
+  rec.onstop=function(){ var ext=/mp4/.test(mime)?"mp4":"webm", blob=new Blob(chunks,{type:mime.split(";")[0]}), a=document.createElement("a"), slug=(v0.tipo||"version").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+    a.href=URL.createObjectURL(blob); a.download="reel-prueba-"+(i+1)+"-"+slug+"."+ext; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },4000);
+    try{ ac.close(); }catch(e){} PRBUSY=false; pg.hidden=true; btn.disabled=false; btn.textContent="Descargar de nuevo"; L.toast(ext==="mp4"?"Video guardado ♡":"Guardado en WebM. Si Instagram no lo acepta, ábrelo en CapCut o Edits y expórtalo en MP4"); };
+  v.onended=function(){ if(end) return; end=1; try{ rec.stop(); }catch(e){} v.pause(); };
+  Promise.resolve(document.fonts?document.fonts.load("800 40px "+ff(font)):null).catch(function(){}).then(function(){ v.onloadedmetadata=function(){ v.currentTime=st; }; v.onseeked=function(){ v.onseeked=null; ac.resume().then(function(){ rec.start(250); v.play(); loop(); }); }; v.load(); }); }
+function prBlock(){ var P=prS(); if(P.inc===false) return [];
+  var R=P.res, sel=tiposSel(), out=["REELS DE PRUEBA","Cuando termines y yo apruebe mi video principal, saca "+P.n+" versiones para reels de prueba del MISMO video editado. Cada versión cambia solo los primeros 3 segundos: el gancho en pantalla (con mi tipografía de títulos y su animación) y, si se indica, el segundo desde donde arranca. Todo lo demás queda igual. Nómbralas reel-prueba-1, reel-prueba-2, etc."];
+  if(R&&R.versiones&&R.versiones.length) out=out.concat(R.versiones.map(function(v,i){ return (i+1)+". "+v.tipo+": \""+v.gancho+"\""+(v.inicio?" (arranca en el segundo "+v.inicio+")":"")+(v.voz?". Si grabo la frase \""+v.voz+"\", úsala al inicio.":""); }));
+  else out=out.concat(["Escribe tú los ganchos (máximo 9 palabras cada uno), uno por tipo:"].concat((sel.length?sel:[{tipo:"el tipo que mejor le vaya a mi video",desc:""}]).map(function(t,i){ return "- "+t.tipo+(t.desc?": "+t.desc:""); })).concat(sel.length<P.n?["Completa hasta "+P.n+" con los tipos que mejor le vayan a mi video, sin repetir."]:[]));
+  out.push("Entrégamelas junto con una descripción corta para cada una."); out.push(""); return out; }
+document.addEventListener("click",function(e){ var t;
+  if(e.target.id==="mvOff"){ e.preventDefault(); if(MV){ URL.revokeObjectURL(MV.url); MV=null; } var sc=$("#screen"), o=sc.querySelector(".myv"); if(o) o.remove(); sc.classList.remove("has-v"); $("#mvInfo").hidden=true; $("#mvBtn").textContent="▲ Subir mi video"; prUI(); prRender(); return; }
+  if((t=e.target.closest("[data-prn]"))){ prS().n=+t.dataset.prn; if(prS().tipos.length>prS().n) prS().tipos=prS().tipos.slice(0,prS().n); prUI(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-hk]"))){ var P=prS(), k=t.dataset.hk, ix=P.tipos.indexOf(k); if(ix>-1) P.tipos.splice(ix,1); else { if(P.tipos.length>=P.n){ L.toast("Ya elegiste "+P.n+". Quita uno o sube el número de versiones."); return; } P.tipos.push(k); } prUI(); prompts(); save(); return; }
+  if((t=e.target.closest("[data-probj]"))){ prS().obj=t.dataset.probj; prUI(); save(); return; }
+  if((t=e.target.closest("[data-prdl]"))){ if(!MV){ L.toast("Sube tu video para descargarla"); return; } prMake(+t.dataset.prdl); return; }
+  if((t=e.target.closest("[data-prcd]"))){ var v=prS().res.versiones[+t.dataset.prcd]; L.copy(v.descripcion+"\n\n"+(v.hashtags||[]).join(" "),function(){ L.toast("Descripción copiada ♡"); }); return; } });
+$("#mvf").addEventListener("change",function(){ var f=this.files&&this.files[0]; if(!f) return; loadMyVideo(f); });
+$("#prGo").addEventListener("click",prGo);
+$("#prDice").addEventListener("input",function(){ prS().dice=this.value; prReady(); clearTimeout(this._t); this._t=setTimeout(save,800); });
+$("#prInc").addEventListener("change",function(){ prS().inc=this.checked; prompts(); save(); });
+
 /* ---------- referencias ---------- */
 var NEW={g:[],th:""};
 function likesUI(){ $("#refLikes").innerHTML=GUSTOS.map(function(x){ return '<button type="button" data-like="'+x[0]+'" class="'+(NEW.g.indexOf(x[0])>-1?"on":"")+'">'+x[1]+'</button>'; }).join(""); }
@@ -717,7 +881,7 @@ document.addEventListener("input",function(e){ var t=e.target;
 
 /* ---------- guardar ---------- */
 var svT; function save(){ S.ts=Date.now(); try{ localStorage.setItem("pm-edicion",JSON.stringify(S)); }catch(e){} if(DEMO||!CAN) return; clearTimeout(svT); svT=setTimeout(function(){ L.cloudPut("edicion",S); },900); }
-function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk","anim","estr","refs"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); if(o.cta) S.cta=Object.assign(S.cta,o.cta); ["ver","modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
+function merge(o){ if(!o||typeof o!=="object") return; ["t","s","a"].forEach(function(k){ if(o[k]) S[k]=Object.assign(S[k],o[k]); }); ["fx","snd","stk","anim","estr","refs"].forEach(function(k){ if(Array.isArray(o[k])) S[k]=o[k]; }); if(o.cta) S.cta=Object.assign(S.cta,o.cta); if(o.pr&&typeof o.pr==="object") S.pr=Object.assign(prS(),o.pr); ["ver","modo","fmt","dur","ritmo","silencios","mus","grade","portada","ts"].forEach(function(k){ if(o[k]!=null) S[k]=o[k]; }); }
 function toggle(arr,k,max){ var i=arr.indexOf(k); if(i>-1) arr.splice(i,1); else { if(arr.length>=max){ L.toast("Máximo "+max+". Quita uno para elegir otro."); return false; } arr.push(k); } return true; }
 
 /* ---------- eventos ---------- */
@@ -749,6 +913,7 @@ $("#sndAll").addEventListener("click",function(){ S.snd.forEach(function(k,i){ s
 
 /* ---------- arranque ---------- */
 function start(){ loadAllFonts(); $("#app").hidden=false; all(); capTimer=setInterval(tickCap,420);
+  if(DEMO){ ST={usuario:"by.lauratovar"}; CR={used:1,limit:8}; prUI(); } else if(CAN){ Promise.all([L.api("/.netlify/functions/ig").catch(function(){ return null; }),L.api("/.netlify/functions/reels").catch(function(){ return null; })]).then(function(r){ ST=r[0]&&r[0].stats||null; CR=r[1]&&r[1].credits||null; prUI(); }); }
   Promise.all([L.loadFont(B.fontsReal.t),L.loadFont(B.fontsReal.b),L.loadFont(B.fontsReal.a)]).then(function(){ if(document.fonts) document.fonts.ready.then(function(){ body(); paintPhone(); }); }); }
 function initStyle(){ var c=B.c; S.s.hl=S.s.hl||c.c3; if(B.fontsReal.t&&!S.ts){ S.t.fam="marca"; S.t.f=B.fontsReal.t; } if(B.fontsReal.a&&!S.ts){ S.a.fam="marca"; S.a.f=B.fontsReal.a; } }
 try{ merge(JSON.parse(localStorage.getItem("pm-edicion")||"null")); }catch(e){}

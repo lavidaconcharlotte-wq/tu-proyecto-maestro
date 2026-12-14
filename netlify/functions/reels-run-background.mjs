@@ -9,7 +9,7 @@ Recibes: fotogramas del video que grabó la persona, lo que dice o pasa en el vi
 Tu trabajo: proponer N versiones del MISMO video, cada una con un gancho viral distinto para los primeros 3 segundos, para publicarlas como reels de prueba y descubrir cuál engancha más.
 
 Reglas:
-- Cada versión usa un tipo de gancho diferente: pregunta incómoda, número que sorprende, error común, confesión, contraste, advertencia o curiosidad. Nunca dos del mismo tipo.
+- Si la persona eligió tipos de gancho, usa exactamente esos tipos, en ese orden, con su mismo nombre en "tipo". Si eligió menos tipos que versiones, completa con los tipos que mejor le vayan al video. Si no eligió ninguno, elige tú. Nunca repitas un tipo.
 - El gancho en pantalla tiene máximo 9 palabras y crea una deuda que el video paga. Nada de "en este video", saludos ni presentarse.
 - Basa los ganchos en lo que la persona de verdad dice y muestra. No prometas algo que el video no entrega.
 - Si hay estadísticas, apóyate en los ganchos y formatos que mejor le funcionaron y dilo en "por_que".
@@ -37,6 +37,7 @@ async function call(job) {
     `Mi objetivo con este reel: ${job.objetivo || "atraer seguidores nuevos"}.`,
     `MI MARCA:\n${job.marca || "(sin datos)"}`,
     `MIS ESTADÍSTICAS REALES:\n${statsText(job.stats)}`,
+    (job.tipos && job.tipos.length ? "Tipos de gancho que elegí, en orden:\n" + job.tipos.map((t, i) => `${i + 1}. ${t.tipo}${t.desc ? ": " + t.desc : ""}${t.ejemplo ? " (ejemplo: " + t.ejemplo + ")" : ""}`).join("\n") : "No elegí tipos de gancho: elige tú los mejores."),
     `Dame ${job.cuantos} versiones para reels de prueba.`].join("\n\n") });
   const body = JSON.stringify({ model: MODEL(), max_tokens: 3500, system: SYSTEM, messages: [{ role: "user", content }] });
   let last;
