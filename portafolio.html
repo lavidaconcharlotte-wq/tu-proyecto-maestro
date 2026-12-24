@@ -195,6 +195,12 @@ h1{font-family:var(--disp);font-weight:500;color:var(--vino);font-size:clamp(30p
 .pf-chips button{min-height:40px;padding:0 13px;border:1px solid var(--champ);border-radius:999px;background:#fff;font-size:12.5px;color:var(--ink);cursor:pointer}
 .pf-chips button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--ivory)}
 #pfPresets button{border-style:dashed;color:var(--vino)}
+.pf-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.pf-styles button{display:grid;gap:6px;justify-items:center;padding:8px 6px 10px;border:1px solid var(--champ);border-radius:14px;background:#fff;cursor:pointer;font-size:11.5px;line-height:1.25;color:var(--ink);text-align:center}
+.pf-styles button svg,.pf-styles button img{width:100%;max-width:72px;aspect-ratio:1;border-radius:10px;display:block;object-fit:cover}
+.pf-styles button[aria-pressed="true"]{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde) inset;background:var(--ivory)}
+.pf-styles button[aria-pressed="true"] span{color:var(--verde);font-weight:600}
+.pf-hint{font-size:12px;color:var(--olive);margin:6px 0 0;line-height:1.45}
 .pf-other{margin-top:8px}
 .pf-ta,.pf-in{width:100%;border:1px solid var(--champ);border-radius:10px;background:#fff;padding:12px;font:inherit;font-size:14px}
 .pf-ta{min-height:80px;resize:vertical}
@@ -328,11 +334,11 @@ var MODE="foto", SEL={}, OTHER={};
 var G={
  comun:[
   ["para","¿Para qué es?",["Post o carrusel","Historia o reel","Foto de perfil","UGC con producto","Web o portafolio","Recuerdo en familia"]],
-  ["quien","¿Quién aparece?",["Solo yo","Yo con mis hijos","Yo con mi pareja","Yo con un producto","Solo mis manos y el producto"]],
+  ["quien","¿Quién aparece?",["Solo yo","Yo con mis hijos","Yo con mi pareja","Yo con mi pareja y mis hijos","Yo con un producto","Solo mis manos y el producto","Otros"]],
   ["lugar","Locación",["Estudio con fondo liso","Mi casa, sala luminosa","Cocina","Escritorio u oficina","Café","Calle o ciudad","Naturaleza o playa","Obra o proyecto en construcción","Otro"]],
-  ["luz","Luz",["Natural de ventana","Hora dorada","Estudio suave","Día nublado","Noche cálida"]],
+  ["luz","Iluminación y tipo de luz",["Natural de ventana","Hora dorada","Atardecer dentro de casa","Contraluz suave","Estudio suave","Estudio dramático","Día nublado","Sol de mediodía","Noche cálida","Luz de velas","Neón suave","Otro"]],
   ["ropa","Vestuario",["Con la paleta de mi marca","Casual","Ejecutivo","Boho","Deportivo","Otro"]],
-  ["cam","Estilo de cámara",["Celular en mano, estilo UGC","Producción cinematográfica"]],
+  ["cam","Estilo de imagen",["Celular en mano, estilo UGC","Producción cinematográfica","Editorial de revista","Mini yo animado 3D","Avatar 3D","Dibujo animado","Anime","Cómic","Sticker","Boceto a lápiz","Acuarela","Estilo manuscrito","Garabato","Regreso a los 80","Otro"]],
   ["fmt","Formato",["9:16 vertical","4:5 feed","1:1 cuadrado","16:9 horizontal"]]],
  foto:[
   ["plano","Plano",["Retrato cercano","Medio cuerpo","Cuerpo completo","Detalle o beauty","Manos con producto"]],
@@ -361,13 +367,58 @@ function groups(){ return MODE==="video"? [G.video[0]].concat(G.comun,G.video.sl
 function render(){
   document.querySelectorAll("[data-pfmode]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.pfmode===MODE); });
   document.getElementById("pfPresets").innerHTML=Object.keys(PRE[MODE]).map(function(k){ return '<button type="button" data-pfpre="'+esc(k)+'">'+esc(k)+'</button>'; }).join("");
-  box.innerHTML=groups().map(function(g){ return '<p class="pf-lab">'+g[1]+'</p><div class="pf-chips" role="group" aria-label="'+esc(g[1])+'">'+g[2].map(function(o){ return '<button type="button" data-pfg="'+g[0]+'" data-pfv="'+esc(o)+'" aria-pressed="'+(SEL[g[0]]===o)+'">'+esc(o)+'</button>'; }).join("")+'</div>'+(SEL[g[0]]==="Otro"?'<input class="pf-in pf-other" data-pfo="'+g[0]+'" value="'+esc(OTHER[g[0]]||"")+'" placeholder="Escribe aquí cómo lo quieres" aria-label="Otro: '+esc(g[1])+'">':''); }).join("");
+  box.innerHTML=groups().map(function(g){
+    var st=g[0]==="cam";
+    var btns=g[2].map(function(o){ return '<button type="button" data-pfg="'+g[0]+'" data-pfv="'+esc(o)+'" aria-pressed="'+(SEL[g[0]]===o)+'">'+(st?thumb(o)+'<span>'+esc(o)+'</span>':esc(o))+'</button>'; }).join("");
+    var ph=PH[g[0]]||"Escribe aquí cómo lo quieres";
+    return '<p class="pf-lab">'+g[1]+'</p><div class="'+(st?"pf-styles":"pf-chips")+'" role="group" aria-label="'+esc(g[1])+'">'+btns+'</div>'+(isOther(SEL[g[0]])?'<input class="pf-in pf-other" data-pfo="'+g[0]+'" value="'+esc(OTHER[g[0]]||"")+'" placeholder="'+esc(ph)+'" aria-label="Otro: '+esc(g[1])+'">':'')+(st&&SEL.cam&&!isOther(SEL.cam)?'<p class="pf-hint">'+esc(ESTILO[SEL.cam]?ESTILO[SEL.cam].hint:"")+'</p>':'');
+  }).join("");
   document.getElementById("pfSayWrap").hidden=!(MODE==="video"&&SEL.voz==="Hablo a cámara");
   out();
 }
-function v(k,d){ if(SEL[k]==="Otro") return (OTHER[k]||"").trim()||d; return SEL[k]||d; }
+function isOther(x){ return x==="Otro"||x==="Otros"; }
+function v(k,d){ if(isOther(SEL[k])) return (OTHER[k]||"").trim()||d; return SEL[k]||d; }
+var PH={quien:"Ej.: mi esposo y mis hijos · mi abuela y yo · mis amigas y yo",luz:"Ej.: luz de luces de Navidad · lámpara colgante cálida",cam:"Ej.: pintura al óleo · origami · plastilina",lugar:"Escribe la locación",ropa:"Describe el vestuario",exp:"Describe la expresión"};
+var C={iv:"#FAF6F1",sa:"#E9DFC9",ol:"#6B705C",ch:"#D9C7A6",vi:"#5B343B",in:"#2A2624",sk:"#E8C9AE"};
+function svg(b){ return '<svg viewBox="0 0 72 72" aria-hidden="true">'+b+'</svg>'; }
+var TH={
+ "Celular en mano, estilo UGC":'<rect width="72" height="72" fill="'+C.sa+'"/><rect x="20" y="8" width="32" height="56" rx="6" fill="'+C.in+'"/><rect x="23" y="13" width="26" height="46" rx="3" fill="'+C.ch+'"/><circle cx="36" cy="30" r="7" fill="'+C.sk+'"/><path d="M24 59c1-12 6-16 12-16s11 4 12 16z" fill="'+C.ol+'"/><circle cx="43" cy="18" r="2" fill="#e05a4a"/>',
+ "Producción cinematográfica":'<rect width="72" height="72" fill="'+C.in+'"/><rect y="14" width="72" height="44" fill="#6e5b48"/><path d="M0 14h72v44H0z" fill="url(#gc)"/><defs><linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#f3c98b" stop-opacity=".75"/><stop offset=".7" stop-color="#2a2624" stop-opacity="0"/></linearGradient></defs><circle cx="40" cy="32" r="8" fill="'+C.sk+'"/><path d="M27 58c2-11 7-15 13-15s11 4 13 15z" fill="'+C.vi+'"/>',
+ "Editorial de revista":'<rect width="72" height="72" fill="'+C.iv+'"/><text x="36" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="'+C.vi+'">ÉDITO</text><circle cx="36" cy="38" r="10" fill="'+C.sk+'"/><path d="M26 34c0-10 20-10 20 0-3-5-17-5-20 0z" fill="'+C.in+'"/><path d="M20 72c2-16 9-22 16-22s14 6 16 22z" fill="'+C.ol+'"/><rect x="6" y="56" width="16" height="2" fill="'+C.vi+'"/><rect x="6" y="61" width="11" height="2" fill="'+C.vi+'"/>',
+ "Mini yo animado 3D":'<defs><radialGradient id="g3" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f7dcc4"/><stop offset="1" stop-color="#c99b7a"/></radialGradient></defs><rect width="72" height="72" fill="'+C.sa+'"/><path d="M14 72c3-12 11-17 22-17s19 5 22 17z" fill="'+C.ol+'"/><circle cx="36" cy="33" r="20" fill="url(#g3)"/><path d="M16 30c0-16 40-16 40 0-6-8-34-8-40 0z" fill="#5a3a2a"/><ellipse cx="28" cy="35" rx="4.5" ry="5.5" fill="#fff"/><ellipse cx="44" cy="35" rx="4.5" ry="5.5" fill="#fff"/><circle cx="29" cy="36" r="3" fill="'+C.in+'"/><circle cx="45" cy="36" r="3" fill="'+C.in+'"/><circle cx="30" cy="34.5" r="1" fill="#fff"/><circle cx="46" cy="34.5" r="1" fill="#fff"/><path d="M31 44q5 4 10 0" stroke="'+C.vi+'" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ "Avatar 3D":'<defs><radialGradient id="ga" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#9aa39a"/></radialGradient><radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f2d5bd"/><stop offset="1" stop-color="#b98c6c"/></radialGradient></defs><rect width="72" height="72" fill="url(#ga)"/><ellipse cx="36" cy="68" rx="22" ry="14" fill="'+C.ol+'"/><ellipse cx="36" cy="32" rx="14" ry="16" fill="url(#gb)"/><circle cx="31" cy="31" r="1.8" fill="'+C.in+'"/><circle cx="41" cy="31" r="1.8" fill="'+C.in+'"/><path d="M22 27c2-13 26-13 28 0-6-5-22-5-28 0z" fill="'+C.in+'"/>',
+ "Dibujo animado":'<rect width="72" height="72" fill="#f4e3a1"/><g stroke="'+C.in+'" stroke-width="2.5" stroke-linejoin="round"><path d="M18 72c2-12 9-16 18-16s16 4 18 16z" fill="#e3735e"/><circle cx="36" cy="34" r="16" fill="#f6cfae"/></g><circle cx="30" cy="32" r="2.5" fill="'+C.in+'"/><circle cx="42" cy="32" r="2.5" fill="'+C.in+'"/><path d="M29 40q7 6 14 0" stroke="'+C.in+'" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 30q2-16 16-14 14-2 16 14-4-8-16-9-12 1-16 9z" fill="'+C.in+'"/>',
+ "Anime":'<rect width="72" height="72" fill="#f1dfe4"/><path d="M18 72c3-11 9-15 18-15s15 4 18 15z" fill="'+C.ol+'"/><path d="M24 36c0 10 6 16 12 16s12-6 12-16z" fill="#f8e1d1"/><path d="M14 40l6-22 10-6 14 1 10 8 4 21-5-12-4 6-3-9-6 7-2-8-6 7-3-8-4 8-4-6z" fill="#4b3a55"/><path d="M27 37h7v6h-7z" fill="#6a4a8a"/><path d="M38 37h7v6h-7z" fill="#6a4a8a"/><circle cx="29" cy="39" r="1.3" fill="#fff"/><circle cx="40" cy="39" r="1.3" fill="#fff"/><path d="M34 47h4" stroke="'+C.vi+'" stroke-width="1.5" stroke-linecap="round"/>',
+ "Cómic":'<defs><pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.2" fill="#e6a23c"/></pattern></defs><rect width="72" height="72" fill="#fff3c9"/><rect width="72" height="72" fill="url(#ht)"/><g stroke="'+C.in+'" stroke-width="2.5"><path d="M14 72c3-12 10-16 18-16s15 4 18 16z" fill="#3e6fb0"/><circle cx="32" cy="38" r="13" fill="#f3c9a8"/><path d="M40 10h26v16H52l-6 6 1-6h-7z" fill="#fff" stroke-linejoin="round"/></g><text x="53" y="22" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="9" fill="'+C.vi+'">¡WOW!</text><circle cx="28" cy="37" r="1.8" fill="'+C.in+'"/><circle cx="36" cy="37" r="1.8" fill="'+C.in+'"/>',
+ "Sticker":'<rect width="72" height="72" fill="#d9d3cb"/><g filter="url(#sh)"><circle cx="36" cy="36" r="27" fill="#fff"/></g><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1" dy="2" stdDeviation="1.6" flood-opacity=".3"/></filter></defs><circle cx="36" cy="36" r="22" fill="'+C.sa+'"/><circle cx="36" cy="33" r="11" fill="#f2cfb3"/><path d="M25 30c0-11 22-11 22 0-4-5-18-5-22 0z" fill="#5a3a2a"/><circle cx="32" cy="33" r="1.6" fill="'+C.in+'"/><circle cx="40" cy="33" r="1.6" fill="'+C.in+'"/><path d="M32 38q4 3 8 0" stroke="'+C.vi+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 52c4-6 9-8 16-8s12 2 16 8" fill="'+C.ol+'"/><path d="M50 18l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#e6b84a"/>',
+ "Boceto a lápiz":'<rect width="72" height="72" fill="#f7f4ee"/><g fill="none" stroke="#5d5852" stroke-linecap="round"><circle cx="36" cy="32" r="13" stroke-width="1.3"/><circle cx="35" cy="33" r="12.5" stroke-width=".7" opacity=".6"/><path d="M20 70c2-13 8-18 16-18s14 5 16 18" stroke-width="1.3"/><path d="M23 29c3-14 23-14 26 0M25 26c5-8 17-8 22 0" stroke-width=".8"/><path d="M30 31h3M39 31h3M34 37q2 1 4 0" stroke-width="1.2"/><path d="M48 40l6 6M50 38l6 6M52 36l5 5" stroke-width=".6" opacity=".6"/></g><path d="M56 56l10-10 3 3-10 10-4 1z" fill="#e3c46b" stroke="#5d5852" stroke-width=".8"/>',
+ "Acuarela":'<defs><filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/><feGaussianBlur stdDeviation=".8"/></filter></defs><rect width="72" height="72" fill="#fbf8f2"/><g filter="url(#wc)" opacity=".85"><circle cx="24" cy="26" r="16" fill="#c9d3c0"/><circle cx="50" cy="48" r="18" fill="#e6c9c3"/><circle cx="36" cy="33" r="11" fill="#efcfb5"/><path d="M18 72c3-14 10-19 18-19s15 5 18 19z" fill="'+C.ol+'" opacity=".7"/><path d="M25 30c0-12 22-12 22 0-4-5-18-5-22 0z" fill="#8a5a46" opacity=".8"/></g>',
+ "Estilo manuscrito":'<rect width="72" height="72" fill="#fbf8f2"/><g stroke="#c9bfae" stroke-width=".6"><path d="M6 22h60M6 34h60M6 46h60M6 58h60"/></g><path d="M8 4v68" stroke="#e2a5a5" stroke-width=".8"/><text x="12" y="31" font-family="Brush Script MT,Segoe Script,cursive" font-style="italic" font-size="13" fill="'+C.vi+'">Mi marca</text><text x="12" y="44" font-family="Brush Script MT,Segoe Script,cursive" font-style="italic" font-size="11" fill="'+C.in+'">es mi casa</text><path d="M14 52c6 4 14 4 22-1" stroke="'+C.ol+'" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M52 52l3-5 3 5-3 4z" fill="'+C.vi+'"/>',
+ "Garabato":'<rect width="72" height="72" fill="#fff"/><g fill="none" stroke="'+C.in+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M36 18c-11 0-15 8-14 16 1 9 7 13 14 13 8 0 14-5 14-14 0-8-6-15-14-15z"/><path d="M29 31l1 1M42 31l1 1"/><path d="M30 39c4 4 9 4 12 0"/><path d="M22 66c1-9 6-14 14-14s13 5 14 14"/><path d="M50 14l3-4M55 20l5-2M18 16l-3-4"/></g><path d="M10 62c3-3 5 3 8 0s5 3 8 0" stroke="#e6a23c" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ "Regreso a los 80":'<defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a55"/><stop offset=".55" stop-color="#d9647e"/><stop offset="1" stop-color="#f3b35d"/></linearGradient></defs><rect width="72" height="72" fill="url(#g8)"/><circle cx="36" cy="40" r="15" fill="#f8d36a"/><g fill="#3b2a55"><rect x="18" y="38" width="36" height="2"/><rect x="18" y="43" width="36" height="2.5"/><rect x="18" y="48" width="36" height="3"/></g><rect y="55" width="72" height="17" fill="#241a36"/><g stroke="#e86fb0" stroke-width=".8"><path d="M0 60h72M0 66h72M36 55l-30 17M36 55l-10 17M36 55l10 17M36 55l30 17"/></g>',
+ "Otro":'<rect width="72" height="72" fill="'+C.iv+'"/><rect x="10" y="10" width="52" height="52" rx="12" fill="none" stroke="'+C.ch+'" stroke-width="2" stroke-dasharray="5 4"/><path d="M36 26v20M26 36h20" stroke="'+C.ol+'" stroke-width="3" stroke-linecap="round"/>'
+};
+var TH_IMG={}; // si Laura sube imágenes propias: TH_IMG["Anime"]="img/estilos/anime.webp"
+var NTH=0;
+function thumb(o){ if(TH_IMG[o]) return '<img src="'+esc(TH_IMG[o])+'" alt="" loading="lazy">'; NTH++; var b=TH[o]||TH["Otro"]; return svg(b.replace(/id="(\w+)"/g,'id="$1_'+NTH+'"').replace(/url\(#(\w+)\)/g,'url(#$1_'+NTH+')')); }
+var ESTILO={
+ "Celular en mano, estilo UGC":{real:1,hint:"Foto real, espontánea, como tomada con tu celular."},
+ "Producción cinematográfica":{real:1,hint:"Foto real con calidad de cine: luz con intención y fondo desenfocado."},
+ "Editorial de revista":{real:1,hint:"Foto real de portada o editorial de moda, elegante y pulida.",cam:"Estética editorial de revista de moda, composición limpia, cámara de medio formato, lente 80 mm."},
+ "Mini yo animado 3D":{hint:"Tu versión animada en 3D, tierna, como personaje de película animada.",txt:"una ilustración 3D estilo película animada: personaje adorable con cabeza un poco más grande, ojos expresivos, texturas suaves y luz de estudio cinematográfica",id:"Conserva su parecido para que se reconozca al instante: forma del rostro, tono de piel, color y estilo de cabello, lunares y tatuajes del lado correcto, traducidos al estilo animado."},
+ "Avatar 3D":{hint:"Un avatar 3D limpio y moderno, ideal para perfil.",txt:"un avatar 3D moderno, renderizado suave, materiales mate y fondo de color liso",id:"Conserva su parecido: forma del rostro, tono de piel, cabello y rasgos distintivos, simplificados al estilo avatar."},
+ "Dibujo animado":{hint:"Caricatura de colores planos y línea marcada.",txt:"un dibujo animado 2D con línea de contorno marcada, colores planos y alegres",id:"Conserva su parecido: rostro, tono de piel, cabello y rasgos distintivos, en versión caricatura amable."},
+ "Anime":{hint:"Estilo anime japonés, ojos grandes y color luminoso.",txt:"una ilustración estilo anime japonés, ojos expresivos, cabello con mechones definidos y color luminoso de serie animada",id:"Conserva su parecido: forma del rostro, tono de piel, color y peinado, lunares y tatuajes, traducidos al estilo anime."},
+ "Cómic":{hint:"Viñeta de cómic con tinta, puntos de trama y globo de texto.",txt:"una viñeta de cómic con entintado marcado, sombras de trama de puntos y colores vibrantes",id:"Conserva su parecido: rostro, tono de piel, cabello y rasgos distintivos, en estilo cómic."},
+ "Sticker":{hint:"Sticker troquelado con borde blanco, listo para historias.",txt:"un sticker ilustrado troquelado con borde blanco grueso, colores planos, sombra suave y fondo blanco liso",id:"Conserva su parecido: rostro, tono de piel, cabello y rasgos distintivos, en versión sticker simpática.",fondo:1},
+ "Boceto a lápiz":{hint:"Dibujo a lápiz en papel, con trazos y sombreado a mano.",txt:"un boceto a lápiz de grafito sobre papel texturizado, trazos visibles y sombreado a mano",id:"Conserva su parecido con precisión de retratista: proporciones del rostro, rasgos, cabello, lunares y tatuajes."},
+ "Acuarela":{hint:"Pintura en acuarela suave, con manchas y papel visible.",txt:"una pintura en acuarela suave, pigmento que se difumina, bordes orgánicos y textura de papel de algodón",id:"Conserva su parecido: rostro, tono de piel, cabello y rasgos distintivos, pintados con soltura."},
+ "Estilo manuscrito":{hint:"Ilustración con letras escritas a mano, tipo diario o nota.",txt:"una ilustración con estética de diario escrito a mano: dibujo sencillo en tinta acompañado de letras manuscritas y pequeños trazos decorativos sobre papel",id:"Conserva su parecido: rostro, cabello y rasgos distintivos, en trazo sencillo.",letras:1},
+ "Garabato":{hint:"Dibujo tipo doodle, trazos sueltos y divertidos.",txt:"un dibujo tipo garabato o doodle con trazos sueltos de marcador negro y pequeños detalles de color, fondo blanco",id:"Conserva lo esencial de su parecido: peinado, lentes, tatuajes o rasgos que la hagan reconocible.",fondo:1},
+ "Regreso a los 80":{real:1,hint:"Foto real con estética retro de los años 80.",cam:"Estética de los años 80: película analógica con grano, colores cálidos saturados, flash directo y look de revista de la época."}
+};
 var LUGAR={"Estudio con fondo liso":"en un estudio con fondo liso de color neutro","Mi casa, sala luminosa":"en la sala luminosa de una casa","Cocina":"en una cocina hogareña","Escritorio u oficina":"en un escritorio de trabajo ordenado","Café":"en una cafetería acogedora","Calle o ciudad":"en una calle de la ciudad","Naturaleza o playa":"al aire libre, en la naturaleza","Obra o proyecto en construcción":"en una obra en construcción"};
-var LUZ={"Natural de ventana":"Luz natural suave de una ventana lateral.","Hora dorada":"Luz cálida de hora dorada, de lado, con sombras suaves.","Estudio suave":"Luz de estudio suave y difusa, de frente y un poco de lado.","Día nublado":"Luz difusa de día nublado.","Noche cálida":"Luz cálida de lámparas, de noche."};
+var LUZ={"Natural de ventana":"Luz natural suave de una ventana lateral.","Hora dorada":"Luz cálida de hora dorada, de lado, con sombras suaves.","Estudio suave":"Luz de estudio suave y difusa, de frente y un poco de lado.","Día nublado":"Luz difusa de día nublado.","Noche cálida":"Luz cálida de lámparas, de noche.","Atardecer dentro de casa":"Luz de atardecer que entra por la ventana, cálida y baja, con sombras largas.","Contraluz suave":"Contraluz suave detrás de la persona, con halo de luz en el cabello y el rostro bien iluminado.","Estudio dramático":"Luz de estudio dramática de un solo lado, contraste alto y sombras profundas.","Sol de mediodía":"Sol de mediodía brillante, sombras definidas y colores vivos.","Luz de velas":"Luz cálida y tenue de velas, con brillo suave en la piel.","Neón suave":"Luz de neón suave en tonos rosa y azul, ambiente nocturno."};
 var ROPA={"Casual":"ropa casual","Ejecutivo":"ropa ejecutiva elegante","Boho":"ropa estilo boho","Deportivo":"ropa deportiva"};
 var PLANO={"Retrato cercano":["Retrato cercano de","de los hombros hacia arriba","85 mm f/1.8, fondo desenfocado"],"Medio cuerpo":["Plano medio de","de la cintura hacia arriba","50 mm f/2"],"Cuerpo completo":["Foto de cuerpo completo de","","35 mm"],"Detalle o beauty":["Primer plano beauty del rostro de","","macro de 100 mm"],"Manos con producto":["Primer plano de las manos de","sosteniendo el producto","50 mm"]};
 var ANG={"De frente":"cámara a la altura de los ojos","3/4":"cuerpo en tres cuartos hacia la cámara","Perfil":"de perfil","Desde arriba suave":"cámara un poco por encima de los ojos"};
@@ -379,16 +430,19 @@ function fotoPrompt(det){
   var cuerpo=/Medio|completo/.test(plano), refs=[], n=0, R={};
   function add(k,txt){ n++; R[k]="Foto "+n; refs.push(["Foto "+n,txt]); }
   if(quien!=="Solo mis manos y el producto"){ add("yo","tu rostro de frente, nítido, con buena luz y sin filtros"); if(cuerpo) add("cuerpo","tu cuerpo completo de frente"); }
-  if(/hijos/.test(quien)){ add("hijos","tus hijos, de frente (si son varios, una foto de cada uno a partir de aquí)"); R.hijos+=" en adelante"; }
   if(/pareja/.test(quien)) add("pareja","tu pareja, de frente");
+  if(/hijos/.test(quien)){ add("hijos","tus hijos, de frente (si son varios, una foto de cada uno a partir de aquí)"); R.hijos+=" en adelante"; }
   if(/producto/.test(quien)) add("prod","tu producto real, con su etiqueta visible");
   if(quien==="Solo mis manos y el producto") add("manos","tus manos, con tus tatuajes o anillos si los tienes");
-  var L=[], quienEs;
+  var otros=isOther(SEL.quien)&&(OTHER.quien||"").trim().replace(/^(y\s+)?yo\s+(y|con)\s+/i,"").replace(/\s+y\s+yo$/i,"");
+  if(isOther(SEL.quien)){ add("otros","cada persona que aparece contigo"+(otros?" ("+low(otros)+")":"")+", de frente, una foto por persona a partir de aquí"); R.otros+=" en adelante"; }
+  var L=[], quienEs, camSel=v("cam","Producción cinematográfica"), E=ESTILO[camSel], libre=isOther(SEL.cam)&&(OTHER.cam||"").trim();
+  var real=E?!!E.real:!libre, que=real?"una fotografía real":E?E.txt:"una imagen en estilo "+low(libre);
   if(R.yo){
-    L.push("Crea una fotografía real de la persona de la "+R.yo+(R.cuerpo?" (rostro) y la "+R.cuerpo+" (cuerpo y proporciones).":", usando su foto como referencia exacta de identidad."));
+    L.push("Crea "+que+" de la persona de la "+R.yo+(R.cuerpo?" (rostro) y la "+R.cuerpo+" (cuerpo y proporciones).":", usando su foto como referencia "+(real?"exacta de identidad.":"de parecido.")));
     quienEs="la persona";
-  } else { L.push("Crea una fotografía real de producto: unas manos como las de la "+R.manos+" sosteniendo el producto de la "+R.prod+"."); }
-  var acomp=R.hijos?" junto a sus hijos ("+R.hijos+")":R.pareja?" junto a su pareja ("+R.pareja+")":R.prod&&R.yo?" con el producto de la "+R.prod:"";
+  } else { L.push("Crea "+(real?"una fotografía real de producto":que)+": unas manos como las de la "+R.manos+" sosteniendo el producto de la "+R.prod+"."); }
+  var acomp=R.otros?" junto a "+(otros?low(otros):"las personas que la acompañan")+" (ver "+R.otros+")":R.hijos&&R.pareja?" junto a su pareja ("+R.pareja+") y sus hijos ("+R.hijos+")":R.hijos?" junto a sus hijos ("+R.hijos+")":R.pareja?" junto a su pareja ("+R.pareja+")":R.prod&&R.yo?" con el producto de la "+R.prod:"";
   var ropa=v("ropa","");
   ropa=ropa==="Con la paleta de mi marca"?"ropa en tonos "+(pal||"neutros y elegantes"):ROPA[ropa]||(ropa?low(ropa):"");
   if(!R.yo) plano="Manos con producto";
@@ -398,12 +452,16 @@ function fotoPrompt(det){
   esc1.push(ANG[v("ang","")]||"");
   L.push(esc1.filter(Boolean).join(", ")+".");
   if(det) L.push(det.charAt(0).toUpperCase()+det.slice(1).replace(/\s+$/,"").replace(/([^.!?])$/,"$1."));
-  L.push((LUZ[v("luz","Natural de ventana")]||"Luz "+low(v("luz",""))+".")+" "+(ugc?"Foto tomada con un iPhone en mano, espontánea y natural.":"Cámara profesional full frame, lente "+(pl[2]||"50 mm")+"."));
-  if(R.yo) L.push("Mantén su identidad exacta: rostro, rasgos, tono de piel, cabello, complexión, lunares y tatuajes del lado correcto. Sin embellecer, adelgazar ni rejuvenecer.");
+  var camLine=real?(ugc?"Foto tomada con un iPhone en mano, espontánea y natural.":E&&E.cam?E.cam:"Cámara profesional full frame, lente "+(pl[2]||"50 mm")+"."):E&&E.fondo?"":"Ambiente y luz coherentes con el estilo.";
+  L.push(((LUZ[v("luz","Natural de ventana")]||"Luz "+low(v("luz",""))+".")+" "+camLine).trim());
+  if(R.yo) L.push(real?"Mantén su identidad exacta: rostro, rasgos, tono de piel, cabello, complexión, lunares y tatuajes del lado correcto. Sin embellecer, adelgazar ni rejuvenecer.":(E?E.id:"Conserva su parecido para que se reconozca al instante: rostro, tono de piel, cabello y rasgos distintivos, traducidos al estilo."));
+  if(!real&&libre&&!E) L.push("Estilo: "+libre+". Mantén ese estilo en toda la imagen, sin mezclarlo con fotografía real.");
   if(R.hijos) L.push("Escena familiar y cotidiana. Respeta la edad, la estatura y los rasgos reales de cada niño o niña.");
   if(R.pareja) L.push("Respeta también el rostro y la complexión reales de su pareja.");
+  if(R.otros) L.push("Respeta el rostro, la edad y la complexión reales de cada persona que la acompaña"+(real?".":", cada una reconocible dentro del estilo."));
   if(R.prod) L.push("Conserva la forma, los colores y la etiqueta reales del producto.");
-  L.push(R.yo?"Piel real con poros, sin filtro de belleza. Sin texto ni marcas de agua.":"Textura y reflejos reales del producto. Sin texto añadido ni marcas de agua.");
+  if(real) L.push(R.yo?"Piel real con poros, sin filtro de belleza. Sin texto ni marcas de agua.":"Textura y reflejos reales del producto. Sin texto añadido ni marcas de agua.");
+  else L.push(E&&E.letras?"Si agregas letras, que sean pocas, legibles y bien escritas. Sin marcas de agua.":"Sin texto ni marcas de agua.");
   L.push(FMT[v("fmt","4:5 feed")]||"Formato "+v("fmt",""));
   return {txt:L.join("\n"),refs:refs};
 }
@@ -431,10 +489,12 @@ function out(){
   L.push("Movimiento de cámara: "+v("mov","en mano, natural"));
   L.push("Plataforma: "+v("plat","la que me recomiendes"));
   L.push("Locación: "+v("lugar","la que mejor represente mi marca")+" · Luz: "+v("luz","natural de ventana"));
-  L.push("Vestuario: "+v("ropa","con la paleta de mi marca")+" · Cámara: "+v("cam","producción cinematográfica"));
+  L.push("Vestuario: "+v("ropa","con la paleta de mi marca")+" · Estilo de imagen: "+v("cam","producción cinematográfica"));
   if(det) L.push("Detalles: "+det);
   L.push("");
-  L.push("Dirección visual: video real, piel y luz naturales, movimientos naturales (parpadeo, respiración, microgestos), sin rostros que cambian, y mi identidad exacta según mi foto maestra.");
+  var Ev=ESTILO[v("cam","Producción cinematográfica")], realV=Ev?!!Ev.real:!(isOther(SEL.cam)&&(OTHER.cam||"").trim());
+  L.push(realV?"Dirección visual: video real, piel y luz naturales, movimientos naturales (parpadeo, respiración, microgestos), sin rostros que cambian, y mi identidad exacta según mi foto maestra.":"Dirección visual: animación en estilo "+low(v("cam",""))+", movimientos fluidos y naturales, el mismo estilo en todo el video y mi parecido reconocible según mi foto maestra.");
+  if(isOther(SEL.quien)) L.push("Respeta el rostro, la edad y la complexión reales de cada persona que me acompaña.");
   if(kids) L.push("Escena familiar y cotidiana, respetando la edad y los rasgos reales de mis hijos.");
   L.push("Entrégame el prompt final en inglés, corto y claro, listo para pegar en "+v("plat","la plataforma")+", con la línea de tiempo de 8 segundos y la configuración recomendada.");
   document.getElementById("pfOut").textContent=L.join("\n");
@@ -443,7 +503,7 @@ function out(){
 document.addEventListener("click",function(e){
   var m=e.target.closest("[data-pfmode]"); if(m){ MODE=m.dataset.pfmode; SEL={}; render(); return; }
   var p=e.target.closest("[data-pfpre]"); if(p){ SEL=JSON.parse(JSON.stringify(PRE[MODE][p.dataset.pfpre])); render(); return; }
-  var c=e.target.closest("[data-pfg]"); if(c){ var k=c.dataset.pfg; SEL[k]=SEL[k]===c.dataset.pfv?undefined:c.dataset.pfv; render(); if(SEL[k]==="Otro"){ var inp=document.querySelector('[data-pfo="'+k+'"]'); if(inp) inp.focus(); } return; }
+  var c=e.target.closest("[data-pfg]"); if(c){ var k=c.dataset.pfg; SEL[k]=SEL[k]===c.dataset.pfv?undefined:c.dataset.pfv; render(); if(isOther(SEL[k])){ var inp=document.querySelector('[data-pfo="'+k+'"]'); if(inp) inp.focus(); } return; }
   if(e.target.closest("#pfCopy")){ if(document.body.classList.contains("locked")) return; var txt=document.getElementById("pfOut").textContent; var done=function(){ var b=document.getElementById("pfCopy"); b.querySelector("span").textContent="¡Copiado! ♡"; setTimeout(function(){ b.querySelector("span").textContent=MODE==="foto"?"Copiar prompt":"Copiar pedido para mi Director Creativo"; },1800); };
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(done,function(){}); else { var a=document.createElement("textarea"); a.value=txt; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); done(); }catch(err){} a.remove(); } }
 });
