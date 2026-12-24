@@ -587,8 +587,8 @@ var a=getAuth();
 function tierOf(){ var x=getAuth(); if(!x) return Promise.resolve("none"); return fetch("/.netlify/functions/account",{headers:{Authorization:"Bearer "+x.at},cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ var c=(j&&j.account)||{}; return c.status==="active"?c.tier:c.status==="expired"?"expired":"none"; }).catch(function(){ return "unknown"; }); }
 function gateH(u){ tierOf().then(function(t){ if(t==="pm"||t==="mem"||t==="unknown"){ start(u.email,(u.user_metadata&&u.user_metadata.full_name)||""); return; }
   var L=$("#lock"); L.querySelector(".eyebrow").textContent=t==="expired"?"Tu membresía terminó":"Acceso exclusivo";
-  L.querySelector(".lead").innerHTML=t==="expired"?"Tus 30 días terminaron, pero <b>tu información sigue guardada</b>. Cuando inicies tu Proyecto Maestro completo, todo estará aquí esperándote.":"Tu cuenta todavía no tiene un acceso activo.";
-  var bt=L.querySelector(".btn"); bt.textContent=t==="expired"?"Iniciar mi Proyecto Maestro completo":"Activar mi acceso"; bt.href=t==="expired"?"https://shop.beacons.ai/lauratovar/8821a8e8-a363-4f0f-839e-547d3d519b72":"/"; if(t==="expired"){ bt.target="_blank"; bt.rel="noopener"; }
+  L.querySelector(".lead").innerHTML=t==="expired"?"Tu membresía terminó, pero <b>tu información sigue guardada</b>. Si quieres seguir con Proyecto Maestro completo, pídele el link a la persona que te recomendó Proyecto Maestro.":"Tu cuenta todavía no tiene un acceso activo.";
+  var bt=L.querySelector(".btn"); bt.textContent=t==="expired"?"Tengo un código · activarlo":"Activar mi acceso"; bt.href="/";
   L.hidden=false; }); }
 
 if(!a){ $("#lock").hidden=false; return; }
